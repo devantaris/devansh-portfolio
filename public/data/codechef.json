@@ -1,15 +1,15 @@
 {
   "handle": "s24cseu0828",
-  "rating": 1414,
-  "highestRating": 1425,
+  "rating": 1415,
+  "highestRating": 1453,
   "stars": 2,
   "starsStr": "★★",
   "division": "Div 3",
-  "globalRank": 1282,
+  "globalRank": 1506,
   "lastContest": {
-    "name": "Starters 262",
-    "rank": 1641,
-    "code": "START262C"
+    "name": "Starters 265 (Rated)",
+    "rank": 1506,
+    "code": "START265C"
   },
-  "updatedAt": "2026-12-01T12:37:09.007Z"
+  "updatedAt": "2026-12-02T13:19:42.394Z"
 }
