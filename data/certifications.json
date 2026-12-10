@@ -1,0 +1,72 @@
+[
+  {
+    "id": "stanford-ml",
+    "title": "Machine Learning Specialization",
+    "issuer": "Stanford Online & DeepLearning.AI",
+    "date": "Oct 2026",
+    "credentialId": null,
+    "link": null,
+    "blueprint": {
+      "order": 1,
+      "title": "Machine Learning Specialization",
+      "line": "Stanford Online & DeepLearning.AI · Oct 2026",
+      "state": "Certified"
+    }
+  },
+  {
+    "id": "microsoft-aiml",
+    "title": "AI & ML Engineering Professional Certificate",
+    "issuer": "Microsoft",
+    "date": "Oct 2026",
+    "credentialId": null,
+    "link": null,
+    "blueprint": {
+      "order": 2,
+      "title": "Microsoft AI & ML Engineering",
+      "line": "Microsoft · Professional Certificate · Oct 2026",
+      "state": "Certified"
+    }
+  },
+  {
+    "id": "aws-academy",
+    "title": "AWS Academy Graduate — Generative AI Foundations, Cloud Foundations, Cloud Security Foundations",
+    "issuer": "Amazon Web Services",
+    "date": "Feb 2026 – Sep 2026",
+    "credentialId": null,
+    "link": null,
+    "blueprint": {
+      "order": 3,
+      "title": "AWS Academy Graduate",
+      "line": "Generative AI Foundations (Sep 2026) · Cloud Foundations & Cloud Security Foundations (Feb 2026)",
+      "state": "Certified"
+    }
+  },
+  {
+    "id": "fastapi-backend",
+    "title": "FastAPI & Backend Development Specialization",
+    "issuer": "Packt / Coursera",
+    "date": "Mar 2026",
+    "credentialId": null,
+    "link": null,
+    "blueprint": {
+      "order": 4,
+      "title": "FastAPI & Backend Development",
+      "line": "Packt / Coursera · Specialization · Mar 2026",
+      "state": "Certified"
+    }
+  },
+  {
+    "id": "ibm-ml",
+    "title": "IBM Machine Learning Professional Certificate",
+    "issuer": "IBM",
+    "date": "Feb 2026",
+    "credentialId": "TYJU31W22CSJ",
+    "link": "https://www.coursera.org/account/accomplishments/specialization/TYJU31W22CSJ",
+    "blueprint": {
+      "order": 5,
+      "title": "IBM Machine Learning Professional",
+      "line": "IBM · Professional Certificate · Feb 2026 · TYJU31W22CSJ",
+      "state": "Certified"
+    }
+  }
+]

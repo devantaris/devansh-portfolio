@@ -3,6 +3,7 @@ import projectsData from '@/data/projects.json';
 import experienceData from '@/data/experience.json';
 import publicationsData from '@/data/publications.json';
 import skillsData from '@/data/skills.json';
+import certificationsData from '@/data/certifications.json';
 
 export interface Project {
     id: string;
@@ -40,6 +41,15 @@ export interface Publication {
     linkText: string | null;
 }
 
+export interface Certification {
+    id: string;
+    title: string;
+    issuer: string;
+    date: string;
+    credentialId: string | null;
+    link: string | null;
+}
+
 export interface SkillCategory {
     id: string;
     title: string;
@@ -60,6 +70,7 @@ export const featuredProjects = projectsData.filter((p) => p.featured) as Projec
 export const experience = experienceData as ExperienceItem[];
 export const publications = publicationsData as Publication[];
 export const skillCategories = skillsData as SkillCategory[];
+export const certifications = certificationsData as Certification[];
 
 /** Prefix asset paths with the GitHub Pages basePath (set via next.config env). */
 export const withBasePath = (path: string): string =>

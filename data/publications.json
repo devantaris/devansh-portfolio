@@ -43,23 +43,5 @@
       "line": "Pothi Publications · co-authored book on cosmological phenomena",
       "state": "Published"
     }
-  },
-  {
-    "number": "04",
-    "title": "IBM Machine Learning Professional Certificate",
-    "badge": "PROFESSIONAL ACCREDITATION",
-    "status": "CREDENTIAL: TYJU31W22CSJ // FEB 2026",
-    "description": "Professional validation spanning supervised and unsupervised machine learning, deep learning, hyperparameter calibration, feature engineering with SMOTE/StandardScaler, and production model evaluation.",
-    "link": "https://www.coursera.org/account/accomplishments/specialization/TYJU31W22CSJ",
-    "linkText": "VERIFY CREDENTIAL →"
-  },
-  {
-    "number": "05",
-    "title": "FastAPI & Backend Development Specialization",
-    "badge": "BACKEND SPECIALIZATION",
-    "status": "PACKT / COURSERA // MAR 2026",
-    "description": "Advanced asynchronous API architectures, SQLAlchemy 2.0 ORM, PgBouncer connection pooling, Redis caching patterns, Celery background worker queues, and Dockerized microservice deployments.",
-    "link": "https://devantaris.github.io",
-    "linkText": "VIEW CURRICULUM →"
   }
 ]
