@@ -46,9 +46,11 @@
       track.style.transform = '';
       maxX = 0;
     }
-    rooms = [1, 2, 3, 4, 5].map((n) => {
-      const parts = [...d.querySelectorAll(`main [data-room="${n}"]`)];
-      return { n, top: docTop(parts[0]), bottom: docTop(parts[parts.length - 1]) + parts[parts.length - 1].offsetHeight };
+    // one stop per floor-plan link, in plan order; a stop may span several sections
+    rooms = planLinks.map((a, i) => {
+      const parts = [...d.querySelectorAll(`main [data-room="${a.dataset.room}"]`)];
+      const lastPart = parts[parts.length - 1];
+      return { n: i + 1, key: a.dataset.room, top: docTop(parts[0]), bottom: docTop(lastPart) + lastPart.offsetHeight };
     });
     if (plan) {
       const base = plan.getBoundingClientRect().left;
@@ -89,12 +91,12 @@
     const atEnd = window.scrollY + window.innerHeight >= d.documentElement.scrollHeight - 4;
     let n = 0;
     let p = 0;
-    if (atEnd) { n = 5; p = 1; }
+    if (atEnd) { n = rooms.length; p = 1; }
     else {
       for (const r of rooms) if (y >= r.top) n = r.n;
-      if (n === 1 && walking) {
+      if (n && rooms[n - 1].key === '1' && walking) {
         const after = walkTop + maxX + window.innerHeight; // the walk, then "also in the collection"
-        p = y < after ? walkProgress() * 0.8 : 0.8 + 0.2 * clamp((y - after) / (rooms[0].bottom - after), 0, 1);
+        p = y < after ? walkProgress() * 0.8 : 0.8 + 0.2 * clamp((y - after) / (rooms[n - 1].bottom - after), 0, 1);
       } else if (n) {
         const r = rooms[n - 1];
         p = clamp((y - r.top) / (r.bottom - r.top), 0, 1);
@@ -107,7 +109,7 @@
       px = doorX + into * (boxes[0].left + 4 - doorX);
     } else {
       const b = boxes[n - 1];
-      px = b.left + 4 + p * (b.width - 15);
+      px = b.left + Math.min(4, (b.width - 7) / 2) + p * Math.max(0, b.width - 15);
     }
     dot.style.setProperty('--px', `${px.toFixed(1)}px`);
     if (n !== current) {

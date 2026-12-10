@@ -64,7 +64,8 @@
       "unit": "ROC-AUC on 284,807 card transactions",
       "medium": "Python, XGBoost, Isolation Forest, Dempster-Shafer, SHAP, FastAPI",
       "year": "2026",
-      "text": "Routes card transactions on risk × uncertainty into five states, including ABSTAIN when evidence is thin. Zero false auto-blocks."
+      "text": "Routes card transactions on risk × uncertainty into five states, including ABSTAIN when evidence is thin. Zero false auto-blocks.",
+      "shot": "mari"
     }
   },
   {
@@ -339,7 +340,8 @@
       "unit": "simulated attack vectors blocked",
       "medium": "Python, AES-256-GCM, HMAC-SHA-256, RSA-OAEP, DICOM",
       "year": "2026",
-      "text": "A six-stage cryptographic pipeline for multimodal medical bundles. Cross-modal HMAC binding stops splicing; encrypts at ~120 MB/s."
+      "text": "A six-stage cryptographic pipeline for multimodal medical bundles. Cross-modal HMAC binding stops splicing; encrypts at ~120 MB/s.",
+      "shot": "cryptoflow"
     }
   },
   {
@@ -437,7 +439,10 @@
       "RBAC (Super Admin / Institution Admin / Teacher) with RS256 JWT auth, PgBouncer pooling, SQLAlchemy 2.0 async ORM and Alembic migrations; Postgres, PgBouncer and Redis run in Docker Compose.",
       "Real-time job status streaming, automated performance scorecards, and administrative audit logging."
     ],
-    "featured": false
+    "featured": false,
+    "gallery": {
+      "shot": "edusupervision"
+    }
   },
   {
     "id": "grindos",
@@ -463,7 +468,10 @@
       "Two interfaces over one Supabase backend (Postgres, Row Level Security, Auth): a retro OS-style shell and a modern analytics dashboard.",
       "30 Vitest tests; deployed on Vercel."
     ],
-    "featured": false
+    "featured": false,
+    "gallery": {
+      "shot": "grindos"
+    }
   },
   {
     "id": "deadlinewatch",

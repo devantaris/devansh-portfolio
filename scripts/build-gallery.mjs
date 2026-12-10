@@ -25,6 +25,7 @@ const certifications = optional('data/certifications.json') ?? [];
 const skills = read('data/skills.json');
 const coding = optional('data/coding-stats.json');
 const codechef = optional('public/data/codechef.json');
+const exhibition = optional('data/exhibition.json') ?? {};
 
 const PAGE = join(root, 'public', 'recruiter', 'index.html');
 const SITE = profile.siteUrl.replace(/\/$/, '');
@@ -60,6 +61,27 @@ const availability = (() => {
   return `Available ${m[2]} · ${what}`;
 })();
 const firstSentence = (t) => (String(t).match(/^.+?[.!?](\s|$)/) ?? [t])[0].trim();
+
+// ── photographs (data/exhibition.json) and installation views ───────────────
+const IMG = '../images/gallery';
+const srcset = (name, sizes) => sizes.map((w) => `${IMG}/${name}-${w}.webp ${w}w`).join(', ');
+const largest = (name, sizes) => `${IMG}/${name}-${Math.max(...sizes)}.webp`;
+// A matted print that develops from silver to colour (or, for .bare, crossfades to another frame).
+const printHtml = (ph, cls, sizesAttr) => `<figure class="print ${cls}" tabindex="0">
+  <img src="${largest(ph.image, ph.sizes)}" srcset="${srcset(ph.image, ph.sizes)}" sizes="${sizesAttr}" width="${ph.width}" height="${ph.height}" loading="lazy" decoding="async" alt="${esc(ph.alt)}">
+  <img class="develop" src="${largest(ph.develop, ph.sizes)}" srcset="${srcset(ph.develop, ph.sizes)}" sizes="${sizesAttr}" width="${ph.width}" height="${ph.height}" loading="lazy" decoding="async" alt="${esc(ph.altDevelop ?? '')}">
+</figure>`;
+const printLabel = (ph, cls = '') =>
+  `<p class="wl print-label${cls ? ` ${cls}` : ''}"><b class="wl-title">${esc(ph.title)}</b>${(ph.lines ?? [])
+    .map((l) => `<span class="wl-year">${esc(l)}</span>`)
+    .join('')}${ph.hint ? `<span class="wl-hint">${esc(ph.hint)}</span>` : ''}</p>`;
+const SHOT_CAPTION = exhibition.installationCaption ?? 'Installation view: live demo';
+const shotHtml = (p, sizesAttr) => {
+  const name = p.gallery?.shot;
+  const href = p.demo;
+  if (!name || !href) return '';
+  return `<a class="shot" ${ext(href)}><img src="${IMG}/shots/${name}-720.webp" srcset="${IMG}/shots/${name}-720.webp 720w, ${IMG}/shots/${name}-1440.webp 1440w" sizes="${sizesAttr}" width="1440" height="900" loading="lazy" decoding="async" alt="Screenshot of the ${esc(shortName(p.name))} live demo."><span>${esc(SHOT_CAPTION)}<span class="sr"> of ${esc(shortName(p.name))} (opens the demo)</span></span></a>`;
+};
 
 // ── <head>: SEO, Open Graph, structured data ─────────────────────────────────
 const pageTitle = `${profile.name} — Backend Engineer · Applied ML`;
@@ -115,8 +137,12 @@ const opening = `<div class="ow-head">
 </div>`;
 
 // ── Room I: the six works ────────────────────────────────────────────────────
+// Featured works are the projects whose gallery object carries a painted figure;
+// a gallery object with only { shot } just adds an installation view.
+const shortName = (n) => String(n).split(' — ')[0];
+const subName = (n) => String(n).split(' — ')[1] ?? '';
 const works = projects
-  .filter((p) => p.gallery)
+  .filter((p) => p.gallery?.figure)
   .sort((a, b) => (a.gallery.order ?? 99) - (b.gallery.order ?? 99));
 const workHtml = works
   .map((p) => {
@@ -127,8 +153,8 @@ const workHtml = works
       p.demo && `<a ${ext(p.demo)}>Live demo<span class="sr"> of ${esc(p.name)}</span></a>`,
     ].filter(Boolean);
     return `<li class="work" id="${id}">
-  <div class="canvas" style="--c: var(--c-${esc(g.canvas)});" aria-hidden="true">
-    <span class="canvas-fig">${esc(g.figure)}</span>
+  <div class="canvas" data-piece="${esc(p.id)}" style="--c: var(--c-${esc(g.canvas)});" aria-hidden="true">
+    <span class="canvas-fig">${esc(g.figure)}<span class="canvas-unit">${esc(g.unit)}</span></span>
   </div>
   <div class="wl">
     <h3 class="wl-title">${esc(p.name)}</h3>
@@ -138,7 +164,7 @@ const workHtml = works
       <div><dt>Dimensions</dt><dd>${esc(g.figure)} ${esc(g.unit)}</dd></div>
     </dl>
     <p class="wl-text">${esc(g.text)}</p>
-    <p class="wl-links">${links.join(' ')}</p>
+    <p class="wl-links">${links.join(' ')}</p>${g.shot ? `\n    ${shotHtml(p, '200px')}` : ''}
   </div>
 </li>`;
   })
@@ -146,14 +172,12 @@ const workHtml = works
 const worksBlock = `<ol class="track" aria-label="${works.length} works">\n${indent(workHtml, 2)}\n</ol>`;
 
 // ── Room I: also in the collection ───────────────────────────────────────────
-const also = projects.filter((p) => !p.gallery);
-const shortName = (n) => String(n).split(' — ')[0];
-const subName = (n) => String(n).split(' — ')[1] ?? '';
+const also = projects.filter((p) => !p.gallery?.figure);
 const alsoBlock = `<ul class="also-list">
 ${also
   .map((p) => {
     const href = p.demo ?? p.code;
-    return `  <li><a ${ext(href)}><b>${esc(shortName(p.name))}</b><span>${esc(subName(p.name))}</span></a><p>${esc(p.tagline)}</p></li>`;
+    return `  <li><a ${ext(href)}><b>${esc(shortName(p.name))}</b><span>${esc(subName(p.name))}</span></a><p>${esc(p.tagline)}</p>${shotHtml(p, '(min-width: 1024px) 15vw, 60vw')}</li>`;
   })
   .join('\n')}
 </ul>`;
@@ -168,15 +192,23 @@ const entries = experience
   .map((e) => ({ ...e, start: startOf(e.date) }))
   .sort((a, b) => b.start.year - a.start.year || b.start.month - a.start.month);
 const years = [...new Set(entries.map((e) => e.start.year))];
-const AWARD = `<figure class="print award" tabindex="0">
-          <img src="../images/gallery/award-silver-560.webp" width="560" height="600" loading="lazy" decoding="async" alt="Devansh Kumar, centre, holding a certificate of appreciation at a Bennett University ceremony.">
-          <img class="develop" src="../images/gallery/award-colour-560.webp" width="560" height="600" loading="lazy" decoding="async" alt="">
-        </figure>
-        <p class="wl award-label"><b class="wl-title">Certificate of Appreciation</b><span class="wl-year">Bennett University</span></p>`;
+const chron = exhibition.chronology ?? {};
+const besideHtml = chron.beside
+  ? `\n      <div class="entry-print">\n${indent(printHtml(chron.beside, 'award', '(min-width: 1024px) 22vw, 70vw'), 8)}\n        ${printLabel(chron.beside)}\n      </div>`
+  : '';
+const wallHtml = (chron.wall ?? []).length
+  ? `\n      <div class="entry-wall">\n${chron.wall
+      .map(
+        (ph, i) =>
+          `        <div class="hang hang-${i ? 'narrow' : 'wide'}">\n${indent(printHtml(ph, '', i ? '(min-width: 1024px) 22vw, 70vw' : '(min-width: 1024px) 38vw, 92vw'), 10)}\n          ${printLabel(ph)}\n        </div>`,
+      )
+      .join('\n')}\n      </div>`
+  : '';
 const entryHtml = (e) => {
   const [lead, ...rest] = e.points;
   const company = titleCase(e.company).replace(/\bBuildit\b/, 'BuildIt').replace(/\bRaahi\b/, 'Raahi');
-  return `<li class="entry${e.id === 'ieee-chair' ? ' has-award' : ''}">
+  const hung = e.id === chron.entry;
+  return `<li class="entry${hung ? ' has-award' : ''}">
       <div class="entry-text">
         <h3>${esc(e.role)}</h3>
         <p class="entry-where">${esc(company)}<span> · ${esc(months(e.date))}</span></p>
@@ -185,7 +217,7 @@ const entryHtml = (e) => {
             ? `\n        <ul class="entry-more">${rest.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`
             : ''
         }
-      </div>${e.id === 'ieee-chair' ? `\n      <div class="entry-print">\n        ${AWARD}\n      </div>` : ''}
+      </div>${hung ? besideHtml + wallHtml : ''}
     </li>`;
 };
 const chronology = years
@@ -198,6 +230,16 @@ const chronology = years
 </section>`,
   )
   .join('\n');
+
+// ── Intermission and the closing print ──────────────────────────────────────
+const inter = exhibition.intermission;
+const intermissionBlock = inter
+  ? `<div class="int-work">\n${indent(printHtml(inter, 'bare', '(min-width: 1024px) 62vw, 92vw'), 2)}\n</div>\n${printLabel(inter, 'int-label')}`
+  : '';
+const closing = exhibition.exit;
+const closingHtml = closing
+  ? `\n<div class="closing">\n${indent(printHtml(closing, 'closing-print', '(min-width: 1024px) 46vw, 92vw'), 2)}\n  ${printLabel(closing, 'closing-label')}\n</div>`
+  : '';
 
 // ── Room III: writings & certificates ────────────────────────────────────────
 const pubs = publications.slice().sort((a, b) => (a.blueprint?.order ?? 99) - (b.blueprint?.order ?? 99));
@@ -280,7 +322,7 @@ const exitBlock = `<div class="exit-main">
 </div>
 <ul class="exit-links" aria-label="Elsewhere">
 ${exitLinks.map(([l, u]) => `  <li><a ${ext(u)}>${esc(l)} ${ARROW}</a></li>`).join('\n')}
-</ul>`;
+</ul>${closingHtml}`;
 
 // ── apply ────────────────────────────────────────────────────────────────────
 const regions = {
@@ -290,6 +332,7 @@ const regions = {
   works: worksBlock,
   also: alsoBlock,
   chronology,
+  intermission: intermissionBlock,
   writings: writingsBlock,
   materials,
   exit: exitBlock,

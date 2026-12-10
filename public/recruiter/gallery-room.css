@@ -61,6 +61,7 @@ p, dd, li { text-wrap: pretty; }
 .plan li:first-child { flex-grow: 2.6; }
 .plan li:nth-child(4) { flex-grow: 1.1; }
 .plan li:last-child { flex-grow: 1.15; }
+.plan li.stop { flex-grow: .45; }
 .plan li + li { margin-left: -1px; }
 .plan a { display: flex; flex-direction: column; gap: 5px; color: var(--ink-3); font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: .06em; text-transform: uppercase; padding-block: 6px; }
 .plan a > span:not(.sr) { padding-left: 1px; }
@@ -120,6 +121,20 @@ p, dd, li { text-wrap: pretty; }
 .wl-year + .wl-meta { margin-top: var(--s2); }
 .work .wl-meta div { grid-template-columns: 6.6em 1fr; }
 .walk-rail { display: none; }
+.canvas-unit { display: none; }
+.work .shot { margin-top: var(--s3); max-width: 168px; }
+
+/* moving-image works (works.js): the figure becomes a caption in the lower-left */
+.canvas canvas.mv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.canvas.is-moving { place-items: end start; }
+.canvas.is-moving .canvas-fig {
+  position: relative; z-index: 1; margin: 0 0 6.5cqi 6.5cqi; text-align: left;
+  font-size: max(16px, 4.6cqi); line-height: 1; letter-spacing: -.02em; font-weight: 500;
+}
+.canvas.is-moving .canvas-unit {
+  display: block; margin-top: .7em; max-width: 46cqi; font-size: max(9px, 1.75cqi); line-height: 1.35;
+  letter-spacing: .1em; opacity: .72; text-transform: uppercase; font-weight: 500;
+}
 
 /* hanging: canvases hang from the top wire and settle with a little weight */
 @media (prefers-reduced-motion: no-preference) {
@@ -146,7 +161,7 @@ p, dd, li { text-wrap: pretty; }
 }
 .works.walk .work {
   grid-template-columns: min(calc(5 * var(--col) + 4 * var(--gutter)), calc((100svh - 400px) * 4 / 3)) calc(3 * var(--col) + 2 * var(--gutter));
-  column-gap: calc(var(--col) + 2 * var(--gutter));
+  column-gap: calc(var(--col) + 2 * var(--gutter)); align-items: center;
 }
 .works.walk .work .canvas, .works.walk .work .wl { grid-column: auto; }
 .works.walk .walk-rail { display: grid; }
@@ -166,7 +181,8 @@ p, dd, li { text-wrap: pretty; }
 .also-list a b { font-weight: 700; }
 .also-list a:hover b { text-decoration: underline; }
 .also-list a span { font-size: var(--t-small); color: var(--ink-2); }
-.also-list p { grid-column: 4 / 10; color: var(--ink-2); font-size: var(--t-small); line-height: 1.55; max-width: 62ch; padding-top: 2px; }
+.also-list .shot { grid-column: 8 / 10; justify-self: end; }
+.also-list p { grid-column: 4 / 8; color: var(--ink-2); font-size: var(--t-small); line-height: 1.55; max-width: 62ch; padding-top: 2px; }
 
 /* Room II: chronology */
 .year { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-inline: var(--margin); }
@@ -188,8 +204,34 @@ p, dd, li { text-wrap: pretty; }
 .entry-print { grid-column: 6 / 9; }
 .award { padding: clamp(10px, 1.4vw, 18px); }
 .award .develop { inset: clamp(10px, 1.4vw, 18px); }
-.award-label { margin-top: var(--s3); }
-.award-label > * { display: block; }
+.print + .print-label { margin-top: var(--s3); }
+.entry-wall {
+  grid-column: 1 / -1; margin-top: var(--s6); display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
+  column-gap: var(--gutter); align-items: end;
+}
+.hang-wide { grid-column: 1 / 6; }
+.hang-narrow { grid-column: 6 / 9; }
+.hang .print { padding: clamp(10px, 1.4vw, 18px); }
+.hang .print .develop { inset: clamp(10px, 1.4vw, 18px); }
+
+/* Intermission: one large work and the most wall in the building */
+.intermission { padding-block: var(--s8); align-items: end; }
+.int-head {
+  grid-column: 1 / 3; align-self: start; font-size: var(--t-small); font-weight: 600; line-height: 1.5;
+  padding-top: var(--s2); border-top: 1px solid var(--ink);
+}
+.int-work { grid-column: 3 / 11; }
+.int-work .print { box-shadow: var(--shadow-work); }
+.int-label { grid-column: 11 / 13; max-width: 22ch; }
+
+/* the closing print on the Exit wall */
+.closing {
+  grid-column: 5 / 13; margin-top: var(--s7); display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
+  column-gap: var(--gutter); align-items: end;
+}
+.closing .print { grid-column: 1 / 7; }
+.closing-label { grid-column: 7 / 9; }
+.closing .print + .print-label { margin-top: 0; }
 
 /* Room III: writings & certificates, a quiet vitrine */
 .vitrine { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-inline: var(--margin); }
@@ -285,6 +327,16 @@ p, dd, li { text-wrap: pretty; }
   .entries { grid-column: 1 / -1; }
   .entry-text { grid-column: 1 / -1; }
   .entry-print { grid-column: 1 / 6; margin-top: var(--s4); }
+  .entry-wall { margin-top: var(--s5); row-gap: var(--s5); }
+  .hang-wide { grid-column: 1 / -1; }
+  .hang-narrow { grid-column: 1 / 7; }
+  .intermission { padding-block: var(--s7); row-gap: var(--s3); }
+  .int-head { grid-column: 1 / -1; border-top: 0; padding-top: 0; }
+  .int-work { grid-column: 1 / -1; }
+  .int-label { grid-column: 1 / -1; }
+  .closing { grid-column: 1 / -1; margin-top: var(--s6); row-gap: var(--s3); }
+  .closing .print, .closing-label { grid-column: 1 / -1; }
+  .also-list .shot { grid-column: 1 / -1; justify-self: start; margin-top: var(--s2); max-width: 220px; }
 
   .v-title, .v-venue, .v-state { grid-column: 1 / -1; }
   .v-venue { margin-top: 4px; }
@@ -300,7 +352,8 @@ p, dd, li { text-wrap: pretty; }
 }
 @media (max-width: 599px) {
   .portrait { grid-column: 1 / -1; }
-  .entry-print { grid-column: 1 / 10; }
+  .entry-print { grid-column: 1 / 7; }
+  .hang-narrow { grid-column: 1 / -1; }
   .bar-mark { font-size: 14px; }
   .bar-links { font-size: 13px; gap: 14px; }
   .ow-actions .btn { flex: 1 1 auto; justify-content: center; }

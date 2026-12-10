@@ -34,6 +34,51 @@
         "crop x140-700 y40-640",
         "webp q82"
       ]
+    },
+    "ieee-team-*": {
+      "origin": "public/images/gallery/WhatsApp Image 2026-12-11 at 12.00.08 AM.jpeg (owner-supplied)",
+      "transforms": [
+        "resize",
+        "silver variant: grayscale + S-curve + contrast x1.06",
+        "webp q80"
+      ]
+    },
+    "triverse-screen-*": {
+      "origin": "public/images/gallery/WhatsApp Image 2026-12-11 at 12.00.08.jpeg (owner-supplied)",
+      "transforms": [
+        "resize",
+        "silver variant as above",
+        "webp q80"
+      ]
+    },
+    "portrait-triverse-*": {
+      "origin": "public/images/gallery/mbcgh.jpeg (owner-supplied)",
+      "transforms": [
+        "resize",
+        "silver variant as above",
+        "webp q80"
+      ]
+    },
+    "snow-redsquare-colour-*": {
+      "origin": "public/images/gallery/WhatsApp Image 2026-12-11 at 12.00.07 AM.jpeg (owner's own red-square edit)",
+      "transforms": [
+        "resize",
+        "webp q80"
+      ]
+    },
+    "snow-original-colour-*": {
+      "origin": "public/images/gallery/WhatsApp Image 2026-12-10 at 11.57.58 PM.jpeg (owner-supplied, unedited)",
+      "transforms": [
+        "resize",
+        "webp q80"
+      ]
+    },
+    "shots/*": {
+      "origin": "headless Edge screenshots at 1440x900 of the owner's live demos on 2026-12-11: mari-alpha.vercel.app, cryptoflow-beta.vercel.app, edu-supervision.vercel.app, leetcode-psi.vercel.app",
+      "transforms": [
+        "resize",
+        "webp q82"
+      ]
     }
   }
 }

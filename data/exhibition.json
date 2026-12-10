@@ -1,0 +1,61 @@
+{
+  "note": "Photographs hung on the recruiter view (/recruiter/). Edit captions and alt text here, then run `node scripts/build-gallery.mjs`. Files live in public/images/gallery/ as <image>-<size>.webp; provenance is in PROVENANCE.json.",
+  "installationCaption": "Installation view: live demo",
+  "chronology": {
+    "entry": "ieee-chair",
+    "beside": {
+      "image": "award-silver",
+      "develop": "award-colour",
+      "sizes": [560],
+      "width": 560,
+      "height": 600,
+      "title": "Certificate of Appreciation",
+      "lines": ["Bennett University"],
+      "alt": "Devansh Kumar, centre, holding a certificate of appreciation at a Bennett University ceremony."
+    },
+    "wall": [
+      {
+        "image": "ieee-team-silver",
+        "develop": "ieee-team-colour",
+        "sizes": [720, 1200],
+        "width": 1200,
+        "height": 800,
+        "title": "IEEE Student Branch, Bennett University",
+        "lines": [],
+        "alt": "Members of the IEEE Student Branch at Bennett University in front of an IEEE and Student Cabinet backdrop outside a campus building."
+      },
+      {
+        "image": "triverse-screen-silver",
+        "develop": "triverse-screen-colour",
+        "sizes": [720, 1200],
+        "width": 1200,
+        "height": 542,
+        "title": "Triverse, launch screen",
+        "lines": [],
+        "alt": "The Triverse event website projected on a large screen in a darkened hall, showing a countdown and a register button."
+      }
+    ]
+  },
+  "intermission": {
+    "image": "snow-redsquare-colour",
+    "develop": "snow-original-colour",
+    "sizes": [720, 1200],
+    "width": 1200,
+    "height": 800,
+    "title": "Untitled (Red Square)",
+    "lines": ["Photograph, digital edit"],
+    "hint": "Hover or focus to see the frame before the edit.",
+    "alt": "A figure in a hood and puffer jacket, arms crossed, before snow-covered mountains. The scene is drained to grey and a red square covers the face.",
+    "altDevelop": "The same photograph before the edit, in colour, with a blue sky and the face masked by sunglasses and a scarf."
+  },
+  "exit": {
+    "image": "portrait-triverse-silver",
+    "develop": "portrait-triverse-colour",
+    "sizes": [720, 1200],
+    "width": 1200,
+    "height": 800,
+    "title": "At Triverse 3.0",
+    "lines": ["Bennett University · Photograph"],
+    "alt": "Devansh Kumar, arms crossed, in a Triverse 3.0 T-shirt in a lecture hall."
+  }
+}

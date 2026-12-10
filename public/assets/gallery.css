@@ -130,3 +130,20 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .light { display: none; }
 }
+
+/* ── appended by the recruiter view: generic gallery components ─────────────── */
+
+/* a print hung without a mat (face-mounted); .develop crossfades to the other frame */
+.print.bare { padding: 0; background: transparent; }
+.print.bare .develop { inset: 0; }
+
+/* label set under or beside a print: title, then one plain line each */
+.print-label > * { display: block; }
+.wl-hint { margin-top: var(--s1); color: var(--ink-3); }
+
+/* installation view: a small framed screenshot linking to the live piece */
+.shot { display: inline-block; width: 100%; max-width: 200px; text-decoration: none; color: var(--ink-2); }
+.shot img { width: 100%; padding: 5px; background: #fff; box-shadow: 0 1px 1px rgba(0,0,0,.06), 3px 6px 14px -6px rgba(0,0,0,.3); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.shot > span { display: block; margin-top: 8px; font-size: var(--t-label); line-height: 1.4; letter-spacing: .02em; }
+.shot:hover img { transform: translateY(-2px); box-shadow: 0 1px 1px rgba(0,0,0,.06), 5px 12px 22px -8px rgba(0,0,0,.34); }
+.shot:hover > span { color: var(--ink); text-decoration: underline; }

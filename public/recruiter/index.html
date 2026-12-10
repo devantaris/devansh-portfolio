@@ -41,6 +41,7 @@
   <nav class="plan" aria-label="Floor plan">
     <ol>
       <li><a href="#room-1" data-room="1"><i></i><span>I</span><span class="sr"> Works</span></a></li>
+      <li class="stop"><a href="#intermission" data-room="int"><i></i><span aria-hidden="true">&nbsp;</span><span class="sr">Intermission</span></a></li>
       <li><a href="#room-2" data-room="2"><i></i><span>II</span><span class="sr"> Chronology</span></a></li>
       <li><a href="#room-3" data-room="3"><i></i><span>III</span><span class="sr"> Writings and certificates</span></a></li>
       <li><a href="#room-4" data-room="4"><i></i><span>IV</span><span class="sr"> Materials</span></a></li>
@@ -95,8 +96,8 @@
 <!-- gen:works -->
 <ol class="track" aria-label="6 works">
   <li class="work" id="work-mari">
-    <div class="canvas" style="--c: var(--c-navy);" aria-hidden="true">
-      <span class="canvas-fig">0.9851</span>
+    <div class="canvas" data-piece="mari" style="--c: var(--c-navy);" aria-hidden="true">
+      <span class="canvas-fig">0.9851<span class="canvas-unit">ROC-AUC on 284,807 card transactions</span></span>
     </div>
     <div class="wl">
       <h3 class="wl-title">MARI — Staged Fraud Engine</h3>
@@ -107,11 +108,12 @@
       </dl>
       <p class="wl-text">Routes card transactions on risk × uncertainty into five states, including ABSTAIN when evidence is thin. Zero false auto-blocks.</p>
       <p class="wl-links"><a href="https://github.com/devantaris/mari" target="_blank" rel="noopener">Repository<span class="sr"> for MARI — Staged Fraud Engine</span></a> <a href="https://mari-alpha.vercel.app" target="_blank" rel="noopener">Live demo<span class="sr"> of MARI — Staged Fraud Engine</span></a></p>
+      <a class="shot" href="https://mari-alpha.vercel.app" target="_blank" rel="noopener"><img src="../images/gallery/shots/mari-720.webp" srcset="../images/gallery/shots/mari-720.webp 720w, ../images/gallery/shots/mari-1440.webp 1440w" sizes="200px" width="1440" height="900" loading="lazy" decoding="async" alt="Screenshot of the MARI live demo."><span>Installation view: live demo<span class="sr"> of MARI (opens the demo)</span></span></a>
     </div>
   </li>
   <li class="work" id="work-ledgerswitch">
-    <div class="canvas" style="--c: var(--c-oxblood);" aria-hidden="true">
-      <span class="canvas-fig">147</span>
+    <div class="canvas" data-piece="ledgerswitch" style="--c: var(--c-oxblood);" aria-hidden="true">
+      <span class="canvas-fig">147<span class="canvas-unit">TPS sustained at 0% errors (k6)</span></span>
     </div>
     <div class="wl">
       <h3 class="wl-title">LedgerSwitch — Payment Switch &amp; Ledger</h3>
@@ -125,8 +127,8 @@
     </div>
   </li>
   <li class="work" id="work-legaliq">
-    <div class="canvas" style="--c: var(--c-forest);" aria-hidden="true">
-      <span class="canvas-fig">+69.4%</span>
+    <div class="canvas" data-piece="legaliq" style="--c: var(--c-forest);" aria-hidden="true">
+      <span class="canvas-fig">+69.4%<span class="canvas-unit">Recall@1 over an OpenAI dense baseline, LegalBench-RAG</span></span>
     </div>
     <div class="wl">
       <h3 class="wl-title">LegalIQ — Legal Document Intelligence</h3>
@@ -140,8 +142,8 @@
     </div>
   </li>
   <li class="work" id="work-vivek">
-    <div class="canvas" style="--c: var(--c-indigo);" aria-hidden="true">
-      <span class="canvas-fig">90%</span>
+    <div class="canvas" data-piece="vivek" style="--c: var(--c-indigo);" aria-hidden="true">
+      <span class="canvas-fig">90%<span class="canvas-unit">accuracy on Romanized Hinglish, up from 55%</span></span>
     </div>
     <div class="wl">
       <h3 class="wl-title">Vivek — Explainable Hate-Speech Detection</h3>
@@ -155,8 +157,8 @@
     </div>
   </li>
   <li class="work" id="work-cryptoflow">
-    <div class="canvas" style="--c: var(--c-charcoal);" aria-hidden="true">
-      <span class="canvas-fig">7/7</span>
+    <div class="canvas" data-piece="cryptoflow" style="--c: var(--c-charcoal);" aria-hidden="true">
+      <span class="canvas-fig">7/7<span class="canvas-unit">simulated attack vectors blocked</span></span>
     </div>
     <div class="wl">
       <h3 class="wl-title">CryptoFlow — Medical Data Pipeline</h3>
@@ -167,11 +169,12 @@
       </dl>
       <p class="wl-text">A six-stage cryptographic pipeline for multimodal medical bundles. Cross-modal HMAC binding stops splicing; encrypts at ~120 MB/s.</p>
       <p class="wl-links"><a href="https://github.com/devantaris/cryptoflow" target="_blank" rel="noopener">Repository<span class="sr"> for CryptoFlow — Medical Data Pipeline</span></a> <a href="https://cryptoflow-beta.vercel.app" target="_blank" rel="noopener">Live demo<span class="sr"> of CryptoFlow — Medical Data Pipeline</span></a></p>
+      <a class="shot" href="https://cryptoflow-beta.vercel.app" target="_blank" rel="noopener"><img src="../images/gallery/shots/cryptoflow-720.webp" srcset="../images/gallery/shots/cryptoflow-720.webp 720w, ../images/gallery/shots/cryptoflow-1440.webp 1440w" sizes="200px" width="1440" height="900" loading="lazy" decoding="async" alt="Screenshot of the CryptoFlow live demo."><span>Installation view: live demo<span class="sr"> of CryptoFlow (opens the demo)</span></span></a>
     </div>
   </li>
   <li class="work" id="work-satyalabel">
-    <div class="canvas" style="--c: var(--c-black);" aria-hidden="true">
-      <span class="canvas-fig">2</span>
+    <div class="canvas" data-piece="satyalabel" style="--c: var(--c-black);" aria-hidden="true">
+      <span class="canvas-fig">2<span class="canvas-unit">OCR engines; every verdict cites its rule</span></span>
     </div>
     <div class="wl">
       <h3 class="wl-title">SatyaLabel — Compliance Scanner</h3>
@@ -195,14 +198,27 @@
     <h3 class="also-head" id="h-also">Also in the collection</h3>
 <!-- gen:also -->
 <ul class="also-list">
-  <li><a href="https://edu-supervision.vercel.app" target="_blank" rel="noopener"><b>EduSupervision</b><span>AI Platform</span></a><p>Institutional platform for teacher training &amp; evaluation with Gemini-powered scoring and semantic search.</p></li>
-  <li><a href="https://leetcode-psi.vercel.app" target="_blank" rel="noopener"><b>GrindOS</b><span>DSA Prep Tracker</span></a><p>Placement-prep tracker with spaced repetition, a retro &quot;OS&quot; shell and a modern dashboard.</p></li>
+  <li><a href="https://edu-supervision.vercel.app" target="_blank" rel="noopener"><b>EduSupervision</b><span>AI Platform</span></a><p>Institutional platform for teacher training &amp; evaluation with Gemini-powered scoring and semantic search.</p><a class="shot" href="https://edu-supervision.vercel.app" target="_blank" rel="noopener"><img src="../images/gallery/shots/edusupervision-720.webp" srcset="../images/gallery/shots/edusupervision-720.webp 720w, ../images/gallery/shots/edusupervision-1440.webp 1440w" sizes="(min-width: 1024px) 15vw, 60vw" width="1440" height="900" loading="lazy" decoding="async" alt="Screenshot of the EduSupervision live demo."><span>Installation view: live demo<span class="sr"> of EduSupervision (opens the demo)</span></span></a></li>
+  <li><a href="https://leetcode-psi.vercel.app" target="_blank" rel="noopener"><b>GrindOS</b><span>DSA Prep Tracker</span></a><p>Placement-prep tracker with spaced repetition, a retro &quot;OS&quot; shell and a modern dashboard.</p><a class="shot" href="https://leetcode-psi.vercel.app" target="_blank" rel="noopener"><img src="../images/gallery/shots/grindos-720.webp" srcset="../images/gallery/shots/grindos-720.webp 720w, ../images/gallery/shots/grindos-1440.webp 1440w" sizes="(min-width: 1024px) 15vw, 60vw" width="1440" height="900" loading="lazy" decoding="async" alt="Screenshot of the GrindOS live demo."><span>Installation view: live demo<span class="sr"> of GrindOS (opens the demo)</span></span></a></li>
   <li><a href="https://github.com/devantaris/deadlinewatch" target="_blank" rel="noopener"><b>DeadlineWatch</b><span>Inbox Deadline Agent</span></a><p>Local agent that pulls actionable deadlines out of Gmail with an LLM and alerts on Telegram.</p></li>
   <li><a href="https://github.com/devantaris/SkillSync" target="_blank" rel="noopener"><b>SkillSync</b><span>Peer Skill Economy</span></a><p>Peer-to-peer course marketplace where users earn credits by teaching and spend them to learn.</p></li>
   <li><a href="https://github.com/devantaris/Biome" target="_blank" rel="noopener"><b>Biome</b><span>Focus Forest</span></a><p>Gamified focus timer where deep work grows a world: PWA + Electron desktop app.</p></li>
   <li><a href="https://devansh.qzz.io/blueprint/" target="_blank" rel="noopener"><b>Blueprint</b><span>the previous exhibition</span></a><p>The previous exhibition: an engineering-drawing portfolio with live coding telemetry, archived at /blueprint/.</p></li>
 </ul>
 <!-- /gen:also -->
+  </section>
+
+  <section class="room intermission grid" id="intermission" aria-labelledby="h-int" data-room="int">
+    <h2 class="int-head" id="h-int">Intermission</h2>
+<!-- gen:intermission -->
+<div class="int-work">
+  <figure class="print bare" tabindex="0">
+    <img src="../images/gallery/snow-redsquare-colour-1200.webp" srcset="../images/gallery/snow-redsquare-colour-720.webp 720w, ../images/gallery/snow-redsquare-colour-1200.webp 1200w" sizes="(min-width: 1024px) 62vw, 92vw" width="1200" height="800" loading="lazy" decoding="async" alt="A figure in a hood and puffer jacket, arms crossed, before snow-covered mountains. The scene is drained to grey and a red square covers the face.">
+    <img class="develop" src="../images/gallery/snow-original-colour-1200.webp" srcset="../images/gallery/snow-original-colour-720.webp 720w, ../images/gallery/snow-original-colour-1200.webp 1200w" sizes="(min-width: 1024px) 62vw, 92vw" width="1200" height="800" loading="lazy" decoding="async" alt="The same photograph before the edit, in colour, with a blue sky and the face masked by sunglasses and a scarf.">
+  </figure>
+</div>
+<p class="wl print-label int-label"><b class="wl-title">Untitled (Red Square)</b><span class="wl-year">Photograph, digital edit</span><span class="wl-hint">Hover or focus to see the frame before the edit.</span></p>
+<!-- /gen:intermission -->
   </section>
 
   <section class="room chrono" id="room-2" aria-labelledby="h-room-2" data-room="2">
@@ -244,10 +260,26 @@
       </div>
       <div class="entry-print">
         <figure class="print award" tabindex="0">
-          <img src="../images/gallery/award-silver-560.webp" width="560" height="600" loading="lazy" decoding="async" alt="Devansh Kumar, centre, holding a certificate of appreciation at a Bennett University ceremony.">
-          <img class="develop" src="../images/gallery/award-colour-560.webp" width="560" height="600" loading="lazy" decoding="async" alt="">
+          <img src="../images/gallery/award-silver-560.webp" srcset="../images/gallery/award-silver-560.webp 560w" sizes="(min-width: 1024px) 22vw, 70vw" width="560" height="600" loading="lazy" decoding="async" alt="Devansh Kumar, centre, holding a certificate of appreciation at a Bennett University ceremony.">
+          <img class="develop" src="../images/gallery/award-colour-560.webp" srcset="../images/gallery/award-colour-560.webp 560w" sizes="(min-width: 1024px) 22vw, 70vw" width="560" height="600" loading="lazy" decoding="async" alt="">
         </figure>
-        <p class="wl award-label"><b class="wl-title">Certificate of Appreciation</b><span class="wl-year">Bennett University</span></p>
+        <p class="wl print-label"><b class="wl-title">Certificate of Appreciation</b><span class="wl-year">Bennett University</span></p>
+      </div>
+      <div class="entry-wall">
+        <div class="hang hang-wide">
+          <figure class="print " tabindex="0">
+            <img src="../images/gallery/ieee-team-silver-1200.webp" srcset="../images/gallery/ieee-team-silver-720.webp 720w, ../images/gallery/ieee-team-silver-1200.webp 1200w" sizes="(min-width: 1024px) 38vw, 92vw" width="1200" height="800" loading="lazy" decoding="async" alt="Members of the IEEE Student Branch at Bennett University in front of an IEEE and Student Cabinet backdrop outside a campus building.">
+            <img class="develop" src="../images/gallery/ieee-team-colour-1200.webp" srcset="../images/gallery/ieee-team-colour-720.webp 720w, ../images/gallery/ieee-team-colour-1200.webp 1200w" sizes="(min-width: 1024px) 38vw, 92vw" width="1200" height="800" loading="lazy" decoding="async" alt="">
+          </figure>
+          <p class="wl print-label"><b class="wl-title">IEEE Student Branch, Bennett University</b></p>
+        </div>
+        <div class="hang hang-narrow">
+          <figure class="print " tabindex="0">
+            <img src="../images/gallery/triverse-screen-silver-1200.webp" srcset="../images/gallery/triverse-screen-silver-720.webp 720w, ../images/gallery/triverse-screen-silver-1200.webp 1200w" sizes="(min-width: 1024px) 22vw, 70vw" width="1200" height="542" loading="lazy" decoding="async" alt="The Triverse event website projected on a large screen in a darkened hall, showing a countdown and a register button.">
+            <img class="develop" src="../images/gallery/triverse-screen-colour-1200.webp" srcset="../images/gallery/triverse-screen-colour-720.webp 720w, ../images/gallery/triverse-screen-colour-1200.webp 1200w" sizes="(min-width: 1024px) 22vw, 70vw" width="1200" height="542" loading="lazy" decoding="async" alt="">
+          </figure>
+          <p class="wl print-label"><b class="wl-title">Triverse, launch screen</b></p>
+        </div>
       </div>
     </li>
     <li class="entry">
@@ -374,6 +406,13 @@
   <li><a href="https://leetcode.com/u/vantaris/" target="_blank" rel="noopener">LeetCode <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></li>
   <li><a href="https://www.codechef.com/users/s24cseu0828" target="_blank" rel="noopener">CodeChef <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></li>
 </ul>
+<div class="closing">
+  <figure class="print closing-print" tabindex="0">
+    <img src="../images/gallery/portrait-triverse-silver-1200.webp" srcset="../images/gallery/portrait-triverse-silver-720.webp 720w, ../images/gallery/portrait-triverse-silver-1200.webp 1200w" sizes="(min-width: 1024px) 46vw, 92vw" width="1200" height="800" loading="lazy" decoding="async" alt="Devansh Kumar, arms crossed, in a Triverse 3.0 T-shirt in a lecture hall.">
+    <img class="develop" src="../images/gallery/portrait-triverse-colour-1200.webp" srcset="../images/gallery/portrait-triverse-colour-720.webp 720w, ../images/gallery/portrait-triverse-colour-1200.webp 1200w" sizes="(min-width: 1024px) 46vw, 92vw" width="1200" height="800" loading="lazy" decoding="async" alt="">
+  </figure>
+  <p class="wl print-label closing-label"><b class="wl-title">At Triverse 3.0</b><span class="wl-year">Bennett University · Photograph</span></p>
+</div>
 <!-- /gen:exit -->
   </section>
 </main>
@@ -385,5 +424,6 @@
 
 <div class="light" aria-hidden="true"></div>
 <script src="gallery-room.js" defer></script>
+<script src="works.js" defer></script>
 </body>
 </html>
