@@ -1,10 +1,10 @@
 [
   {
     "id": "buildit",
-    "role": "Software Developer Intern",
-    "company": "BUILDIT SERVICE",
-    "location": "Gurugram, Haryana",
-    "date": "MAR 2026 – PRESENT",
+    "role": "Software Engineer Intern",
+    "company": "BUILDIT",
+    "location": "Noida, Uttar Pradesh",
+    "date": "MAR 2026 – JUL 2026",
     "points": [
       "Built lead generation automation pipelines and REST API integrations processing 500+ leads/week.",
       "Developed internal dashboards with SQL-driven analytics using Python and PostgreSQL.",
@@ -12,37 +12,19 @@
     ],
     "blueprint": {
       "order": 1,
-      "date": "Mar 2026 — Jun 2026",
-      "title": "Software Developer Intern · BuildIt",
-      "summary": "Lead-gen automation and REST integrations processing 500+ leads/week, SQL dashboards with Python/PostgreSQL, client-facing web applications across agile sprints."
-    }
-  },
-  {
-    "id": "raahi",
-    "role": "Application Developer (Flutter)",
-    "company": "RAAHI",
-    "location": "Noida, Uttar Pradesh",
-    "date": "OCT 2025 – MAR 2026",
-    "points": [
-      "Delivered a production cross-platform mobile app (iOS, Android, Web) with BLoC state management, secure auth, and SQLite persistence.",
-      "Shipped 4+ sprint releases in a lean team following full SDLC practices and rigorous testing.",
-      "Architected SQLite WAL mode caching for sub-800ms cold launches and 60fps frame rate budgets."
-    ],
-    "blueprint": {
-      "order": 3,
-      "date": "Oct 2025 — Mar 2026",
-      "title": "Application Developer · Raahi",
-      "summary": "Cross-platform Flutter app with BLoC state management, secure auth, and SQLite persistence. Shipped 4+ sprint releases. 60fps on 120Hz displays via RepaintBoundary isolation."
+      "date": "Mar 2026 — Jul 2026",
+      "title": "Software Engineer Intern · BuildIt",
+      "summary": "Lead-gen automation pipelines and REST integrations processing 500+ leads/week, SQL-driven analytics dashboards in Python/PostgreSQL, and client-facing web apps shipped across agile sprints."
     }
   },
   {
     "id": "ieee-chair",
-    "role": "Student Branch Chairperson",
+    "role": "Former Chairperson",
     "company": "IEEE STUDENT BRANCH, BENNETT UNIVERSITY",
     "location": "Greater Noida, Uttar Pradesh",
-    "date": "SEP 2025 – MAY 2026",
+    "date": "SEP 2025 – AUG 2026",
     "points": [
-      "Lead 100+ member branch across technical tracks, software divisions, and flagship initiatives.",
+      "Led a 100+ member branch across technical tracks, software divisions, and flagship initiatives.",
       "Secured ₹1.48L+ in sponsorships through structured partnership outreach.",
       "Organised Global AI Summit 2.0 (3,000–4,000+ attendees) and Triverse 3.0 (600+ participants).",
       "Led branch to 3rd place — IEEE UP Section Best Emerging Student Branch Award 2025."
@@ -51,7 +33,42 @@
       "order": 2,
       "date": "Sep 2025 — Aug 2026",
       "title": "Chairperson · IEEE Student Branch, Bennett University",
-      "summary": "Led 100+ member branch. Secured ₹1.48L+ in sponsorships. Organised Global AI Summit 2.0 (3,000–4,000+ attendees) and Triverse 3.0 (600+ participants). 3rd place IEEE UP Best Emerging Branch 2025."
+      "summary": "Led 100+ member branch. Secured ₹1.48L+ in sponsorships. Organised Global AI Summit 2.0 (3,000–4,000+ attendees) and Triverse 3.0 (600+ participants). 3rd place IEEE UP Best Emerging Student Branch 2025."
+    }
+  },
+  {
+    "id": "research",
+    "role": "Undergraduate Researcher",
+    "company": "BENNETT UNIVERSITY",
+    "location": "Greater Noida, Uttar Pradesh",
+    "date": "2025 – 2026",
+    "points": [
+      "Co-authored a methodological review on camera-based pose estimation for neurodegenerative gait monitoring, published at IEEE InterSys 2026.",
+      "Led the comparative analysis and literature synthesis, structuring vision-based kinematic methods into an evaluation framework."
+    ],
+    "blueprint": {
+      "order": 3,
+      "date": "2025 — 2026",
+      "title": "Undergraduate Research · Bennett University",
+      "summary": "Co-authored a methodological review on camera-based pose estimation for neurodegenerative gait monitoring (IEEE InterSys 2026). Led the comparative analysis and literature synthesis, structuring vision-based kinematic methods into an evaluation framework."
+    }
+  },
+  {
+    "id": "raahi",
+    "role": "Application Developer (Flutter)",
+    "company": "RAAHI",
+    "location": "Noida, Uttar Pradesh",
+    "date": "OCT 2025 – DEC 2025",
+    "points": [
+      "Built and launched a cross-platform mobile app (iOS, Android, Web) using Flutter and BLoC with an engineering team.",
+      "Implemented secure authentication and SQLite local persistence across 4+ agile sprint releases.",
+      "Held a 60fps frame budget on 120Hz displays via RepaintBoundary isolation."
+    ],
+    "blueprint": {
+      "order": 4,
+      "date": "Oct 2025 — Dec 2025",
+      "title": "Application Developer · Raahi",
+      "summary": "Built and launched a cross-platform Flutter app (iOS, Android, Web) with BLoC state management, secure auth, and SQLite persistence across 4+ agile sprint releases. 60fps on 120Hz displays via RepaintBoundary isolation."
     }
   },
   {
@@ -66,10 +83,10 @@
       "Secondary School: Sunbeam School Varuna, Varanasi — Grade 10: 95% | Grade 12: 89% (Physics, Chemistry & Math)."
     ],
     "blueprint": {
-      "order": 4,
+      "order": 5,
       "date": "2024 — 2028",
       "title": "B.Tech CSE · Bennett University",
-      "summary": "CGPA 8.75 / 10.0. IBM ML Professional Certificate (Feb 2026). FastAPI & Backend Development Specialization. Core: DSA, DBMS, OS, Computer Networks."
+      "summary": "CGPA 8.75 / 10.0. Core: DSA, OOP, DBMS, Operating Systems, Computer Networks, Software Engineering. Sunbeam School Varuna — Grade 10: 95%, Grade 12: 89% (PCM)."
     }
   }
 ]
