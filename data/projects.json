@@ -139,7 +139,7 @@
       "Docker"
     ],
     "demo": null,
-    "code": "https://github.com/devantaris/Ai-Legal-Document-Intelligence-System",
+    "code": "https://github.com/devantaris/legaliq",
     "color": "#a0ff60",
     "poster": null,
     "video": null,
@@ -179,7 +179,7 @@
         "Ollama",
         "vLLM"
       ],
-      "url": "https://github.com/devantaris/Ai-Legal-Document-Intelligence-System"
+      "url": "https://github.com/devantaris/legaliq"
     }
   },
   {
@@ -197,7 +197,7 @@
       "pytest"
     ],
     "demo": null,
-    "code": "https://github.com/devantaris/vivek",
+    "code": "https://github.com/devantaris/vivek-hate-speech",
     "color": "#b500fa",
     "poster": null,
     "video": null,
@@ -236,7 +236,7 @@
         "MuRIL",
         "FastAPI"
       ],
-      "url": "https://github.com/devantaris/vivek"
+      "url": "https://github.com/devantaris/vivek-hate-speech"
     }
   },
   {

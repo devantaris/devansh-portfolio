@@ -139,3 +139,13 @@ The fallback numbers render when the APIs fail; the LeetCode API returned 429 du
 4. Is "15+ research citations" real?
 5. Status line: what are you open to now (e.g. Summer 2027 internships / full-time)?
 6. LinkedIn: anything there that isn't on the resume site (recommendations, honors, volunteering)? Sign in to LinkedIn in the in-app browser and I'll diff it.
+
+---
+
+## Status (2026-12-10)
+
+Phases 0–9 complete. Phase 9 outcome: GitHub bio + website set, vacation status cleared,
+descriptions/topics on mari, Ledger-Switch, legaliq, vivek-hate-speech, cryptoflow, SatyaLabel,
+EduSupervision; SatyaLabel root README added; cryptoflow README clone URL/citation fixed;
+`vivek` → `vivek-hate-speech` and `Ai-Legal-Document-Intelligence-System` → `legaliq`
+(GitHub redirects the old URLs).
