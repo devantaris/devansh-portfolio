@@ -117,6 +117,40 @@ for (const [name, body] of Object.entries(regions.js)) {
   out = out.replace(re, (_, a, b) => a + body + b);
 }
 
+// ── Static fallbacks for live coding stats (shown if the live APIs fail) ─────
+const coding = optional('coding-stats.json');
+const ccPath = join(root, 'public', 'data', 'codechef.json');
+const codechef = existsSync(ccPath) ? JSON.parse(readFileSync(ccPath, 'utf8')) : null;
+const setCounter = (id, value) => {
+  if (value === undefined || value === null) return;
+  out = out.replace(
+    new RegExp(`(<b id="${id}" data-c=")[^"]*(">)[^<]*(</b>)`),
+    (_, a, b, c) => `${a}${value}${b}${value}${c}`,
+  );
+};
+const setText = (id, tag, value) => {
+  if (value === undefined || value === null) return;
+  out = out.replace(
+    new RegExp(`(<${tag} id="${id}"[^>]*>)[^<]*(</${tag}>)`),
+    (_, a, b) => `${a}${esc(value)}${b}`,
+  );
+};
+if (coding?.leetcode) {
+  const lc = coding.leetcode;
+  setCounter('lc-total', lc.solved);
+  setCounter('lc-easy', lc.easy);
+  setCounter('lc-med', lc.medium);
+  setCounter('lc-hard', lc.hard);
+  setText('lc-active-days', 'b', lc.activeDays);
+  setText('lc-streak', 'b', `${lc.maxStreak}-Day`);
+}
+if (codechef?.rating) {
+  setCounter('cc-rating', codechef.rating);
+  setCounter('cc-max', codechef.highestRating);
+  if (codechef.lastContest?.rank) setText('cc-rank', 'b', `Rank ${codechef.lastContest.rank}`);
+  if (codechef.lastContest?.name) setText('cc-contest-name', 'span', codechef.lastContest.name);
+}
+
 if (process.argv.includes('--check')) {
   if (out !== before) {
     console.error('build-blueprint: public/blueprint.html is out of date — run `npm run blueprint`');

@@ -28,6 +28,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Refresh Blueprint Fallback Values
+        run: node scripts/build-blueprint.mjs
+
       - name: Commit & Push if Updated
         run: |
           git config --global user.name "github-actions[bot]"

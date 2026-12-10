@@ -1,0 +1,12 @@
+{
+  "note": "Static fallbacks shown when the live LeetCode API is unavailable. CodeChef fallbacks come from public/data/codechef.json (synced by CI).",
+  "leetcode": {
+    "updatedAt": "2026-12-10",
+    "solved": 57,
+    "easy": 33,
+    "medium": 22,
+    "hard": 2,
+    "activeDays": 37,
+    "maxStreak": 13
+  }
+}
