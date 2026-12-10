@@ -2,33 +2,36 @@
   {
     "id": "mari",
     "name": "MARI — Staged Fraud Engine",
-    "tagline": "Staged uncertainty-aware decisioning pipeline routing 284k+ transactions. 100% DECLINE precision.",
+    "tagline": "Risk × uncertainty routing engine for card fraud: 0.9851 ROC-AUC on 284,807 transactions, zero false auto-blocks.",
     "tech": [
       "Python",
       "FastAPI",
       "XGBoost",
+      "Isolation Forest",
       "Calibrated SVM",
       "Dempster-Shafer",
       "SHAP",
-      "PostgreSQL"
+      "Docker",
+      "Railway"
     ],
     "demo": "https://mari-alpha.vercel.app",
     "code": "https://github.com/devantaris/mari",
     "color": "#00e5ff",
     "poster": null,
     "video": null,
-    "impact": "284k txns · 100% DECLINE precision · 86.73% recall · Sub-100ms",
+    "impact": "0.9851 ROC-AUC · 284,807 txns · 100% DECLINE precision · 74.4% Brier reduction",
     "specs": [
-      "Architected a 4-component staged decisioning pipeline routing 284K+ transactions through distinct uncertainty layers: V1 (abstention-aware XGBoost ensemble router with Isolation Forest novelty detection), V2 (calibrated SVM second-opinion for epistemic uncertainty resolution), V3 (Dempster-Shafer belief fusion across 3 independent evidence sources), and V4 (SHAP-backed structured deferral replacing human queues).",
-      "Achieved 100% automation rate (101 → 92 → 72 → 0 human review cases across stages), 86.73% fraud recall, 100% DECLINE precision (zero false blocks on legitimate transactions); deployed FastAPI REST API with sub-100ms inference.",
-      "Designed cost-aware routing architecture with formal BPA-to-Belief/Plausibility/Ignorance extraction, isotonic calibration (74.4% Brier reduction), and machine-readable PEND reason codes per transaction."
+      "Architected a 2D Risk × Uncertainty routing matrix over a 5-model bootstrap XGBoost ensemble, ensemble disagreement and Isolation Forest novelty, producing 5 actionable states (APPROVE, STEP_UP_AUTH, ESCALATE_INVEST, DECLINE, ABSTAIN).",
+      "Achieved 0.9851 ROC-AUC on 284,807 transactions (0.172% fraud) and a 74.4% Brier score reduction via isotonic calibration; every response carries a cost simulation (expected loss, net utility).",
+      "Eliminated manual review across 4 versions: a PCA-space SVM second opinion clears 16.07% of abstentions, Dempster-Shafer fusion automates 44.44% of escalations, and SHAP-backed deferral closes the loop — a 100% automated decision lifecycle with zero false auto-blocks, served on FastAPI + Railway.",
+      "First-author paper \"Knowing When Not to Decide\" is under review at IEEE Access."
     ],
     "featured": true,
     "blueprint": {
       "order": 1,
       "short": "MARI Engine",
-      "subtitle": "Applied ML · IEEE TDSC (targeting)",
-      "desc": "Staged uncertainty-aware decisioning pipeline routing 284K+ transactions through distinct uncertainty layers. Routes on risk × uncertainty into 5 states including ABSTAIN — it refuses to force a call when evidence is thin.",
+      "subtitle": "Applied ML · IEEE Access (under review)",
+      "desc": "Routes 284,807 transactions on risk × uncertainty into 5 states, including ABSTAIN: it refuses to force a call when evidence is thin. SVM second opinion, Dempster-Shafer fusion and SHAP deferral take manual review to zero.",
       "stages": [
         "Score",
         "Uncert.",
@@ -47,84 +50,208 @@
       ],
       "tags": [
         "XGBoost",
-        "SHAP",
+        "Isolation Forest",
         "Dempster-Shafer",
-        "FastAPI",
-        "PostgreSQL"
+        "SHAP",
+        "FastAPI"
       ],
       "url": "https://mari-alpha.vercel.app"
     }
   },
   {
-    "id": "edusupervision",
-    "name": "EduSupervision — AI Platform",
-    "tagline": "Scalable institutional platform for teacher training & evaluation with semantic vector search.",
+    "id": "ledgerswitch",
+    "name": "LedgerSwitch — Payment Switch & Ledger",
+    "tagline": "Multi-PSP payment switch on a double-entry ledger that never loses or double-charges money.",
     "tech": [
-      "Next.js 14",
-      "React 19",
-      "FastAPI",
+      "Java 21",
+      "Spring Boot 3.5",
       "PostgreSQL 16",
-      "pgvector",
+      "Kafka",
       "Redis",
-      "Celery",
-      "Docker"
+      "Resilience4j",
+      "Testcontainers",
+      "k6",
+      "Prometheus",
+      "Grafana",
+      "OpenTelemetry",
+      "Docker Compose"
     ],
-    "demo": "https://edu-supervision.vercel.app",
-    "code": "https://github.com/devantaris/edu-supervision",
-    "color": "#a0ff60",
+    "demo": null,
+    "code": "https://github.com/devantaris/Ledger-Switch",
+    "color": "#ffaa00",
     "poster": null,
     "video": null,
-    "impact": "pgvector semantic search · Celery + Redis queues · RBAC · Docker Compose",
+    "impact": "147 TPS @ 0% errors · exactly-once charging · ~10s PSP failover · 62 tests",
     "specs": [
-      "Built a scalable platform for teacher training & evaluation with async FastAPI backend, PostgreSQL with pgvector for semantic plagiarism detection, and Celery + Redis task queue for background AI inference and OCR jobs.",
-      "Designed RBAC system (Super Admin / Institution Admin / Teacher) with RS256 JWT auth, PgBouncer connection pooling, SQLAlchemy 2.0 async ORM; containerized full stack with Docker Compose.",
-      "Implemented real-time job status streaming, automated performance scorecard generation, and administrative audit logging."
+      "Payment switch routing across multiple PSPs with a balanced double-entry ledger; journals post exactly once per business reference, and 100 threads racing on one idempotency key produce exactly one PSP charge.",
+      "k6 load tests sustained 147 TPS at 150 req/s offered (p99 1.83s) with 0% errors; ledger invariants held across ~48,000 payments after Postgres group-commit tuning lifted an earlier ~118 TPS ceiling.",
+      "Routing via Laplace-smoothed success rate or Thompson sampling with per-PSP Resilience4j circuit breakers: traffic left a degraded PSP in ~10s, and 96.4% of payments were captured although only 87.7% of PSP attempts succeeded.",
+      "Exactly-once settlement reconciliation over 5,300 payments with zero missing ledger entries; 62 tests including jqwik property tests and Toxiproxy fault injection."
     ],
     "featured": true,
     "blueprint": {
       "order": 2,
-      "short": "EduSupervision",
-      "subtitle": "Scalable Institutional Platform",
-      "desc": "Scalable platform for teacher training and evaluation with async FastAPI backend, PostgreSQL with pgvector for semantic plagiarism detection, and Celery + Redis task queue for background AI inference.",
+      "short": "LedgerSwitch",
+      "subtitle": "Fintech backend · Java / Spring Boot",
+      "desc": "Payment switch on a double-entry ledger that routes across PSPs and never loses or double-charges money. Thompson-sampling routing with circuit breakers moved traffic off a degraded PSP in ~10s; ledger invariants held across ~48,000 payments.",
       "stages": [
-        "Ingest",
-        "Embed",
-        "Score",
-        "Report"
+        "Idempot.",
+        "Route",
+        "Capture",
+        "Post"
       ],
       "metrics": [
         [
-          "pgvector",
-          "Semantic Search"
+          "147",
+          "TPS · 0% errors"
         ],
         [
-          "RBAC",
-          "3-tier access"
+          "96.4%",
+          "Captured in failover"
         ]
       ],
       "tags": [
-        "Next.js 14",
-        "FastAPI",
+        "Java 21",
+        "Spring Boot",
         "PostgreSQL",
-        "pgvector",
+        "Kafka",
         "Redis",
-        "Celery",
-        "Docker"
+        "Resilience4j"
       ],
-      "url": "https://edu-supervision.vercel.app"
+      "url": "https://github.com/devantaris/Ledger-Switch"
+    }
+  },
+  {
+    "id": "legaliq",
+    "name": "LegalIQ — Legal Document Intelligence",
+    "tagline": "Sovereign multi-tenant legal RAG engine with hybrid retrieval and citation-grounded answers.",
+    "tech": [
+      "Python 3.12",
+      "FastAPI",
+      "PostgreSQL 16",
+      "pgvector (HNSW)",
+      "BM25",
+      "Redis",
+      "Ollama",
+      "vLLM",
+      "React 19",
+      "TypeScript",
+      "Docker"
+    ],
+    "demo": null,
+    "code": "https://github.com/devantaris/Ai-Legal-Document-Intelligence-System",
+    "color": "#a0ff60",
+    "poster": null,
+    "video": null,
+    "impact": "+69.4% Recall@1 · 0.284 MRR on LegalBench-RAG · NLI citation guard",
+    "specs": [
+      "Self-hosted multi-tenant legal RAG backend fusing bge-m3 pgvector HNSW and PostgreSQL BM25 via Reciprocal Rank Fusion.",
+      "Benchmarked on Stanford LegalBench-RAG against a hosted OpenAI dense baseline: Recall@1 14.4% vs 8.5% (+69.4%), Recall@8 46.2% vs 31.9%, MRR 0.284 vs 0.218 (+30.3%).",
+      "Sentence-level NLI entailment guard blocks unsupported numeric claims; Redis async ingestion workers with SSE streaming, 5-role RBAC with audit logs, and native Word track-changes redline export."
+    ],
+    "featured": true,
+    "blueprint": {
+      "order": 3,
+      "short": "LegalIQ",
+      "subtitle": "LLM / RAG systems",
+      "desc": "Self-hosted multi-tenant legal RAG engine: bge-m3 vectors and BM25 fused by Reciprocal Rank Fusion, an NLI guard that blocks unsupported citations, and native Word track-changes redlines.",
+      "stages": [
+        "Ingest",
+        "Embed",
+        "Fuse",
+        "Verify"
+      ],
+      "metrics": [
+        [
+          "+69.4%",
+          "Recall@1 vs OpenAI"
+        ],
+        [
+          "0.284",
+          "MRR"
+        ]
+      ],
+      "tags": [
+        "FastAPI",
+        "pgvector",
+        "BM25",
+        "Redis",
+        "Ollama",
+        "vLLM"
+      ],
+      "url": "https://github.com/devantaris/Ai-Legal-Document-Intelligence-System"
+    }
+  },
+  {
+    "id": "vivek",
+    "name": "Vivek — Explainable Hate-Speech Detection",
+    "tagline": "Reward-aligned, explainable hate-speech detection that works on Romanized Hinglish.",
+    "tech": [
+      "Python",
+      "PyTorch",
+      "Qwen2.5-1.5B (LoRA)",
+      "GRPO / DPO",
+      "Google MuRIL",
+      "FastAPI",
+      "Gradio",
+      "pytest"
+    ],
+    "demo": null,
+    "code": "https://github.com/devantaris/vivek",
+    "color": "#b500fa",
+    "poster": null,
+    "video": null,
+    "impact": "Hinglish 55% → 90% · 0.952 Macro-F1 · BPSN fairness +0.270 · <65ms API",
+    "specs": [
+      "Team capstone (4 members, supervised by Dr. Pradeepika Verma): dual-stack moderation pipeline pairing TF-IDF and Google MuRIL with a Qwen2.5-1.5B LoRA model aligned via a composite label/faithfulness/bias reward.",
+      "Lifted Romanized Hinglish accuracy from 55.0% to 90.0% with phonetic canonicalization; calibrated Macro-F1 0.952 and AUC 0.994 for the reward-aligned model.",
+      "Raised BPSN fairness AUC by up to +0.270 across protected groups; FastAPI service under 65ms with PII sanitization, a Gradio rationale UI, and 101 passing tests."
+    ],
+    "featured": true,
+    "blueprint": {
+      "order": 4,
+      "short": "Vivek",
+      "subtitle": "NLP research · team capstone",
+      "desc": "Explainable hate-speech detection that holds up on Romanized Hinglish. MuRIL plus a Qwen2.5 LoRA model aligned with a composite reward that penalises identity-term shortcuts. Built with a team of four.",
+      "stages": [
+        "Clean",
+        "Encode",
+        "Align",
+        "Explain"
+      ],
+      "metrics": [
+        [
+          "90%",
+          "Hinglish accuracy"
+        ],
+        [
+          "0.952",
+          "Macro-F1"
+        ]
+      ],
+      "tags": [
+        "PyTorch",
+        "Qwen2.5 LoRA",
+        "GRPO / DPO",
+        "MuRIL",
+        "FastAPI"
+      ],
+      "url": "https://github.com/devantaris/vivek"
     }
   },
   {
     "id": "cryptoflow",
-    "name": "CryptoFlow — Medical Pipeline",
-    "tagline": "5-stage cryptographic pipeline for multimodal medical data with cross-modal HMAC binding.",
+    "name": "CryptoFlow — Medical Data Pipeline",
+    "tagline": "6-stage cryptographic pipeline for multimodal medical bundles with cross-modal HMAC binding.",
     "tech": [
       "Python",
       "AES-256-GCM",
       "HMAC-SHA-256",
       "RSA-OAEP",
+      "Dempster-Shafer",
+      "Deep Evidential Learning",
       "DICOM",
-      "Pytest",
+      "pytest",
       "Typer CLI"
     ],
     "demo": "https://cryptoflow-beta.vercel.app",
@@ -132,18 +259,18 @@
     "color": "#ff5500",
     "poster": null,
     "video": null,
-    "impact": "120+ MB/s encryption · <0.1% overhead · 100% defense across 7 attack vectors",
+    "impact": "~120 MB/s encrypt · ~131 MB/s decrypt · 7/7 attacks blocked · 76 tests",
     "specs": [
-      "Engineered a 5-stage cryptographic pipeline for multimodal medical data (DICOM, EHR, reports) achieving 120+ MB/s encryption and 130+ MB/s decryption with <0.1% storage overhead.",
-      "Custom binary container format with cross-modal HMAC binding to prevent splicing attacks; RSA-OAEP digital envelope for secure key transit.",
-      "Built empirical threat simulator validating 100% defense across 7 attack vectors (bit flip, intra-bundle swap, cross-patient swap, truncation, injection, manifest forgery, key mismatch)."
+      "Engineered a 6-stage cryptographic pipeline and custom binary container for multimodal medical bundles (DICOM, radiology reports, EHR): 119.94 MB/s encryption and 131.49 MB/s decryption on a 25 MB bundle, with <0.1% storage overhead for bundles of 1 MB or more.",
+      "Cross-modal HMAC-SHA-256 binding blocks splicing attacks; RSA-OAEP digital envelope for key transit; security argued under a Dolev-Yao threat model, with 100% defense across 7 simulated attack vectors.",
+      "Pre-encryption uncertainty stage comparing Dempster-Shafer and Deep Evidential Learning (3 ms overhead); 76 tests, 37 of them for uncertainty quantification."
     ],
     "featured": true,
     "blueprint": {
-      "order": 3,
+      "order": 5,
       "short": "CryptoFlow",
       "subtitle": "Security research",
-      "desc": "5-stage cryptographic pipeline for multimodal medical data. Cross-modal HMAC binding blocks splicing attacks. Custom binary container format with RSA-OAEP digital envelope for secure key transit.",
+      "desc": "6-stage cryptographic pipeline for multimodal medical data. Cross-modal HMAC binding blocks splicing attacks, an RSA-OAEP envelope protects keys in transit, and a Dolev-Yao threat model backs the claims.",
       "stages": [
         "Ingest",
         "AES-GCM",
@@ -172,7 +299,7 @@
   {
     "id": "satyalabel",
     "name": "SatyaLabel — Compliance Scanner",
-    "tagline": "Legal Metrology label compliance scanner with dual-engine OCR and an explainable rule engine.",
+    "tagline": "Legal Metrology label compliance scanner with dual-engine OCR and an explainable rule engine (SIH 2026).",
     "tech": [
       "Flutter",
       "Dart",
@@ -185,21 +312,21 @@
     ],
     "demo": null,
     "code": "https://github.com/devantaris/SatyaLabel",
-    "color": "#ffaa00",
+    "color": "#00e5ff",
     "poster": null,
     "video": null,
     "impact": "Dual-engine OCR · Explainable rule engine · PostGIS geo-tagging",
     "specs": [
-      "Built a Legal Metrology label compliance scanner combining dual-engine OCR with OpenCV preprocessing to extract and validate mandated label fields.",
-      "Designed an explainable rule engine where every pass/fail verdict is traceable to a specific regulation clause, served through an async Celery/Redis pipeline.",
-      "Geo-tagged compliance findings with PostGIS and deployed the full stack with Docker."
+      "Built for Smart India Hackathon 2026 (SIH26034): a Legal Metrology label compliance scanner combining dual-engine OCR with OpenCV preprocessing to extract and validate mandated label fields.",
+      "Explainable rule engine where every pass/fail verdict is traceable to a specific regulation clause, served through an async Celery/Redis pipeline.",
+      "Geo-tagged compliance findings with PostGIS, court-ready PDF evidence, and a Dockerized stack."
     ],
     "featured": true,
     "blueprint": {
-      "order": 4,
+      "order": 6,
       "short": "SatyaLabel",
       "subtitle": "SIH 2026 · SIH26034",
-      "desc": "Legal Metrology label compliance scanner with dual-engine OCR and explainable rule engine. Every pass/fail verdict is traceable to a specific regulation clause. Court-ready PDF evidence with PostGIS geo-tagging.",
+      "desc": "Legal Metrology label compliance scanner with dual-engine OCR and an explainable rule engine. Every pass/fail verdict is traceable to a specific regulation clause. Court-ready PDF evidence with PostGIS geo-tagging.",
       "stages": [
         "Scan",
         "OCR",
@@ -228,98 +355,156 @@
     }
   },
   {
-    "id": "raahi",
-    "name": "Raahi — Mobile Client",
-    "tagline": "Cross-platform mobile application shipped across 4+ sprints with BLoC state management and SQLite.",
+    "id": "edusupervision",
+    "name": "EduSupervision — AI Platform",
+    "tagline": "Institutional platform for teacher training & evaluation with Gemini-powered scoring and semantic search.",
     "tech": [
-      "Flutter",
-      "Dart",
-      "BLoC",
-      "SQLite",
-      "REST APIs"
+      "Next.js 14",
+      "React 19",
+      "FastAPI",
+      "Python 3.12",
+      "PostgreSQL 16",
+      "pgvector",
+      "Redis",
+      "Celery",
+      "Gemini",
+      "Docker"
     ],
-    "demo": null,
-    "code": "https://github.com/devantaris/flutter-ott-app",
-    "color": "#b500fa",
+    "demo": "https://edu-supervision.vercel.app",
+    "code": "https://github.com/devantaris/EduSupervision",
+    "color": "#a0ff60",
     "poster": null,
     "video": null,
-    "impact": "60fps rendering · Offline-first · BLoC state mgmt · 4+ sprint releases",
+    "impact": "pgvector semantic search · Celery + Redis queues · 3-tier RBAC",
     "specs": [
-      "Delivered a production cross-platform mobile app (iOS, Android, Web) with BLoC state management, secure auth, and SQLite persistence.",
-      "Shipped 4+ sprint releases in a lean team following full SDLC practices, integrating real-time telemetry and state caching.",
-      "Consistent 60fps on 120Hz displays via RepaintBoundary isolation; GPU frame budget under 6ms."
+      "Async FastAPI backend with PostgreSQL + pgvector for semantic plagiarism detection and a Celery + Redis queue for background AI inference (Gemini 2.0 Flash) and OCR (PyMuPDF).",
+      "RBAC (Super Admin / Institution Admin / Teacher) with RS256 JWT auth, PgBouncer pooling, SQLAlchemy 2.0 async ORM and Alembic migrations; Postgres, PgBouncer and Redis run in Docker Compose.",
+      "Real-time job status streaming, automated performance scorecards, and administrative audit logging."
+    ],
+    "featured": false
+  },
+  {
+    "id": "grindos",
+    "name": "GrindOS — DSA Prep Tracker",
+    "tagline": "Placement-prep tracker with spaced repetition, a retro \"OS\" shell and a modern dashboard.",
+    "tech": [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Supabase",
+      "Recharts",
+      "Vitest"
+    ],
+    "demo": "https://leetcode-psi.vercel.app",
+    "code": "https://github.com/devantaris/leetcode",
+    "color": "#00e5ff",
+    "poster": null,
+    "video": null,
+    "impact": "332 curated problems · 25-week plan · SM-2 spaced repetition",
+    "specs": [
+      "Curated 332-problem, 25-week DSA plan with SM-2 spaced-repetition review scheduling.",
+      "Two interfaces over one Supabase backend (Postgres, Row Level Security, Auth): a retro OS-style shell and a modern analytics dashboard.",
+      "30 Vitest tests; deployed on Vercel."
+    ],
+    "featured": false
+  },
+  {
+    "id": "deadlinewatch",
+    "name": "DeadlineWatch — Inbox Deadline Agent",
+    "tagline": "Local agent that pulls actionable deadlines out of Gmail with an LLM and alerts on Telegram.",
+    "tech": [
+      "Python",
+      "IMAP",
+      "SQLite",
+      "Telegram Bot API",
+      "OpenAI-compatible LLMs"
+    ],
+    "demo": null,
+    "code": "https://github.com/devantaris/deadlinewatch",
+    "color": "#ffaa00",
+    "poster": null,
+    "video": null,
+    "impact": "Zero dependencies · Works with Groq / OpenRouter / Ollama · 5-min polling",
+    "specs": [
+      "Standard-library Python agent that polls Gmail over IMAP, extracts deadlines with any OpenAI-compatible LLM, stores them in SQLite, and pings Telegram instantly when something is due soon.",
+      "Recovers from hallucinated email IDs, splits oversized batches and self-throttles to stay within tokens-per-minute limits."
     ],
     "featured": false
   },
   {
     "id": "skillsync",
     "name": "SkillSync — Peer Skill Economy",
-    "tagline": "Decentralized peer course-credit marketplace with RLS-secured ledger and Razorpay checkout.",
+    "tagline": "Peer-to-peer course marketplace where users earn credits by teaching and spend them to learn.",
     "tech": [
-      "React",
+      "React 19",
+      "Vite",
       "Node.js",
+      "Express",
       "Supabase",
       "PostgreSQL",
-      "Razorpay",
-      "Zustand"
+      "Razorpay"
     ],
-    "demo": "https://skill-sync-steel-rho.vercel.app",
+    "demo": null,
     "code": "https://github.com/devantaris/SkillSync",
     "color": "#00e5ff",
     "poster": null,
     "video": null,
-    "impact": "ACID credit ledger · RLS policies · HMAC-verified webhooks",
+    "impact": "Credit economy · Supabase RLS · Razorpay checkout · AI course validation",
     "specs": [
-      "Peer-powered skill economy platform where users share knowledge through courses, earn credits, and spend credits to learn.",
-      "Double-entry credit ledger in PostgreSQL with ACID transactions and trigger-enforced balance invariants, protected by Supabase Row Level Security policies.",
-      "Razorpay checkout with HMAC-SHA256 webhook signature verification."
+      "Skill-sharing platform where creators publish courses, earn credits (85% creator share) and spend them to learn; new users start with 100 credits.",
+      "AI course validator scores submissions 0–100 and gates publishing at 70+.",
+      "Credit ledger with transaction history on Supabase with Row Level Security, Google OAuth, and Razorpay credit packs with server-side payment verification."
     ],
     "featured": false
   },
   {
     "id": "biome",
     "name": "Biome — Focus Forest",
-    "tagline": "A world-building productivity desktop app built with Electron, React, and procedural generation.",
+    "tagline": "Gamified focus timer where deep work grows a world: PWA + Electron desktop app.",
     "tech": [
       "TypeScript",
-      "React",
+      "React 19",
       "Electron",
       "Firebase",
       "Vite",
-      "Canvas API"
+      "Tailwind CSS",
+      "Web Audio API"
     ],
     "demo": null,
     "code": "https://github.com/devantaris/Biome",
     "color": "#a0ff60",
     "poster": null,
     "video": null,
-    "impact": "Territory expansion · Global leaderboard · 30+ achievements",
+    "impact": "PWA + Electron · Firestore sync · 30+ achievements · Global leaderboard",
     "specs": [
-      "Gamified productivity desktop app where deep work leaves a tangible, beautiful trace — complete focus sessions to earn plants with a rarity system, then place them on your personal world grid.",
-      "Features territory expansion, real-time global leaderboard, XP levels, 30+ achievements, and bidirectional Electron IPC communication."
+      "Complete focus sessions (5–120 min) to earn plants across rarity tiers from Common to Legendary, then place them on a personal world grid that expands as you level up.",
+      "Installable offline PWA plus an Electron desktop build with a floating mini-timer, system tray and global shortcut; Google sign-in with Firestore cross-device sync.",
+      "Global leaderboard, XP levels, 30+ achievements, streak freezes, calendar heatmap and 5 ambient soundscapes."
     ],
     "featured": false
   },
   {
     "id": "portfolio",
-    "name": "Devansh Portfolio — Core Telemetry System",
-    "tagline": "Minimal, high-performance editorial portfolio with Lenis smooth scrolling and live telemetry.",
+    "name": "Devansh Portfolio — Blueprint",
+    "tagline": "This site: an engineering-drawing portfolio with live coding telemetry, generated from JSON.",
     "tech": [
+      "HTML",
+      "JavaScript",
+      "GSAP",
       "Next.js 16",
       "TypeScript",
-      "Three.js",
-      "Framer Motion",
-      "Tailwind CSS"
+      "GitHub Actions"
     ],
-    "demo": null,
+    "demo": "https://devansh.qzz.io",
     "code": "https://github.com/devantaris/devansh-portfolio",
     "color": "#b500fa",
     "poster": null,
     "video": null,
-    "impact": "Next.js 16 · Static export · Zero layout shift",
+    "impact": "JSON-driven content · Live GitHub / LeetCode / CodeChef sync · Static export",
     "specs": [
-      "This portfolio site features a sleek editorial interface, kinetic orbital tech stack visualizer, responsive contact matrix, and live GitHub contribution telemetry.",
-      "Built with Next.js 16 static export and Lenis for silky-smooth physics and zero layout shifts."
+      "Single-page \"blueprint\" interface with an animated isometric systems diagram, GSAP scroll choreography and a canvas particle footer.",
+      "All content is generated from data/*.json at build time; GitHub Actions refresh GitHub contributions and CodeChef ratings every 4 hours."
     ],
     "featured": false
   }

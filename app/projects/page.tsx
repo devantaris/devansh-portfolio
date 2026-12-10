@@ -29,9 +29,12 @@ export default function AllProjectsPage() {
             if (activeFilter === 'FEATURED') return p.featured;
             if (activeFilter === 'AI & ML') {
                 return (
-                    p.tech.some((t) => ['Python', 'FastAPI', 'XGBoost', 'SVM', 'Machine Learning', 'AI', 'pgvector'].includes(t)) ||
-                    p.id === 'mari' || p.id === 'edusupervision'
+                    p.tech.some((t) => ['XGBoost', 'Calibrated SVM', 'SHAP', 'PyTorch', 'pgvector', 'pgvector (HNSW)', 'Ollama', 'Gemini', 'OpenAI-compatible LLMs'].includes(t)) ||
+                    ['mari', 'legaliq', 'vivek', 'edusupervision'].includes(p.id)
                 );
+            }
+            if (activeFilter === 'BACKEND') {
+                return p.tech.some((t) => ['Java 21', 'Spring Boot 3.5', 'Kafka', 'FastAPI', 'Express', 'PostgreSQL', 'PostgreSQL 16', 'Redis'].includes(t));
             }
             if (activeFilter === 'CRYPTO') {
                 return (
@@ -42,7 +45,7 @@ export default function AllProjectsPage() {
             if (activeFilter === 'MOBILE & GIS') {
                 return (
                     p.tech.some((t) => ['Flutter', 'PostGIS', 'Dart', 'OpenCV', 'BLoC'].includes(t)) ||
-                    p.id === 'satyalabel' || p.id === 'raahi'
+                    p.id === 'satyalabel'
                 );
             }
             return true;
@@ -51,8 +54,9 @@ export default function AllProjectsPage() {
 
     const filterTabs = [
         { id: 'ALL', label: `ALL SYSTEMS (${projectData.length})` },
-        { id: 'FEATURED', label: 'FLAGSHIP ARCHITECTURE (4)' },
+        { id: 'FEATURED', label: `FLAGSHIP ARCHITECTURE (${projectData.filter((p) => p.featured).length})` },
         { id: 'AI & ML', label: 'AI & ML' },
+        { id: 'BACKEND', label: 'BACKEND & FINTECH' },
         { id: 'CRYPTO', label: 'CRYPTOGRAPHY' },
         { id: 'MOBILE & GIS', label: 'MOBILE & GIS' },
     ];
