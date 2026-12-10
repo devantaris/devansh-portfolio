@@ -25,8 +25,8 @@ The portfolio is structured around the **DEVANTARIS Blueprint Engine** (`public/
 │ 01 / 06 │ Index & System Identity    │ Isometric Block Diagram & Audio │
 │ 02 / 06 │ Selected Work              │ Production Projects & Demos     │
 │ 03 / 06 │ Live Code Activity         │ Heatmap, LeetCode & CodeChef    │
-│ 04 / 06 │ Research & Publications    │ Staged Decisioning & Citations  │
-│ 05 / 06 │ Path & Experience          │ Interactive Career Timeline     │
+│ 04 / 06 │ Research & Certifications  │ Papers, Book & Credentials      │
+│ 05 / 06 │ Path & Toolkit             │ Career Timeline & Skills        │
 │ 06 / 06 │ Contact Matrix             │ Direct Telemetry & Dispatch     │
 └─────────┴────────────────────────────┴─────────────────────────────────┘
 ```
@@ -37,11 +37,13 @@ The portfolio is structured around the **DEVANTARIS Blueprint Engine** (`public/
 - **System Telemetry:** Real-time localized coordinates, scale indicators (`Scale 1:1`), dark/light blueprint theme toggle, verified engineering stamp, direct resume download, and quick contact modal.
 
 ### Sheet 02 / 06 — Selected Work (`#work`)
-- **MARI (Staged Fraud Engine):** 4-component staged decisioning pipeline processing 284K+ transactions with 100% DECLINE precision, 86.73% fraud recall, and sub-100ms inference (`FastAPI`, `XGBoost`, `Calibrated SVM`, `Dempster-Shafer`, `SHAP`).
-- **EduSupervision (AI Platform):** Institutional teacher training & evaluation platform featuring `pgvector` semantic plagiarism search, async Celery + Redis queues, RS256 JWT RBAC, and containerized deployment.
-- **CryptoFlow (Medical Data Pipeline):** 5-stage cryptographic pipeline for multimodal medical data (DICOM, EHR) delivering 120+ MB/s encryption, cross-modal HMAC binding against splicing, and threat-tested defenses across 7 attack vectors.
-- **SatyaLabel (Compliance Scanner):** Legal Metrology scanner combining OpenCV preprocessing, dual-engine OCR, an explainable clause-level rule engine, and PostGIS geo-tagging.
-- **SkillSync & Biome:** Peer-to-peer credit economies with ACID Postgres ledgers and gamified Electron desktop productivity environments.
+- **MARI (Staged Fraud Engine):** Risk × uncertainty routing over 284,807 transactions into 5 decision states; 0.9851 ROC-AUC, 100% DECLINE precision, zero false auto-blocks (`FastAPI`, `XGBoost`, `Isolation Forest`, `Dempster-Shafer`, `SHAP`). Paper under review at IEEE Access.
+- **LedgerSwitch (Payment Switch):** Multi-PSP payment switch on a double-entry ledger; 147 TPS at 0% errors, exactly-once charging, ~10s PSP failover with Thompson-sampling routing (`Java 21`, `Spring Boot`, `PostgreSQL`, `Kafka`, `Redis`).
+- **LegalIQ (Legal RAG):** Sovereign multi-tenant legal RAG with bge-m3 + BM25 fusion; +69.4% Recall@1 over an OpenAI baseline on LegalBench-RAG, NLI citation guard (`FastAPI`, `pgvector`, `Ollama`, `vLLM`).
+- **Vivek (Hate-Speech XAI):** Team capstone; reward-aligned Qwen2.5 LoRA + MuRIL lifting Hinglish accuracy from 55% to 90% (`PyTorch`, `GRPO/DPO`).
+- **CryptoFlow (Medical Data Pipeline):** 6-stage cryptographic pipeline (~120 MB/s), cross-modal HMAC binding, Dolev-Yao threat model, 7/7 attack vectors blocked.
+- **SatyaLabel (Compliance Scanner, SIH 2026):** Dual-engine OCR with an explainable clause-level rule engine and PostGIS geo-tagging.
+- More on `/projects`: EduSupervision, GrindOS, DeadlineWatch, SkillSync, Biome.
 
 ### Sheet 03 / 06 — Live Code Activity (`#code-activity`)
 - **Rolling 365-Day GitHub Contribution Heatmap:**
@@ -51,17 +53,15 @@ The portfolio is structured around the **DEVANTARIS Blueprint Engine** (`public/
 - **LeetCode Telemetry:** Direct Alfa LeetCode API integration binding total solved metrics, difficulty breakdown (Easy / Medium / Hard), active days, and calendar streak counters.
 - **CodeChef Competitive Standing:** Automated live scraper extracting current rating, 2-star badge, division status (Div 3), highest rating, and latest contest ranking.
 
-### Sheet 04 / 06 — Research & Publications (`#research`)
-- **First-Author Research Manuscript:** *"Knowing When Not to Decide: A Staged Uncertainty-Aware Framework for Fraud Decisioning"* (Targeting IEEE TDSC).
-- **Published Book (Co-Author):** *Simply Universe* (Pothi Publications) — systemic exploration of cosmological physical architectures.
-- **Professional Accreditations:** IBM Machine Learning Professional Certificate (`TYJU31W22CSJ`) and Advanced Asynchronous FastAPI Backend Architecture.
+### Sheet 04 / 06 — Research, Publications & Certifications (`#research`)
+- *"Knowing When Not to Decide"* — first author, under review at IEEE Access.
+- *"From Signals to Skeletons"* — co-author, IEEE InterSys 2026 ([DOI](https://doi.org/10.1109/intersys69825.2026.11565413)).
+- *Simply Universe* — co-authored book.
+- Certifications: Stanford/DeepLearning.AI ML Specialization, Microsoft AI & ML Engineering, AWS Academy (Generative AI, Cloud, Cloud Security), FastAPI & Backend Development, IBM ML Professional Certificate.
 
-### Sheet 05 / 06 — Path & Leadership (`#path`)
-- **Interactive Career Timeline:** SVG connected milestone traces spanning:
-  - **Software Developer Intern** at BUILDIT Service (automated lead pipelines, PostgreSQL analytics).
-  - **Application Developer (Flutter)** at RAAHI (60fps SQLite WAL-cached cross-platform client).
-  - **Student Branch Chairperson** at IEEE Bennett University (led 100+ members, raised ₹1.48L+ sponsorships, organized Global AI Summit 2.0 with 3,000+ attendees, 3rd Place IEEE UP Section Best Emerging Branch).
-  - **B.Tech CSE** at Bennett University (CGPA 8.75 / 10.0).
+### Sheet 05 / 06 — Path & Toolkit (`#path`)
+- **Career timeline:** Software Engineer Intern at BuildIt · former Chairperson, IEEE Student Branch Bennett University · Undergraduate Research · Application Developer at Raahi · B.Tech CSE, Bennett University (CGPA 8.75).
+- **Toolkit grid:** 8 skill groups generated from `data/skills.json`.
 
 ### Sheet 06 / 06 — Contact Matrix (`#contact`)
 - Direct modal email dispatch trigger, raw mailto dispatch, verified PGP/ORCID references, and social telemetry links.
@@ -75,6 +75,23 @@ The site concludes with a high-performance **2D Canvas particle physics simulati
 - **Ambient Wave Optics:** Continuous harmonic wave propagation across the grid with theme-aware ink and accent color sampling.
 - **Responsive Navigation Grid:** 4-column desktop links (Work, Signals, Sheets, Direct) that smoothly collapse into an accessible 2-column mobile layout.
 - **Live Clock & Telemetry:** Dynamic Indian Standard Time (IST) / UTC system clock and smooth back-to-top viewport reset.
+
+---
+
+## 🧾 Editing Content
+
+All site content lives in `data/*.json` — **don't hand-edit the content in `public/blueprint.html`**.
+
+| File | Drives |
+|---|---|
+| `data/profile.json` | Hero rows, bio, contact links, `<head>` SEO/Open Graph/JSON-LD |
+| `data/projects.json` | Sheet 02 cards (entries with a `blueprint` block, by `order`), `/projects` page |
+| `data/publications.json`, `data/certifications.json` | Sheet 04 rows |
+| `data/experience.json` | Sheet 05 timeline |
+| `data/skills.json` | Sheet 05 toolkit grid |
+| `data/coding-stats.json` | LeetCode fallback numbers (CodeChef fallbacks come from `public/data/codechef.json`) |
+
+After editing, run `npm run blueprint` (also runs as part of `npm run build`). `scripts/build-blueprint.mjs` rewrites only the regions between `<!-- gen:* -->` / `/* gen:* */` markers in `public/blueprint.html` and mirrors it to `public/blueprint/index.html`. `node scripts/build-blueprint.mjs --check` fails if the HTML is out of date.
 
 ---
 
@@ -154,7 +171,9 @@ portfolio-devansh/
 │   ├── experience.json              # Career timeline & milestones
 │   ├── profile.json                 # Engineering biography & contact details
 │   ├── projects.json                # Project specifications & technical impact
-│   ├── publications.json            # Research papers & book citations
+│   ├── publications.json            # Research papers & book
+│   ├── certifications.json          # Professional certifications
+│   ├── coding-stats.json            # LeetCode fallback numbers
 │   └── skills.json                  # Technical competency matrices
 ├── public/
 │   ├── blueprint.html               # DEVANTARIS Blueprint v2 single-page engine
@@ -165,6 +184,7 @@ portfolio-devansh/
 │   │   └── github-contributions.json# 365-day parsed contribution cell matrix
 │   └── resume.pdf                   # Production curriculum vitae
 ├── scripts/
+│   ├── build-blueprint.mjs          # data/*.json → blueprint.html content generator
 │   ├── fetch-github-contributions.mjs # GitHub contributions parser
 │   ├── fix-basepath.mjs             # Base path normalizer for GitHub Pages / Vercel
 │   └── update-codechef.mjs          # Live CodeChef profile scraper
@@ -213,8 +233,9 @@ npm run build
 This executes:
 1. `node scripts/update-codechef.mjs` — Scrapes and writes latest contest standings.
 2. `node scripts/fetch-github-contributions.mjs` — Parses rolling annual commits.
-3. `next build` — Generates optimized static HTML/CSS/JS export in `out/`.
-4. `node scripts/fix-basepath.mjs` — Copies `blueprint.html` to `out/index.html` and normalizes asset paths.
+3. `node scripts/build-blueprint.mjs` — Writes data/*.json content into the blueprint.
+4. `next build` — Generates optimized static HTML/CSS/JS export in `out/`.
+5. `node scripts/fix-basepath.mjs` — Copies `blueprint.html` to `out/index.html` and normalizes asset paths.
 
 ---
 
@@ -222,7 +243,7 @@ This executes:
 
 The portfolio is deployed statically with clean URL rewrites:
 - Any requests to `/`, `/blueprint`, `/landing`, `/universe`, or `/stderr` are cleanly handled and routed to the unified Blueprint v2 single-page experience (`public/blueprint.html`).
-- Configured via [vercel.json](file:///c:/Users/Devansh/Desktop/Projects/portfolio%20antigravity/portfolio-devansh/vercel.json) with permanent 301 redirects and asset rewrite rules.
+- Configured via [vercel.json](vercel.json) with permanent 301 redirects and asset rewrite rules.
 - Compatible with GitHub Pages sub-path deployments through `scripts/fix-basepath.mjs`.
 
 ---
@@ -237,4 +258,5 @@ The portfolio is deployed statically with clean URL rewrites:
 - **CodeChef:** [s24cseu0828](https://www.codechef.com/users/s24cseu0828)
 - **Google Scholar:** [Devansh Kumar Citations](https://scholar.google.com/citations?user=K6k6CfcAAAAJ)
 - **ORCID:** [0009-0008-0687-5963](https://orcid.org/0009-0008-0687-5963)
-- **Live Portfolio:** [devantaris.github.io/devansh-portfolio](https://devantaris.github.io/devansh-portfolio)
+- **Live Portfolio:** [devansh.qzz.io](https://devansh.qzz.io)
+- **Resume:** [devantaris.github.io](https://devantaris.github.io)

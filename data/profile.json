@@ -18,7 +18,8 @@
     "linkedin": "https://linkedin.com/in/devansh-kumar-3b3701217",
     "leetcode": "https://leetcode.com/u/vantaris/",
     "scholar": "https://scholar.google.com/citations?user=K6k6CfcAAAAJ",
-    "orcid": "https://orcid.org/0009-0008-0687-5963"
+    "orcid": "https://orcid.org/0009-0008-0687-5963",
+    "codechef": "https://www.codechef.com/users/s24cseu0828"
   },
   "about": {
     "heading": [
@@ -158,8 +159,16 @@
       "url": "https://leetcode.com/u/vantaris/"
     },
     {
+      "label": "CodeChef",
+      "url": "https://www.codechef.com/users/s24cseu0828"
+    },
+    {
       "label": "ORCID",
       "url": "https://orcid.org/0009-0008-0687-5963"
+    },
+    {
+      "label": "Resume",
+      "url": "https://devantaris.github.io"
     }
   ]
 }

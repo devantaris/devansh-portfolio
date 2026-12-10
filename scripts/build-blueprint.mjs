@@ -93,9 +93,39 @@ const skillsBlock = skills
   )
   .join('\n') + '\n';
 
+// ── <head> meta: SEO, Open Graph, structured data ────────────────────────────
+const s = profile.socials;
+const pageTitle = `${profile.name} — Backend Engineer · Applied ML`;
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: profile.siteUrl,
+  jobTitle: 'Backend Engineer',
+  description: profile.description,
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Bennett University' },
+  sameAs: [s.github, s.linkedin, s.orcid, s.scholar, s.leetcode, s.codechef].filter(Boolean),
+};
+const metaBlock = [
+  `<title>${esc(pageTitle)}</title>`,
+  `<meta name="description" content="${esc(profile.description)}">`,
+  `<link rel="canonical" href="${esc(profile.siteUrl)}/">`,
+  `<meta property="og:type" content="profile">`,
+  `<meta property="og:title" content="${esc(pageTitle)}">`,
+  `<meta property="og:description" content="${esc(profile.description)}">`,
+  `<meta property="og:url" content="${esc(profile.siteUrl)}/">`,
+  `<meta property="og:image" content="${esc(profile.siteUrl)}/images/og-image.jpg">`,
+  `<meta name="twitter:card" content="summary_large_image">`,
+  `<meta name="twitter:image" content="${esc(profile.siteUrl)}/images/og-image.jpg">`,
+  `<meta name="twitter:title" content="${esc(pageTitle)}">`,
+  `<meta name="twitter:description" content="${esc(profile.description)}">`,
+  `<script type="application/ld+json">${JSON.stringify(personLd).replace(/</g, '\\u003c')}</script>`,
+  '',
+].join('\n');
+
 // ── Apply to blueprint.html ──────────────────────────────────────────────────
 const regions = {
-  html: { hero: heroBlock, 'footer-work': footerWork, skills: skillsBlock },
+  html: { meta: metaBlock, hero: heroBlock, 'footer-work': footerWork, skills: skillsBlock },
   js: { data: dataBlock },
 };
 
