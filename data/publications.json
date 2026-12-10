@@ -6,19 +6,46 @@
     "status": "TARGETING IEEE TDSC & CONFERENCES",
     "description": "Architected a staged decisioning framework routing 284K+ transactions through distinct uncertainty layers: abstention-aware XGBoost ensemble router, calibrated SVM second-opinion for epistemic uncertainty, Dempster-Shafer belief fusion across 3 evidence sources, and SHAP-backed structured deferral. Achieved 100% DECLINE precision and 100% automation rate.",
     "link": "https://mari-alpha.vercel.app",
-    "linkText": "VIEW MARI FRAMEWORK →"
+    "linkText": "VIEW MARI FRAMEWORK →",
+    "blueprint": {
+      "order": 1,
+      "title": "Knowing When Not to Decide",
+      "line": "IEEE Access (under review) · staged uncertainty-aware fraud decisioning · first author",
+      "state": "Under review"
+    }
   },
   {
     "number": "02",
+    "title": "\"From Signals to Skeletons: A Methodological Perspective on Pose-Estimation-Based Gait Analysis for Neurodegenerative Diseases\"",
+    "badge": "CO-AUTHOR // CONFERENCE PAPER",
+    "status": "IEEE INTERSYS 2026 // PUBLISHED",
+    "description": "Methodological review of camera-based pose estimation for neurodegenerative gait monitoring.",
+    "link": "https://doi.org/10.1109/intersys69825.2026.11565413",
+    "linkText": "VIEW ON IEEE →",
+    "blueprint": {
+      "order": 2,
+      "title": "From Signals to Skeletons",
+      "line": "IEEE InterSys 2026 · pose-estimation gait review · co-author",
+      "state": "Published"
+    }
+  },
+  {
+    "number": "03",
     "title": "Simply Universe",
     "badge": "PUBLISHED BOOK // CO-AUTHOR",
     "status": "POTHI PUBLICATIONS",
     "description": "Co-authored published book breaking down cosmological phenomena, astrophysics principles, and systemic models for scientific enthusiasts. Explores theoretical bounds and foundational laws governing physical architectures.",
     "link": "https://devantaris.github.io",
-    "linkText": "SEE CITATION →"
+    "linkText": "SEE CITATION →",
+    "blueprint": {
+      "order": 3,
+      "title": "Simply Universe",
+      "line": "Pothi Publications · co-authored book on cosmological phenomena",
+      "state": "Published"
+    }
   },
   {
-    "number": "03",
+    "number": "04",
     "title": "IBM Machine Learning Professional Certificate",
     "badge": "PROFESSIONAL ACCREDITATION",
     "status": "CREDENTIAL: TYJU31W22CSJ // FEB 2026",
@@ -27,7 +54,7 @@
     "linkText": "VERIFY CREDENTIAL →"
   },
   {
-    "number": "04",
+    "number": "05",
     "title": "FastAPI & Backend Development Specialization",
     "badge": "BACKEND SPECIALIZATION",
     "status": "PACKT / COURSERA // MAR 2026",

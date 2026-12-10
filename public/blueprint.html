@@ -368,6 +368,7 @@ body:has(.heatmap-panel:hover) #xy {
 <nav id="nav"><a href="https://github.com/devantaris">Work ↗</a><a href="#contact" onclick="openContactModal();return false;">Write to me</a><a href="https://linkedin.com/in/devansh-kumar-3b3701217">LinkedIn ↗</a></nav>
 </div>
 <div class="tb" id="tb">
+<!-- gen:hero -->
   <div class="stampw"><b>Role</b><span>Backend Engineer · Applied ML</span></div>
   <div><b>Focus</b><span>High-Throughput APIs · Distributed Systems</span></div>
   <div><b>Stack</b><span>Python · FastAPI · PostgreSQL · Docker · Redis</span></div>
@@ -375,6 +376,7 @@ body:has(.heatmap-panel:hover) #xy {
   <div><b>Built</b><span>Fraud Engines · AI Platforms · Secure APIs</span></div>
   <div><b>Leadership</b><span>IEEE Chair · Global AI Summit (3,500+ attendees)</span></div>
   <div><b>Status</b><span>Open to Software Roles &amp; Internships · 2026</span></div>
+<!-- /gen:hero -->
 <span class="stamp" id="stamp">Verified</span></div>
 </div>
 </div>
@@ -468,10 +470,12 @@ body:has(.heatmap-panel:hover) #xy {
     <div class="hwf-col" role="navigation" aria-label="Work">
       <h3>Work</h3>
       <ul>
-        <li><a href="#work">MARI Engine</a></li>
+<!-- gen:footer-work -->
+        <li><a href="https://mari-alpha.vercel.app" target="_blank" rel="noopener">MARI Engine</a></li>
         <li><a href="https://edu-supervision.vercel.app" target="_blank" rel="noopener">EduSupervision</a></li>
         <li><a href="https://github.com/devantaris/cryptoflow" target="_blank" rel="noopener">CryptoFlow</a></li>
         <li><a href="https://github.com/devantaris/SatyaLabel" target="_blank" rel="noopener">SatyaLabel</a></li>
+<!-- /gen:footer-work -->
       </ul>
     </div>
 
@@ -629,49 +633,37 @@ var $=function(s){return document.querySelector(s)},$$=function(s){return [].sli
 var g=window.gsap,ST=window.ScrollTrigger,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,NS='http://www.w3.org/2000/svg';
 
 // ── DATA ──────────────────────────────────────────────────────────────────────
+/* gen:data */
 var PJ=[
-{n:'01',t:'MARI — Staged Fraud Engine',s:'Applied ML · IEEE TDSC (targeting)',
- d:'Staged uncertainty-aware decisioning pipeline routing 284K+ transactions through distinct uncertainty layers. Routes on risk × uncertainty into 5 states including ABSTAIN — it refuses to force a call when evidence is thin.',
- st:['Score','Uncert.','Route','Hold'],m:[['0.9851','ROC-AUC'],['100%','DECLINE Precision']],
- g:['XGBoost','SHAP','Dempster-Shafer','FastAPI','PostgreSQL'],u:'https://mari-alpha.vercel.app'},
-{n:'02',t:'EduSupervision — AI Platform',s:'Scalable Institutional Platform',
- d:'Scalable platform for teacher training and evaluation with async FastAPI backend, PostgreSQL with pgvector for semantic plagiarism detection, and Celery + Redis task queue for background AI inference.',
- st:['Ingest','Embed','Score','Report'],m:[['pgvector','Semantic Search'],['RBAC','3-tier access']],
- g:['Next.js 14','FastAPI','PostgreSQL','pgvector','Redis','Celery','Docker'],u:'https://edu-supervision.vercel.app'},
-{n:'03',t:'CryptoFlow — Medical Pipeline',s:'Security research',
- d:'5-stage cryptographic pipeline for multimodal medical data. Cross-modal HMAC binding blocks splicing attacks. Custom binary container format with RSA-OAEP digital envelope for secure key transit.',
- st:['Ingest','AES-GCM','HMAC','Seal'],m:[['120+','MB/s'],['7/7','Attacks blocked']],
- g:['AES-256-GCM','RSA-OAEP','HMAC-SHA-256','DICOM'],u:'https://github.com/devantaris/cryptoflow'},
-{n:'04',t:'SatyaLabel — Compliance Scanner',s:'SIH 2026 · SIH26034',
- d:'Legal Metrology label compliance scanner with dual-engine OCR and explainable rule engine. Every pass/fail verdict is traceable to a specific regulation clause. Court-ready PDF evidence with PostGIS geo-tagging.',
- st:['Scan','OCR','Rules','PDF'],m:[['Dual','OCR Engine'],['PostGIS','Geo-tagged']],
- g:['Flutter','OpenCV','Celery','Redis','PostGIS','Docker'],u:'https://github.com/devantaris/SatyaLabel'}
+{"n":"01","t":"MARI — Staged Fraud Engine","s":"Applied ML · IEEE TDSC (targeting)","d":"Staged uncertainty-aware decisioning pipeline routing 284K+ transactions through distinct uncertainty layers. Routes on risk × uncertainty into 5 states including ABSTAIN — it refuses to force a call when evidence is thin.","st":["Score","Uncert.","Route","Hold"],"m":[["0.9851","ROC-AUC"],["100%","DECLINE Precision"]],"g":["XGBoost","SHAP","Dempster-Shafer","FastAPI","PostgreSQL"],"u":"https://mari-alpha.vercel.app"},
+{"n":"02","t":"EduSupervision — AI Platform","s":"Scalable Institutional Platform","d":"Scalable platform for teacher training and evaluation with async FastAPI backend, PostgreSQL with pgvector for semantic plagiarism detection, and Celery + Redis task queue for background AI inference.","st":["Ingest","Embed","Score","Report"],"m":[["pgvector","Semantic Search"],["RBAC","3-tier access"]],"g":["Next.js 14","FastAPI","PostgreSQL","pgvector","Redis","Celery","Docker"],"u":"https://edu-supervision.vercel.app"},
+{"n":"03","t":"CryptoFlow — Medical Pipeline","s":"Security research","d":"5-stage cryptographic pipeline for multimodal medical data. Cross-modal HMAC binding blocks splicing attacks. Custom binary container format with RSA-OAEP digital envelope for secure key transit.","st":["Ingest","AES-GCM","HMAC","Seal"],"m":[["120+","MB/s"],["7/7","Attacks blocked"]],"g":["AES-256-GCM","RSA-OAEP","HMAC-SHA-256","DICOM"],"u":"https://github.com/devantaris/cryptoflow"},
+{"n":"04","t":"SatyaLabel — Compliance Scanner","s":"SIH 2026 · SIH26034","d":"Legal Metrology label compliance scanner with dual-engine OCR and explainable rule engine. Every pass/fail verdict is traceable to a specific regulation clause. Court-ready PDF evidence with PostGIS geo-tagging.","st":["Scan","OCR","Rules","PDF"],"m":[["Dual","OCR Engine"],["PostGIS","Geo-tagged"]],"g":["Flutter","OpenCV","Celery","Redis","PostGIS","Docker"],"u":"https://github.com/devantaris/SatyaLabel"}
 ];
 
 var RS=[
-['01','Knowing When Not to Decide','IEEE Access (under review) · staged uncertainty-aware fraud decisioning · first author','Under review'],
-['02','From Signals to Skeletons','IEEE InterSys 2026 · pose-estimation gait review · co-author','Published'],
-['03','Simply Universe','Pothi Publications · co-authored book on cosmological phenomena','Published']
+["01","Knowing When Not to Decide","IEEE Access (under review) · staged uncertainty-aware fraud decisioning · first author","Under review","https://mari-alpha.vercel.app"],
+["02","From Signals to Skeletons","IEEE InterSys 2026 · pose-estimation gait review · co-author","Published","https://doi.org/10.1109/intersys69825.2026.11565413"],
+["03","Simply Universe","Pothi Publications · co-authored book on cosmological phenomena","Published","https://devantaris.github.io"]
 ];
 
 var TL=[
-['Mar 2026 — Jun 2026','Software Developer Intern · BuildIt','Lead-gen automation and REST integrations processing 500+ leads/week, SQL dashboards with Python/PostgreSQL, client-facing web applications across agile sprints.'],
-['Sep 2025 — Aug 2026','Chairperson · IEEE Student Branch, Bennett University','Led 100+ member branch. Secured ₹1.48L+ in sponsorships. Organised Global AI Summit 2.0 (3,000–4,000+ attendees) and Triverse 3.0 (600+ participants). 3rd place IEEE UP Best Emerging Branch 2025.'],
-['Oct 2025 — Mar 2026','Application Developer · Raahi','Cross-platform Flutter app with BLoC state management, secure auth, and SQLite persistence. Shipped 4+ sprint releases. 60fps on 120Hz displays via RepaintBoundary isolation.'],
-['2024 — 2028','B.Tech CSE · Bennett University','CGPA 8.75 / 10.0. IBM ML Professional Certificate (Feb 2026). FastAPI & Backend Development Specialization. Core: DSA, DBMS, OS, Computer Networks.']
+["Mar 2026 — Jun 2026","Software Developer Intern · BuildIt","Lead-gen automation and REST integrations processing 500+ leads/week, SQL dashboards with Python/PostgreSQL, client-facing web applications across agile sprints."],
+["Sep 2025 — Aug 2026","Chairperson · IEEE Student Branch, Bennett University","Led 100+ member branch. Secured ₹1.48L+ in sponsorships. Organised Global AI Summit 2.0 (3,000–4,000+ attendees) and Triverse 3.0 (600+ participants). 3rd place IEEE UP Best Emerging Branch 2025."],
+["Oct 2025 — Mar 2026","Application Developer · Raahi","Cross-platform Flutter app with BLoC state management, secure auth, and SQLite persistence. Shipped 4+ sprint releases. 60fps on 120Hz displays via RepaintBoundary isolation."],
+["2024 — 2028","B.Tech CSE · Bennett University","CGPA 8.75 / 10.0. IBM ML Professional Certificate (Feb 2026). FastAPI & Backend Development Specialization. Core: DSA, DBMS, OS, Computer Networks."]
 ];
-
-var SS=[['0.9851','ROC-AUC'],['284K+','Transactions'],['7/7','Attacks blocked'],['100+','Members led']];
-
 
 var LK=[
-['Email','mailto:work.devanshkumar@gmail.com'],
-['GitHub','https://github.com/devantaris'],
-['LinkedIn','https://linkedin.com/in/devansh-kumar-3b3701217'],
-['Scholar','https://scholar.google.com/citations?user=K6k6CfcAAAAJ&hl=en'],
-['LeetCode','https://leetcode.com/u/vantaris/'],
-['ORCID','https://orcid.org/0009-0008-0687-5963']
+["Email","mailto:work.devanshkumar@gmail.com"],
+["GitHub","https://github.com/devantaris"],
+["LinkedIn","https://linkedin.com/in/devansh-kumar-3b3701217"],
+["Scholar","https://scholar.google.com/citations?user=K6k6CfcAAAAJ&hl=en"],
+["LeetCode","https://leetcode.com/u/vantaris/"],
+["ORCID","https://orcid.org/0009-0008-0687-5963"]
 ];
+
+/* /gen:data */
 
 // ── RENDER ────────────────────────────────────────────────────────────────────
 function E(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
@@ -680,7 +672,7 @@ $('#cards').innerHTML=PJ.map(function(p){return '<article class="card"><div clas
 
 $$('.mini').forEach(function(sv,k){var L=PJ[k].st,n=L.length,w=64,gp=(320-n*w)/(n-1);L.forEach(function(t,i){var x=i*(w+gp);E('rect',{x:x,y:12,width:w,height:36,fill:'var(--bg)',stroke:'currentColor','stroke-width':1.4,'stroke-dasharray':(k==0&&i==n-1)?'4 3':'none'},sv);var tx=E('text',{x:x+w/2,y:34,'text-anchor':'middle',class:'t'},sv);tx.textContent=t;tx.style.fontSize='9px';if(i<n-1)E('path',{d:'M'+(x+w)+' 30H'+(x+w+gp),class:'cn mp',fill:'none'},sv)})});
 
-$('#rows').innerHTML=RS.map(function(r){return '<div class="rw"><b>'+r[0]+'</b><div><h4><span>'+r[1]+'</span></h4><small>'+r[2]+'</small></div><em class="ps '+(r[3]==='Published'?'pb':'ur')+'">'+r[3]+'</em></div>'}).join('');
+$('#rows').innerHTML=RS.map(function(r){return '<div class="rw"><b>'+r[0]+'</b><div><h4><span>'+r[1]+'</span></h4><small>'+r[2]+'</small></div><em class="ps '+(r[3]==='Under review'?'ur':'pb')+'">'+r[3]+'</em></div>'}).join('');
 
 $('#tlw').insertAdjacentHTML('beforeend',TL.map(function(t){return '<div class="ti"><small>'+t[0]+'</small><h4>'+t[1]+'</h4><p>'+t[2]+'</p></div>'}).join(''));
 

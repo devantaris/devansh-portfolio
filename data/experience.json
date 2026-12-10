@@ -9,7 +9,13 @@
       "Built lead generation automation pipelines and REST API integrations processing 500+ leads/week.",
       "Developed internal dashboards with SQL-driven analytics using Python and PostgreSQL.",
       "Shipped client-facing web applications across agile sprint cycles with continuous integration."
-    ]
+    ],
+    "blueprint": {
+      "order": 1,
+      "date": "Mar 2026 — Jun 2026",
+      "title": "Software Developer Intern · BuildIt",
+      "summary": "Lead-gen automation and REST integrations processing 500+ leads/week, SQL dashboards with Python/PostgreSQL, client-facing web applications across agile sprints."
+    }
   },
   {
     "id": "raahi",
@@ -21,7 +27,13 @@
       "Delivered a production cross-platform mobile app (iOS, Android, Web) with BLoC state management, secure auth, and SQLite persistence.",
       "Shipped 4+ sprint releases in a lean team following full SDLC practices and rigorous testing.",
       "Architected SQLite WAL mode caching for sub-800ms cold launches and 60fps frame rate budgets."
-    ]
+    ],
+    "blueprint": {
+      "order": 3,
+      "date": "Oct 2025 — Mar 2026",
+      "title": "Application Developer · Raahi",
+      "summary": "Cross-platform Flutter app with BLoC state management, secure auth, and SQLite persistence. Shipped 4+ sprint releases. 60fps on 120Hz displays via RepaintBoundary isolation."
+    }
   },
   {
     "id": "ieee-chair",
@@ -34,7 +46,13 @@
       "Secured ₹1.48L+ in sponsorships through structured partnership outreach.",
       "Organised Global AI Summit 2.0 (3,000–4,000+ attendees) and Triverse 3.0 (600+ participants).",
       "Led branch to 3rd place — IEEE UP Section Best Emerging Student Branch Award 2025."
-    ]
+    ],
+    "blueprint": {
+      "order": 2,
+      "date": "Sep 2025 — Aug 2026",
+      "title": "Chairperson · IEEE Student Branch, Bennett University",
+      "summary": "Led 100+ member branch. Secured ₹1.48L+ in sponsorships. Organised Global AI Summit 2.0 (3,000–4,000+ attendees) and Triverse 3.0 (600+ participants). 3rd place IEEE UP Best Emerging Branch 2025."
+    }
   },
   {
     "id": "education",
@@ -46,6 +64,12 @@
       "B.Tech CSE with 8.75 / 10.0 CGPA; focused on systems design, algorithms, and applied machine learning.",
       "Core Coursework: Data Structures & Algorithms, OOP, Database Management Systems, Operating Systems, Computer Networks, Software Engineering.",
       "Secondary School: Sunbeam School Varuna, Varanasi — Grade 10: 95% | Grade 12: 89% (Physics, Chemistry & Math)."
-    ]
+    ],
+    "blueprint": {
+      "order": 4,
+      "date": "2024 — 2028",
+      "title": "B.Tech CSE · Bennett University",
+      "summary": "CGPA 8.75 / 10.0. IBM ML Professional Certificate (Feb 2026). FastAPI & Backend Development Specialization. Core: DSA, DBMS, OS, Computer Networks."
+    }
   }
 ]

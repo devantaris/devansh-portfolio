@@ -3,7 +3,15 @@
     "id": "mari",
     "name": "MARI — Staged Fraud Engine",
     "tagline": "Staged uncertainty-aware decisioning pipeline routing 284k+ transactions. 100% DECLINE precision.",
-    "tech": ["Python", "FastAPI", "XGBoost", "Calibrated SVM", "Dempster-Shafer", "SHAP", "PostgreSQL"],
+    "tech": [
+      "Python",
+      "FastAPI",
+      "XGBoost",
+      "Calibrated SVM",
+      "Dempster-Shafer",
+      "SHAP",
+      "PostgreSQL"
+    ],
     "demo": "https://mari-alpha.vercel.app",
     "code": "https://github.com/devantaris/mari",
     "color": "#00e5ff",
@@ -15,13 +23,52 @@
       "Achieved 100% automation rate (101 → 92 → 72 → 0 human review cases across stages), 86.73% fraud recall, 100% DECLINE precision (zero false blocks on legitimate transactions); deployed FastAPI REST API with sub-100ms inference.",
       "Designed cost-aware routing architecture with formal BPA-to-Belief/Plausibility/Ignorance extraction, isotonic calibration (74.4% Brier reduction), and machine-readable PEND reason codes per transaction."
     ],
-    "featured": true
+    "featured": true,
+    "blueprint": {
+      "order": 1,
+      "short": "MARI Engine",
+      "subtitle": "Applied ML · IEEE TDSC (targeting)",
+      "desc": "Staged uncertainty-aware decisioning pipeline routing 284K+ transactions through distinct uncertainty layers. Routes on risk × uncertainty into 5 states including ABSTAIN — it refuses to force a call when evidence is thin.",
+      "stages": [
+        "Score",
+        "Uncert.",
+        "Route",
+        "Hold"
+      ],
+      "metrics": [
+        [
+          "0.9851",
+          "ROC-AUC"
+        ],
+        [
+          "100%",
+          "DECLINE Precision"
+        ]
+      ],
+      "tags": [
+        "XGBoost",
+        "SHAP",
+        "Dempster-Shafer",
+        "FastAPI",
+        "PostgreSQL"
+      ],
+      "url": "https://mari-alpha.vercel.app"
+    }
   },
   {
     "id": "edusupervision",
     "name": "EduSupervision — AI Platform",
     "tagline": "Scalable institutional platform for teacher training & evaluation with semantic vector search.",
-    "tech": ["Next.js 14", "React 19", "FastAPI", "PostgreSQL 16", "pgvector", "Redis", "Celery", "Docker"],
+    "tech": [
+      "Next.js 14",
+      "React 19",
+      "FastAPI",
+      "PostgreSQL 16",
+      "pgvector",
+      "Redis",
+      "Celery",
+      "Docker"
+    ],
     "demo": "https://edu-supervision.vercel.app",
     "code": "https://github.com/devantaris/edu-supervision",
     "color": "#a0ff60",
@@ -33,13 +80,53 @@
       "Designed RBAC system (Super Admin / Institution Admin / Teacher) with RS256 JWT auth, PgBouncer connection pooling, SQLAlchemy 2.0 async ORM; containerized full stack with Docker Compose.",
       "Implemented real-time job status streaming, automated performance scorecard generation, and administrative audit logging."
     ],
-    "featured": true
+    "featured": true,
+    "blueprint": {
+      "order": 2,
+      "short": "EduSupervision",
+      "subtitle": "Scalable Institutional Platform",
+      "desc": "Scalable platform for teacher training and evaluation with async FastAPI backend, PostgreSQL with pgvector for semantic plagiarism detection, and Celery + Redis task queue for background AI inference.",
+      "stages": [
+        "Ingest",
+        "Embed",
+        "Score",
+        "Report"
+      ],
+      "metrics": [
+        [
+          "pgvector",
+          "Semantic Search"
+        ],
+        [
+          "RBAC",
+          "3-tier access"
+        ]
+      ],
+      "tags": [
+        "Next.js 14",
+        "FastAPI",
+        "PostgreSQL",
+        "pgvector",
+        "Redis",
+        "Celery",
+        "Docker"
+      ],
+      "url": "https://edu-supervision.vercel.app"
+    }
   },
   {
     "id": "cryptoflow",
     "name": "CryptoFlow — Medical Pipeline",
     "tagline": "5-stage cryptographic pipeline for multimodal medical data with cross-modal HMAC binding.",
-    "tech": ["Python", "AES-256-GCM", "HMAC-SHA-256", "RSA-OAEP", "DICOM", "Pytest", "Typer CLI"],
+    "tech": [
+      "Python",
+      "AES-256-GCM",
+      "HMAC-SHA-256",
+      "RSA-OAEP",
+      "DICOM",
+      "Pytest",
+      "Typer CLI"
+    ],
     "demo": "https://cryptoflow-beta.vercel.app",
     "code": "https://github.com/devantaris/cryptoflow",
     "color": "#ff5500",
@@ -51,13 +138,51 @@
       "Custom binary container format with cross-modal HMAC binding to prevent splicing attacks; RSA-OAEP digital envelope for secure key transit.",
       "Built empirical threat simulator validating 100% defense across 7 attack vectors (bit flip, intra-bundle swap, cross-patient swap, truncation, injection, manifest forgery, key mismatch)."
     ],
-    "featured": true
+    "featured": true,
+    "blueprint": {
+      "order": 3,
+      "short": "CryptoFlow",
+      "subtitle": "Security research",
+      "desc": "5-stage cryptographic pipeline for multimodal medical data. Cross-modal HMAC binding blocks splicing attacks. Custom binary container format with RSA-OAEP digital envelope for secure key transit.",
+      "stages": [
+        "Ingest",
+        "AES-GCM",
+        "HMAC",
+        "Seal"
+      ],
+      "metrics": [
+        [
+          "120+",
+          "MB/s"
+        ],
+        [
+          "7/7",
+          "Attacks blocked"
+        ]
+      ],
+      "tags": [
+        "AES-256-GCM",
+        "RSA-OAEP",
+        "HMAC-SHA-256",
+        "DICOM"
+      ],
+      "url": "https://github.com/devantaris/cryptoflow"
+    }
   },
   {
     "id": "satyalabel",
     "name": "SatyaLabel — Compliance Scanner",
     "tagline": "Legal Metrology label compliance scanner with dual-engine OCR and an explainable rule engine.",
-    "tech": ["Flutter", "Dart", "OCR", "OpenCV", "Celery", "Redis", "PostGIS", "Docker"],
+    "tech": [
+      "Flutter",
+      "Dart",
+      "OCR",
+      "OpenCV",
+      "Celery",
+      "Redis",
+      "PostGIS",
+      "Docker"
+    ],
     "demo": null,
     "code": "https://github.com/devantaris/SatyaLabel",
     "color": "#ffaa00",
@@ -69,13 +194,50 @@
       "Designed an explainable rule engine where every pass/fail verdict is traceable to a specific regulation clause, served through an async Celery/Redis pipeline.",
       "Geo-tagged compliance findings with PostGIS and deployed the full stack with Docker."
     ],
-    "featured": true
+    "featured": true,
+    "blueprint": {
+      "order": 4,
+      "short": "SatyaLabel",
+      "subtitle": "SIH 2026 · SIH26034",
+      "desc": "Legal Metrology label compliance scanner with dual-engine OCR and explainable rule engine. Every pass/fail verdict is traceable to a specific regulation clause. Court-ready PDF evidence with PostGIS geo-tagging.",
+      "stages": [
+        "Scan",
+        "OCR",
+        "Rules",
+        "PDF"
+      ],
+      "metrics": [
+        [
+          "Dual",
+          "OCR Engine"
+        ],
+        [
+          "PostGIS",
+          "Geo-tagged"
+        ]
+      ],
+      "tags": [
+        "Flutter",
+        "OpenCV",
+        "Celery",
+        "Redis",
+        "PostGIS",
+        "Docker"
+      ],
+      "url": "https://github.com/devantaris/SatyaLabel"
+    }
   },
   {
     "id": "raahi",
     "name": "Raahi — Mobile Client",
     "tagline": "Cross-platform mobile application shipped across 4+ sprints with BLoC state management and SQLite.",
-    "tech": ["Flutter", "Dart", "BLoC", "SQLite", "REST APIs"],
+    "tech": [
+      "Flutter",
+      "Dart",
+      "BLoC",
+      "SQLite",
+      "REST APIs"
+    ],
     "demo": null,
     "code": "https://github.com/devantaris/flutter-ott-app",
     "color": "#b500fa",
@@ -93,7 +255,14 @@
     "id": "skillsync",
     "name": "SkillSync — Peer Skill Economy",
     "tagline": "Decentralized peer course-credit marketplace with RLS-secured ledger and Razorpay checkout.",
-    "tech": ["React", "Node.js", "Supabase", "PostgreSQL", "Razorpay", "Zustand"],
+    "tech": [
+      "React",
+      "Node.js",
+      "Supabase",
+      "PostgreSQL",
+      "Razorpay",
+      "Zustand"
+    ],
     "demo": "https://skill-sync-steel-rho.vercel.app",
     "code": "https://github.com/devantaris/SkillSync",
     "color": "#00e5ff",
@@ -111,7 +280,14 @@
     "id": "biome",
     "name": "Biome — Focus Forest",
     "tagline": "A world-building productivity desktop app built with Electron, React, and procedural generation.",
-    "tech": ["TypeScript", "React", "Electron", "Firebase", "Vite", "Canvas API"],
+    "tech": [
+      "TypeScript",
+      "React",
+      "Electron",
+      "Firebase",
+      "Vite",
+      "Canvas API"
+    ],
     "demo": null,
     "code": "https://github.com/devantaris/Biome",
     "color": "#a0ff60",
@@ -128,7 +304,13 @@
     "id": "portfolio",
     "name": "Devansh Portfolio — Core Telemetry System",
     "tagline": "Minimal, high-performance editorial portfolio with Lenis smooth scrolling and live telemetry.",
-    "tech": ["Next.js 16", "TypeScript", "Three.js", "Framer Motion", "Tailwind CSS"],
+    "tech": [
+      "Next.js 16",
+      "TypeScript",
+      "Three.js",
+      "Framer Motion",
+      "Tailwind CSS"
+    ],
     "demo": null,
     "code": "https://github.com/devantaris/devansh-portfolio",
     "color": "#b500fa",

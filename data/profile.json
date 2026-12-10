@@ -21,35 +21,144 @@
     "orcid": "https://orcid.org/0009-0008-0687-5963"
   },
   "about": {
-    "heading": ["Architecting", "structural bounds."],
+    "heading": [
+      "Architecting",
+      "structural bounds."
+    ],
     "shortBio": "B.Tech Computer Science student at Bennett University (CGPA 8.75/10.0). Architecting high-throughput backend services, cryptographic pipelines, and uncertainty-aware ML frameworks.",
     "longBio": "I design computational tools for complex operations. As the outgoing Chairperson of the IEEE Student Branch at Bennett University (2025–26 tenure), I led a 100+ member vertical structure to construct software products, secure sponsorships (₹1.48L+), and spearhead international events like the Global AI Summit 2.0 (3,000–4,000+ attendees) and Triverse 3.0. First-author of a research manuscript on staged uncertainty-aware fraud decisioning targeting IEEE TDSC.",
     "values": [
-      { "title": "SYSTEMS OVER PREDICTIONS", "desc": "Models fail; structural bounds must insulate against mathematical thresholds." },
-      { "title": "ARCHITECTURE BEFORE CODE", "desc": "Establish strict structural interfaces before allocating computing stacks." },
-      { "title": "FAILURE BY DESIGN", "desc": "Optimize loops exclusively for non-ideal, catastrophic coordinates." },
-      { "title": "QUANTIFIED BOUNDARIES", "desc": "Explicitly balance execution latency thresholds against memory scale bounds." }
+      {
+        "title": "SYSTEMS OVER PREDICTIONS",
+        "desc": "Models fail; structural bounds must insulate against mathematical thresholds."
+      },
+      {
+        "title": "ARCHITECTURE BEFORE CODE",
+        "desc": "Establish strict structural interfaces before allocating computing stacks."
+      },
+      {
+        "title": "FAILURE BY DESIGN",
+        "desc": "Optimize loops exclusively for non-ideal, catastrophic coordinates."
+      },
+      {
+        "title": "QUANTIFIED BOUNDARIES",
+        "desc": "Explicitly balance execution latency thresholds against memory scale bounds."
+      }
     ],
     "productionNodes": [
-      "Risk Engines", "Desktop Micro-wrappers", "Credit Economies", "Secure Auth Matrices",
-      "FastAPI REST Architectures", "60fps Mobile Clients", "Calibrated ML Booststraps"
+      "Risk Engines",
+      "Desktop Micro-wrappers",
+      "Credit Economies",
+      "Secure Auth Matrices",
+      "FastAPI REST Architectures",
+      "60fps Mobile Clients",
+      "Calibrated ML Booststraps"
     ]
   },
   "githubStats": {
     "totals": [
-      { "label": "PUBLIC REPOSITORIES", "value": "18" },
-      { "label": "ANNUAL CONTRIBUTIONS", "value": "370+" },
-      { "label": "YEARS ACTIVE", "value": "2+" },
-      { "label": "RESEARCH CITATIONS", "value": "15+" }
+      {
+        "label": "PUBLIC REPOSITORIES",
+        "value": "18"
+      },
+      {
+        "label": "ANNUAL CONTRIBUTIONS",
+        "value": "370+"
+      },
+      {
+        "label": "YEARS ACTIVE",
+        "value": "2+"
+      },
+      {
+        "label": "RESEARCH CITATIONS",
+        "value": "15+"
+      }
     ],
     "languages": [
-      { "name": "TYPESCRIPT", "pct": 39 },
-      { "name": "C++", "pct": 17 },
-      { "name": "PYTHON", "pct": 11 },
-      { "name": "DART", "pct": 11 },
-      { "name": "HTML", "pct": 11 },
-      { "name": "JAVASCRIPT", "pct": 6 },
-      { "name": "JAVA", "pct": 5 }
+      {
+        "name": "TYPESCRIPT",
+        "pct": 39
+      },
+      {
+        "name": "C++",
+        "pct": 17
+      },
+      {
+        "name": "PYTHON",
+        "pct": 11
+      },
+      {
+        "name": "DART",
+        "pct": 11
+      },
+      {
+        "name": "HTML",
+        "pct": 11
+      },
+      {
+        "name": "JAVASCRIPT",
+        "pct": 6
+      },
+      {
+        "name": "JAVA",
+        "pct": 5
+      }
     ]
-  }
+  },
+  "hero": [
+    {
+      "label": "Role",
+      "value": "Backend Engineer · Applied ML"
+    },
+    {
+      "label": "Focus",
+      "value": "High-Throughput APIs · Distributed Systems"
+    },
+    {
+      "label": "Stack",
+      "value": "Python · FastAPI · PostgreSQL · Docker · Redis"
+    },
+    {
+      "label": "Education",
+      "value": "B.Tech CSE (CGPA 8.75) · Bennett Univ · 2028"
+    },
+    {
+      "label": "Built",
+      "value": "Fraud Engines · AI Platforms · Secure APIs"
+    },
+    {
+      "label": "Leadership",
+      "value": "IEEE Chair · Global AI Summit (3,500+ attendees)"
+    },
+    {
+      "label": "Status",
+      "value": "Open to Software Roles & Internships · 2026"
+    }
+  ],
+  "contactLinks": [
+    {
+      "label": "Email",
+      "url": "mailto:work.devanshkumar@gmail.com"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/devantaris"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/devansh-kumar-3b3701217"
+    },
+    {
+      "label": "Scholar",
+      "url": "https://scholar.google.com/citations?user=K6k6CfcAAAAJ&hl=en"
+    },
+    {
+      "label": "LeetCode",
+      "url": "https://leetcode.com/u/vantaris/"
+    },
+    {
+      "label": "ORCID",
+      "url": "https://orcid.org/0009-0008-0687-5963"
+    }
+  ]
 }
