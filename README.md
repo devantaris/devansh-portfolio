@@ -12,6 +12,25 @@
 
 ---
 
+## 🚪 Visitor Gateway (`/`)
+
+`devansh.qzz.io` opens on a chooser, an engineering-drawing "issue register" asking **who's visiting?** Each row is one view of the same portfolio:
+
+| Door | Path | Status |
+|---|---|---|
+| I'm hiring: recruiter / hiring manager | `/recruiter/` | **Live**: the Blueprint portfolio below |
+| I build software: engineer / developer | `/engineer/` | In drafting (coming soon) |
+| I'm a student: fellow student / junior | `/student/` | In drafting |
+| I need something built: client / freelance | `/client/` | In drafting |
+| Just looking around: curious visitor | `/explore/` | In drafting |
+
+- Doors, copy and each view's planned contents live in `data/personas.json`. `npm run gateway` (also part of `npm run build`) regenerates `public/gateway.html` and the "in drafting" pages from `scripts/templates/soon.html`.
+- To launch a new view, set that persona's `status` to `live` and point its folder at the new design. The persona with `"design": "blueprint"` gets the Blueprint mirrored to `public/<id>/index.html` by `build-blueprint.mjs`.
+- Returning visitors see their last pick marked (`localStorage` key `dk-persona`). Picking a row stamps it "ISSUED" before navigating.
+- Design rules for all of these pages: [DESIGN.md](DESIGN.md).
+
+---
+
 ## 📐 Blueprint Architecture (6-Sheet System)
 
 The portfolio is structured around the **DEVANTARIS Blueprint Engine** (`public/blueprint.html`), presenting work through the visual language of precision systems engineering drawings.
@@ -90,6 +109,7 @@ All site content lives in `data/*.json` — **don't hand-edit the content in `pu
 | `data/experience.json` | Sheet 05 timeline |
 | `data/skills.json` | Sheet 05 toolkit grid |
 | `data/coding-stats.json` | LeetCode fallback numbers (CodeChef fallbacks come from `public/data/codechef.json`) |
+| `data/personas.json` | Gateway doors and "in drafting" pages (`npm run gateway`) |
 
 After editing, run `npm run blueprint` (also runs as part of `npm run build`). `scripts/build-blueprint.mjs` rewrites only the regions between `<!-- gen:* -->` / `/* gen:* */` markers in `public/blueprint.html` and mirrors it to `public/blueprint/index.html`. `node scripts/build-blueprint.mjs --check` fails if the HTML is out of date.
 
@@ -176,9 +196,10 @@ portfolio-devansh/
 │   ├── coding-stats.json            # LeetCode fallback numbers
 │   └── skills.json                  # Technical competency matrices
 ├── public/
+│   ├── gateway.html                 # Visitor chooser served at "/"
 │   ├── blueprint.html               # DEVANTARIS Blueprint v2 single-page engine
-│   ├── blueprint/
-│   │   └── index.html               # Static mirror for directory routing
+│   ├── recruiter/index.html         # Blueprint mirror served at /recruiter/
+│   ├── engineer|student|client|explore/index.html  # "In drafting" pages (generated)
 │   ├── data/
 │   │   ├── codechef.json            # Cached CodeChef rating & contest stats
 │   │   └── github-contributions.json# 365-day parsed contribution cell matrix
@@ -242,7 +263,7 @@ This executes:
 ## 🌐 Deployment & Routing
 
 The portfolio is deployed statically with clean URL rewrites:
-- Any requests to `/`, `/blueprint`, `/landing`, `/universe`, or `/stderr` are cleanly handled and routed to the unified Blueprint v2 single-page experience (`public/blueprint.html`).
+- `/` serves the visitor gateway (`public/gateway.html`); `/recruiter/` serves the Blueprint; `/blueprint`, `/landing`, `/universe` and `/stderr` redirect to `/`.
 - Configured via [vercel.json](vercel.json) with permanent 301 redirects and asset rewrite rules.
 - Compatible with GitHub Pages sub-path deployments through `scripts/fix-basepath.mjs`.
 

@@ -1,15 +1,15 @@
 export default function Home() {
   return (
     <>
-      <meta httpEquiv="refresh" content="0; url=/blueprint.html" />
+      <meta httpEquiv="refresh" content="0; url=/gateway.html" />
       <script
         dangerouslySetInnerHTML={{
-          __html: `window.location.replace('/blueprint.html');`,
+          __html: `window.location.replace('/gateway.html');`,
         }}
       />
       <noscript>
-        <meta httpEquiv="refresh" content="0; url=/blueprint.html" />
-        <a href="/blueprint.html">Enter Blueprint</a>
+        <meta httpEquiv="refresh" content="0; url=/gateway.html" />
+        <a href="/gateway.html">Enter portfolio</a>
       </noscript>
     </>
   );

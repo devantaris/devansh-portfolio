@@ -105,8 +105,8 @@ async function main() {
   console.log(`Successfully generated ${OUTPUT_PATH} (total: ${data.total.lastYear}, cells: ${data.cells.length})`);
 
   const htmlFiles = [
+    // build-blueprint.mjs mirrors this to the persona path (e.g. public/recruiter/)
     path.resolve(process.cwd(), 'public/blueprint.html'),
-    path.resolve(process.cwd(), 'public/blueprint/index.html')
   ];
   for (const hf of htmlFiles) {
     if (fs.existsSync(hf)) {

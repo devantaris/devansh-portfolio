@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T00:00:00Z",
+  "title": "Design System: Devantaris Blueprint",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Blueprint Paper", "canonical": "#f1ede2", "tonalRamp": ["oklch(15% 0.005 90.2)", "oklch(25% 0.008 90.2)", "oklch(35% 0.013 90.2)", "oklch(45% 0.015 90.2)", "oklch(58% 0.015 90.2)", "oklch(70% 0.015 90.2)", "oklch(82% 0.009 90.2)", "oklch(95% 0.005 90.2)"] },
+      "ink": { "role": "primary", "displayName": "Drafting Ink Navy", "canonical": "#14213d", "tonalRamp": ["oklch(15% 0.014 264.0)", "oklch(25% 0.028 264.0)", "oklch(35% 0.047 264.0)", "oklch(45% 0.056 264.0)", "oklch(58% 0.056 264.0)", "oklch(70% 0.056 264.0)", "oklch(82% 0.034 264.0)", "oklch(95% 0.014 264.0)"] },
+      "drafting-blue": { "role": "primary", "displayName": "Drafting Blue", "canonical": "#2748c9", "tonalRamp": ["oklch(15% 0.051 266.7)", "oklch(25% 0.101 266.7)", "oklch(35% 0.169 266.7)", "oklch(45% 0.203 266.7)", "oklch(58% 0.203 266.7)", "oklch(70% 0.203 266.7)", "oklch(82% 0.122 266.7)", "oklch(95% 0.051 266.7)"] },
+      "highlighter": { "role": "secondary", "displayName": "Highlighter Yellow", "canonical": "#ffd60a", "tonalRamp": ["oklch(15% 0.045 94.8)", "oklch(25% 0.090 94.8)", "oklch(35% 0.150 94.8)", "oklch(45% 0.181 94.8)", "oklch(58% 0.181 94.8)", "oklch(70% 0.181 94.8)", "oklch(82% 0.108 94.8)", "oklch(95% 0.045 94.8)"] },
+      "stamp-red": { "role": "tertiary", "displayName": "Stamp Red", "canonical": "#d7263d", "tonalRamp": ["oklch(15% 0.052 21.1)", "oklch(25% 0.104 21.1)", "oklch(35% 0.174 21.1)", "oklch(45% 0.209 21.1)", "oklch(58% 0.209 21.1)", "oklch(70% 0.209 21.1)", "oklch(82% 0.125 21.1)", "oklch(95% 0.052 21.1)"] },
+      "grid-minor": { "role": "neutral", "displayName": "Grid Minor (20px)", "canonical": "rgba(39,72,201,.1)" },
+      "grid-major": { "role": "neutral", "displayName": "Grid Major (100px)", "canonical": "rgba(39,72,201,.2)" },
+      "rule": { "role": "neutral", "displayName": "Rule Blue", "canonical": "rgba(39,72,201,.5)" },
+      "iso-top": { "role": "neutral", "displayName": "Iso Top Face", "canonical": "#fbf9f2", "tonalRamp": ["oklch(15% 0.005 93.6)", "oklch(25% 0.005 93.6)", "oklch(35% 0.008 93.6)", "oklch(45% 0.009 93.6)", "oklch(58% 0.009 93.6)", "oklch(70% 0.009 93.6)", "oklch(82% 0.006 93.6)", "oklch(95% 0.005 93.6)"] },
+      "iso-left": { "role": "neutral", "displayName": "Iso Left Face", "canonical": "#d9dff5", "tonalRamp": ["oklch(15% 0.008 273.6)", "oklch(25% 0.015 273.6)", "oklch(35% 0.026 273.6)", "oklch(45% 0.031 273.6)", "oklch(58% 0.031 273.6)", "oklch(70% 0.031 273.6)", "oklch(82% 0.018 273.6)", "oklch(95% 0.008 273.6)"] },
+      "iso-right": { "role": "neutral", "displayName": "Iso Right Face", "canonical": "#aebbe8", "tonalRamp": ["oklch(15% 0.016 272.3)", "oklch(25% 0.033 272.3)", "oklch(35% 0.055 272.3)", "oklch(45% 0.066 272.3)", "oklch(58% 0.066 272.3)", "oklch(70% 0.066 272.3)", "oklch(82% 0.039 272.3)", "oklch(95% 0.016 272.3)"] },
+      "night-paper": { "role": "neutral", "displayName": "Cyanotype Blue (night paper)", "canonical": "#0b2a73", "tonalRamp": ["oklch(15% 0.033 263.4)", "oklch(25% 0.065 263.4)", "oklch(35% 0.109 263.4)", "oklch(45% 0.131 263.4)", "oklch(58% 0.131 263.4)", "oklch(70% 0.131 263.4)", "oklch(82% 0.079 263.4)", "oklch(95% 0.033 263.4)"] },
+      "night-ink": { "role": "primary", "displayName": "Night Ink", "canonical": "#f3f6ff", "tonalRamp": ["oklch(15% 0.005 271.3)", "oklch(25% 0.006 271.3)", "oklch(35% 0.010 271.3)", "oklch(45% 0.012 271.3)", "oklch(58% 0.012 271.3)", "oklch(70% 0.012 271.3)", "oklch(82% 0.007 271.3)", "oklch(95% 0.005 271.3)"] },
+      "night-blue": { "role": "primary", "displayName": "Night Blue", "canonical": "#9db9ff", "tonalRamp": ["oklch(15% 0.026 267.2)", "oklch(25% 0.052 267.2)", "oklch(35% 0.087 267.2)", "oklch(45% 0.105 267.2)", "oklch(58% 0.105 267.2)", "oklch(70% 0.105 267.2)", "oklch(82% 0.063 267.2)", "oklch(95% 0.026 267.2)"] },
+      "night-stamp": { "role": "tertiary", "displayName": "Faded Stamp Pink", "canonical": "#ff6b7d", "tonalRamp": ["oklch(15% 0.045 15.5)", "oklch(25% 0.090 15.5)", "oklch(35% 0.150 15.5)", "oklch(45% 0.180 15.5)", "oklch(58% 0.180 15.5)", "oklch(70% 0.180 15.5)", "oklch(82% 0.108 15.5)", "oklch(95% 0.045 15.5)"] },
+      "night-grid-minor": { "role": "neutral", "displayName": "Night Grid Minor", "canonical": "rgba(157,185,255,.1)" },
+      "night-grid-major": { "role": "neutral", "displayName": "Night Grid Major", "canonical": "rgba(157,185,255,.2)" },
+      "night-rule": { "role": "neutral", "displayName": "Night Rule", "canonical": "rgba(157,185,255,.55)" },
+      "night-iso-top": { "role": "neutral", "displayName": "Night Iso Top", "canonical": "#3a5fc9", "tonalRamp": ["oklch(15% 0.043 266.1)", "oklch(25% 0.085 266.1)", "oklch(35% 0.142 266.1)", "oklch(45% 0.170 266.1)", "oklch(58% 0.170 266.1)", "oklch(70% 0.170 266.1)", "oklch(82% 0.102 266.1)", "oklch(95% 0.043 266.1)"] },
+      "night-iso-left": { "role": "neutral", "displayName": "Night Iso Left", "canonical": "#2849a6", "tonalRamp": ["oklch(15% 0.039 265.5)", "oklch(25% 0.077 265.5)", "oklch(35% 0.129 265.5)", "oklch(45% 0.155 265.5)", "oklch(58% 0.155 265.5)", "oklch(70% 0.155 265.5)", "oklch(82% 0.093 265.5)", "oklch(95% 0.039 265.5)"] },
+      "night-iso-right": { "role": "neutral", "displayName": "Night Iso Right", "canonical": "#1a3680", "tonalRamp": ["oklch(15% 0.032 264.8)", "oklch(25% 0.065 264.8)", "oklch(35% 0.108 264.8)", "oklch(45% 0.130 264.8)", "oklch(58% 0.130 264.8)", "oklch(70% 0.130 264.8)", "oklch(82% 0.078 264.8)", "oklch(95% 0.032 264.8)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero name only; gateway and drafting headings use the same face at smaller clamps." },
+      "headline": { "displayName": "Sheet Headline", "purpose": "Sheet titles, usually with one highlighted word." },
+      "title": { "displayName": "Title", "purpose": "Figure-card, timeline and revision-row titles." },
+      "title-row": { "displayName": "Title Row", "purpose": "Names in the issue register." },
+      "figure": { "displayName": "Figure", "purpose": "Big numbers in metric strips." },
+      "stamp": { "displayName": "Stamp", "purpose": "Rubber-stamp lettering only." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs and data in DM Mono." },
+      "lede": { "displayName": "Lede", "purpose": "The single intro paragraph under a gateway or drafting heading, max 60-62ch." },
+      "label": { "displayName": "Label", "purpose": "Top bar, buttons, captions; uppercase." },
+      "label-sm": { "displayName": "Small Label", "purpose": "Title-block fields, chips, sheet numbers; uppercase." },
+      "ruler": { "displayName": "Ruler", "purpose": "Zone numerals and letters along the frame." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-settle", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "Default ease on gateway and drafting pages (--ease): highlighter sweep, row indent, arrow nudge, rule and line draw, stamp thump." },
+      { "name": "ease-modal", "value": "cubic-bezier(.2,0,0,1)", "purpose": "Contact modal entrance (0.2s, rise 16px and scale from .98)." },
+      { "name": "state-change", "value": "0.2s", "purpose": "Button and link background/color transitions." },
+      { "name": "stamp-thump", "value": "300-320ms ease-settle; scale 1.8-1.9 -> 1, rotate -15deg -> -8/-9deg, opacity full at 60%", "purpose": "A stamp landing on an issued row or on the drafting plate." },
+      { "name": "stamp-hero", "value": "320ms power4.in; scale 3.4 -> 1, rotate -32deg -> -9deg; then page shake x 6px x5 at 40ms", "purpose": "The 'Verified' stamp at the end of the Blueprint hero drawing (GSAP)." },
+      { "name": "highlighter-sweep", "value": "background-size 0% -> 100%; 0.5s ease-settle on hover, 0.7-0.8s power3.inOut on reveal", "purpose": "Yellow band sweeping behind a word or across a register/revision row." },
+      { "name": "rule-draw", "value": "scaleX 0 -> 1 from the left; 0.9s ease-settle staggered 60ms (register), 1.1s expo.inOut (sheet header rule, dimension line)", "purpose": "Rulings extending as a sheet is drawn." },
+      { "name": "line-draw", "value": "stroke-dashoffset length -> 0; 1.1s ease-settle staggered 0.3s (plate), 1.7s power2.inOut (hero construction lines)", "purpose": "SVG strokes drawing in." },
+      { "name": "headline-reveal", "value": "clip-path inset(0 100% 0 0) -> inset(0); x -40px -> 0; 1.2s expo.out, stagger .16s", "purpose": "Hero and sheet headlines wiping on." },
+      { "name": "arrow-nudge", "value": "translate(2px,-2px); 0.35s ease-settle", "purpose": "Trailing arrow on hover." },
+      { "name": "navigate-delay", "value": "380ms", "purpose": "Delay between the register stamp and navigation; skipped under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "760px" },
+      { "name": "drafting-stack", "value": "860px" },
+      { "name": "register-fold", "value": "980px" },
+      { "name": "form-stack", "value": "540px" },
+      { "name": "topbar-compact", "value": "440px" },
+      { "name": "topbar-min", "value": "400px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "top-bar",
+      "description": "Sheet top bar: boxed DK monogram and sheet label left, theme toggle and resume as ruled tabs right.",
+      "html": "<header class=\"ds-top\"><a class=\"ds-mark\" href=\"#\"><b>DK</b><span>Devantaris &middot; Portfolio</span></a><div class=\"ds-tools\"><button class=\"ds-tbtn\" type=\"button\">Dark</button><a class=\"ds-tbtn\" href=\"#\">Resume</a></div></header>",
+      "css": ".ds-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;background:var(--bg,#f1ede2);font:400 11px/1.5 'DM Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--blue,#2748c9)} .ds-mark{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--blue,#2748c9)} .ds-mark b{display:inline-grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--ink,#14213d);color:var(--ink,#14213d);font:800 15px/1 Archivo,sans-serif;font-stretch:75%;letter-spacing:.04em} .ds-tools{display:flex;gap:8px} .ds-tbtn{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;background:var(--bg,#f1ede2);border:1.5px solid var(--ink,#14213d);border-radius:0;color:var(--ink,#14213d);font:inherit;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s} .ds-tbtn:hover{background:var(--ink,#14213d);color:var(--bg,#f1ede2)} .ds-tbtn:focus-visible,.ds-mark:focus-visible{outline:2px solid var(--blue,#2748c9);outline-offset:3px}"
+    },
+    {
+      "name": "Action Button",
+      "kind": "button",
+      "refersTo": "button-action",
+      "description": "Outlined ink tab; highlighter fill on hover. With an optional trailing SVG arrow.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Resume (PDF) <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3.5 12.5l9-9M5.5 3.5h7v7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1.5px solid var(--ink,#14213d);border-radius:0;background:var(--bg,#f1ede2);color:var(--ink,#14213d);font:400 11.5px 'DM Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s} .ds-btn svg{width:13px;height:13px;flex:none;transition:transform .35s cubic-bezier(.16,1,.3,1)} .ds-btn:hover{background:var(--hi,#ffd60a);color:#14213d;border-color:#14213d} .ds-btn:hover svg{transform:translate(2px,-2px)} .ds-btn:focus-visible{outline:2px solid var(--blue,#2748c9);outline-offset:3px}"
+    },
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Ink-filled primary action; hover goes to highlighter yellow with fixed navy text (Blueprint behavior).",
+      "html": "<button class=\"ds-btn-solid\" type=\"button\">Contact</button>",
+      "css": ".ds-btn-solid{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--ink,#14213d);color:var(--bg,#f1ede2);border:1.5px solid var(--ink,#14213d);border-radius:0;font:400 12px 'DM Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s} .ds-btn-solid:hover{background:var(--hi,#ffd60a);color:#14213d;border-color:#14213d} .ds-btn-solid:focus-visible{outline:2px solid var(--blue,#2748c9);outline-offset:3px}"
+    },
+    {
+      "name": "Purpose Chip",
+      "kind": "chip",
+      "refersTo": "chip-purpose",
+      "description": "Issue-purpose code. Solid border for an issued set, dashed for one in drafting.",
+      "html": "<span class=\"ds-purpose\">For review</span> <span class=\"ds-purpose ds-purpose--draft\">For construction</span>",
+      "css": ".ds-purpose{display:inline-block;border:1.5px solid currentColor;border-radius:0;padding:5px 10px;color:var(--ink,#14213d);font:400 10.5px 'DM Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap} .ds-purpose--draft{border-style:dashed;color:var(--blue,#2748c9)}"
+    },
+    {
+      "name": "Tag Chips and Status Pills",
+      "kind": "chip",
+      "refersTo": "chip-tag",
+      "description": "Hairline tag chips for stack lists; status pills for Published (highlighter) and Under review (dashed red).",
+      "html": "<div class=\"ds-tags\"><i>FastAPI</i><i>PostgreSQL</i><i>Redis</i></div><div class=\"ds-tags\"><em class=\"ds-pill ds-pill--pub\">Published</em><em class=\"ds-pill ds-pill--rev\">Under review</em></div>",
+      "css": ".ds-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-family:'DM Mono',ui-monospace,monospace} .ds-tags i{font-style:normal;font-size:10.5px;border:1px solid var(--l2,rgba(39,72,201,.5));padding:2px 8px;color:var(--ink,#14213d)} .ds-pill{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border:1.5px solid} .ds-pill--pub{background:var(--hi,#ffd60a);color:#14213d;border-color:#14213d} .ds-pill--rev{border-style:dashed;color:var(--st,#d7263d);border-color:var(--st,#d7263d)}"
+    },
+    {
+      "name": "Title Block with Stamp",
+      "kind": "custom",
+      "refersTo": "title-block",
+      "description": "Drawing title block: blue field names, ink values, hairline rows, and a red rubber stamp that thumps on.",
+      "html": "<div class=\"ds-tbw\"><dl class=\"ds-tb\"><div><dt>Project</dt><dd>Portfolio &middot; Devansh Kumar</dd></div><div><dt>Drawn by</dt><dd>D. Kumar</dd></div><div><dt>Sheet</dt><dd>00 &middot; Issue register</dd></div><div class=\"ds-big\"><dt>Rev</dt><dd>2026.D</dd></div></dl><span class=\"ds-stamp\">Verified</span></div>",
+      "css": ".ds-tbw{position:relative;padding-top:30px;max-width:360px} .ds-tb{margin:0;border:1.5px solid var(--ink,#14213d);background:var(--bg,#f1ede2);color:var(--ink,#14213d);font:400 10.5px 'DM Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase} .ds-tb div{display:grid;grid-template-columns:96px 1fr;border-top:1px solid var(--ink,#14213d)} .ds-tb div:first-child{border-top:0} .ds-tb dt{padding:7px 10px;color:var(--blue,#2748c9);border-right:1px solid var(--ink,#14213d)} .ds-tb dd{margin:0;padding:7px 10px} .ds-big dd{font:800 22px/1 Archivo,sans-serif;font-stretch:75%;letter-spacing:.02em} .ds-stamp{position:absolute;right:-8px;top:0;border:3px solid var(--st,#d7263d);color:var(--st,#d7263d);background:var(--bg,#f1ede2);padding:3px 14px;font:800 22px/1.2 Archivo,Impact,sans-serif;font-stretch:75%;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-9deg);animation:ds-thump .3s cubic-bezier(.16,1,.3,1) both} @keyframes ds-thump{0%{opacity:0;transform:rotate(-15deg) scale(1.9)}60%{opacity:1}100%{opacity:1;transform:rotate(-9deg) scale(1)}} @media (prefers-reduced-motion:reduce){.ds-stamp{animation:none}}"
+    },
+    {
+      "name": "Issue Register Row",
+      "kind": "custom",
+      "refersTo": "register-row",
+      "description": "Ruled choice row: purpose code, name, description, state. Highlighter sweeps across on hover and focus.",
+      "html": "<ol class=\"ds-reg\"><li><a class=\"ds-door\" href=\"#\"><span class=\"ds-door-purpose\">For review</span><span class=\"ds-who\"><strong>I'm hiring</strong><em>Recruiter &middot; hiring manager</em></span><span class=\"ds-what\">Resume, experience, shipped systems and how to reach me.</span><span class=\"ds-state\">Open the set</span></a></li><li><a class=\"ds-door ds-door--soon\" href=\"#\"><span class=\"ds-door-purpose\">For study</span><span class=\"ds-who\"><strong>I'm a student</strong><em>Fellow student</em></span><span class=\"ds-what\">How I learned, what I'd skip, and what actually helped.</span><span class=\"ds-state\">In drafting</span></a></li></ol>",
+      "css": ".ds-reg{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink,#14213d);font-family:'DM Mono',ui-monospace,monospace} .ds-reg li{border-bottom:1px solid rgba(20,33,61,.55)} .ds-door{display:grid;grid-template-columns:150px minmax(0,1.25fr) minmax(0,1fr) 130px;align-items:center;gap:20px;min-height:72px;padding:10px 14px 10px 0;color:var(--ink,#14213d);text-decoration:none;background:linear-gradient(var(--hi,#ffd60a),var(--hi,#ffd60a)) no-repeat 0 0/0% 100%;transition:background-size .5s cubic-bezier(.16,1,.3,1),color .2s,padding .35s cubic-bezier(.16,1,.3,1)} .ds-door:hover,.ds-door:focus-visible{background-size:100% 100%;color:#14213d;padding-left:14px} .ds-door:focus-visible{outline:2px solid var(--blue,#2748c9);outline-offset:-2px} .ds-door-purpose{justify-self:start;border:1.5px solid currentColor;padding:5px 10px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap} .ds-door--soon .ds-door-purpose{border-style:dashed} .ds-who strong{display:block;font:800 30px/.95 Archivo,sans-serif;font-stretch:75%;text-transform:uppercase} .ds-who em{display:block;margin-top:5px;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue,#2748c9)} .ds-door:hover .ds-who em{color:#14213d} .ds-what{font-size:13px;line-height:1.5} .ds-state{justify-self:end;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;background:var(--ink,#14213d);color:var(--bg,#f1ede2);font-size:11px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap} .ds-door--soon .ds-state{min-height:0;padding:0;background:none;color:var(--blue,#2748c9);text-decoration:underline dashed 1px;text-underline-offset:5px} .ds-door--soon:hover .ds-state{color:#14213d}"
+    },
+    {
+      "name": "Figure Card",
+      "kind": "card",
+      "refersTo": "figure-card",
+      "description": "A numbered figure on the sheet: Fig. header strip, condensed title, body, tags, action.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-h\"><b>Fig. 01</b><span>LeetCode &middot; Problem solving</span></div><h3>Algorithms &amp; DS</h3><p>Systematic data structures and algorithmic challenge solving.</p><a class=\"ds-card-bt\" href=\"#\">Profile</a></article>",
+      "css": ".ds-card{display:flex;flex-direction:column;gap:14px;max-width:360px;padding:20px;border:1.5px solid var(--ink,#14213d);border-radius:0;background:var(--bg,#f1ede2);color:var(--ink,#14213d);font:400 13px/1.65 'DM Mono',ui-monospace,monospace} .ds-card-h{display:flex;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--l2,rgba(39,72,201,.5));font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue,#2748c9)} .ds-card h3{margin:0;font:800 44px/.88 Archivo,'Arial Narrow',sans-serif;font-stretch:62%;font-variation-settings:'wdth' 62;text-transform:uppercase} .ds-card p{margin:0} .ds-card-bt{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink,#14213d);color:var(--ink,#14213d);text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,color .2s} .ds-card-bt:hover{background:var(--hi,#ffd60a);color:#14213d;border-color:#14213d} .ds-card-bt:focus-visible{outline:2px solid var(--blue,#2748c9);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Issued Drawing Set",
+    "overview": "Every page is a sheet from one engineer's drawing set. It is laid on warm blueprint paper under a two-weight blue grid, boxed by an inset border frame with 1–6 / A–F zone rulers. Pages are numbered as sheets (\"Sheet 02 / 06\", \"Sheet 00 · Issue register\") and signed with a title block and a revision code (Rev 2026.D). Each element is something you would find on a real drawing: dimension lines, figure numbers, isometric blocks drawn in construction lines, rubber stamps, revision rows and a register of issued sets. The voice is precise and a little dry. Pages use a monospaced drafting hand for data and a very condensed, heavy uppercase face for anything said out loud.\n\nThree inks do all the work. Navy ink rules the structure. Drafting blue labels and annotates. Highlighter yellow and stamp red are spot inks that mark what matters: a highlighter swipe on the key word, a red stamp when something is verified or issued. The paper stays flat and the corners stay square. Hierarchy comes from ruling weight (1.5px ink against 1px blue hairlines) and the huge jump in scale between condensed display type and 9–13px mono text.\n\nA night theme turns the same sheet into a cyanotype: deep blueprint blue paper with pale ink. It is toggled from the top bar and kept in `localStorage` under `dk-theme`. Highlighter yellow does not change between themes.",
+    "keyCharacteristics": [
+      "Gridded paper, an inset frame and zone rulers on every surface, fixed behind the content.",
+      "Archivo at 800 weight, 62–75% width, uppercase, for display and titles. DM Mono for everything else.",
+      "Uppercase, widely tracked (0.08–0.22em) mono labels in drafting blue.",
+      "Square corners and 1.5px ink rulings. Depth comes from line weight, not elevation.",
+      "Highlighter band and rubber stamp as the only spot accents.",
+      "Motion that draws the sheet: rules extend, strokes draw in, the highlighter sweeps, the stamp thumps."
+    ],
+    "rules": [
+      { "name": "The Fixed Ink On Yellow Rule", "body": "Text that sits on highlighter yellow is always navy #14213d, hard-coded, never `var(--ink)`. The night theme turns ink pale, and pale text on yellow would disappear.", "section": "colors" },
+      { "name": "The Spot Ink Rule", "body": "Yellow and red are marks, not surfaces. Yellow appears as a swipe or as a hover or active fill. Red appears only as a stamp or a warning. Neither is ever a section background.", "section": "colors" },
+      { "name": "The Heatmap Exception", "body": "The GitHub contribution heatmap uses GitHub's green scale (#9be9a8 to #216e39 in light, #0e4429 to #39d353 in night). It is a borrowed data convention, scoped to that one chart, and is not part of the palette.", "section": "colors" },
+      { "name": "The Two Hands Rule", "body": "Archivo is only ever 800 weight, condensed (wdth 62–75) and uppercase. DM Mono carries every other word. No third family, and no sentence-case Archivo.", "section": "typography" },
+      { "name": "The Tracked Label Rule", "body": "Anything uppercase and set in mono is tracked at least 0.08em. Field names and annotations are drafting blue; values stay navy ink.", "section": "typography" },
+      { "name": "The Drawn Depth Rule", "body": "Hierarchy comes from line weight (1.5px ink over 1px blue) and the paper fill that masks the grid. New surfaces add no shadows.", "section": "elevation" },
+      { "name": "The Dashed Means Pending Rule", "body": "A dashed border or underline marks something not yet final: drafting-state purpose chips, \"In drafting\" states, the \"Under review\" pill, hidden isometric faces and construction lines. Solid means issued.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** put every surface on the sheet furniture: the 20px and 100px grid, the 1px frame inset 10px, and the 1–6 / A–F zone rulers (hidden below 760px).",
+      "**Do** number surfaces as sheets in a set (\"Sheet 0n / 06\", \"Sheet 00 · Issue register\") and sign them with the current revision (Rev 2026.D).",
+      "**Do** set display and title text in Archivo 800, condensed to wdth 62–75, uppercase, with line-height between 0.8 and 0.95.",
+      "**Do** highlight at most one key word per heading with the highlighter band (yellow linear-gradient at 0 88%, sized 100% × 55–62%) and fixed navy #14213d text.",
+      "**Do** give anything that sits over the grid a paper fill so it masks the grid lines.",
+      "**Do** use dashed lines for provisional or in-drafting states and solid lines for issued ones.",
+      "**Do** honor both themes through the shared custom properties (--bg, --ink, --blue, --ln, --lm, --l2, --hi, --st) and read and write `dk-theme` in `localStorage` before first paint.",
+      "**Do** wrap entrance and draw-in animations in `prefers-reduced-motion: no-preference`, and navigate without the stamp when motion is reduced.",
+      "**Do** draw arrows and pictograms as inline SVG strokes (13px, stroke 1.7, currentColor)."
+    ],
+    "donts": [
+      "**Don't** round corners. Every box, button, chip and field is square (0px).",
+      "**Don't** add drop or offset shadows on new surfaces. Depth is drawn with rulings and dashes.",
+      "**Don't** put the theme ink (`var(--ink)`) on highlighter yellow. Use #14213d.",
+      "**Don't** use yellow or red as a section or card background. They are spot inks for swipes, hovers, stamps and warnings.",
+      "**Don't** stamp anything that has not reached a state. The stamp is reserved for Verified, Issued or In drafting.",
+      "**Don't** introduce a third typeface or set Archivo in lowercase or a light weight.",
+      "**Don't** add a heading label that is not a real sheet number or purpose code above a headline."
+    ]
+  }
+}

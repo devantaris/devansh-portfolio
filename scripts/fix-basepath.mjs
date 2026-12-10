@@ -1,19 +1,19 @@
 /**
  * Post-build fix for static export.
  *
- * 1. Ensures out/index.html is a direct copy of public/blueprint.html so the root
- *    URL directly serves the Blueprint single-page experience.
+ * 1. Ensures out/index.html is a direct copy of public/gateway.html so the root
+ *    URL serves the visitor gateway (which links to each persona's view).
  * 2. Rewrites /_next/ references if building with a sub-path basePath.
  */
 import { readdirSync, readFileSync, writeFileSync, statSync, copyFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const outDir = join(process.cwd(), 'out');
-const blueprintSrc = join(process.cwd(), 'public', 'blueprint.html');
+const gatewaySrc = join(process.cwd(), 'public', 'gateway.html');
 
-if (existsSync(blueprintSrc) && existsSync(outDir)) {
-    copyFileSync(blueprintSrc, join(outDir, 'index.html'));
-    console.log('fix-basepath: copied blueprint.html -> out/index.html');
+if (existsSync(gatewaySrc) && existsSync(outDir)) {
+    copyFileSync(gatewaySrc, join(outDir, 'index.html'));
+    console.log('fix-basepath: copied gateway.html -> out/index.html');
 }
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';

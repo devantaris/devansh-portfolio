@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/update-codechef.mjs && node scripts/fetch-github-contributions.mjs && node scripts/build-blueprint.mjs && next build && node scripts/fix-basepath.mjs",
+    "build": "node scripts/update-codechef.mjs && node scripts/fetch-github-contributions.mjs && node scripts/build-blueprint.mjs && node scripts/build-gateway.mjs && next build && node scripts/fix-basepath.mjs",
     "start": "next start",
     "blueprint": "node scripts/build-blueprint.mjs",
+    "gateway": "node scripts/build-gateway.mjs",
     "lint": "eslint"
   },
   "dependencies": {

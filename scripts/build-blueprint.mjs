@@ -6,12 +6,13 @@
  *   <!-- gen:hero --> ... <!-- /gen:hero -->     (HTML regions)
  *   /* gen:data *\/ ... /* /gen:data *\/          (inline JS data arrays)
  * Everything outside the markers is left untouched. The result is also
- * copied to public/blueprint/index.html.
+ * mirrored to public/<persona>/index.html for the persona in data/personas.json
+ * whose design is "blueprint" (e.g. /recruiter/).
  *
  * Usage: node scripts/build-blueprint.mjs [--check]
  *   --check  exit 1 if blueprint.html is out of date with the JSON (no write)
  */
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = process.cwd();
@@ -23,6 +24,11 @@ const projects = read('projects.json');
 const experience = read('experience.json');
 const publications = read('publications.json');
 const certifications = optional('certifications.json');
+// The persona whose view is the Blueprint (see data/personas.json); the page is
+// mirrored to public/<id>/index.html and served at /<id>/.
+const blueprintPersona = (optional('personas.json') ?? []).find((p) => p.design === 'blueprint');
+const blueprintDir = blueprintPersona?.id ?? 'blueprint';
+const blueprintUrl = `${profile.siteUrl.replace(/\/$/, '')}/${blueprintDir}/`;
 const skills = read('skills.json');
 
 const esc = (v) =>
@@ -109,11 +115,11 @@ const personLd = {
 const metaBlock = [
   `<title>${esc(pageTitle)}</title>`,
   `<meta name="description" content="${esc(profile.description)}">`,
-  `<link rel="canonical" href="${esc(profile.siteUrl)}/">`,
+  `<link rel="canonical" href="${esc(blueprintUrl)}">`,
   `<meta property="og:type" content="profile">`,
   `<meta property="og:title" content="${esc(pageTitle)}">`,
   `<meta property="og:description" content="${esc(profile.description)}">`,
-  `<meta property="og:url" content="${esc(profile.siteUrl)}/">`,
+  `<meta property="og:url" content="${esc(blueprintUrl)}">`,
   `<meta property="og:image" content="${esc(profile.siteUrl)}/images/og-image.jpg">`,
   `<meta name="twitter:card" content="summary_large_image">`,
   `<meta name="twitter:image" content="${esc(profile.siteUrl)}/images/og-image.jpg">`,
@@ -182,7 +188,8 @@ if (codechef?.rating) {
 }
 
 if (process.argv.includes('--check')) {
-  if (out !== before) {
+  const mirror = join(root, 'public', blueprintDir, 'index.html');
+  if (out !== before || !existsSync(mirror) || readFileSync(mirror, 'utf8') !== out) {
     console.error('build-blueprint: public/blueprint.html is out of date — run `npm run blueprint`');
     process.exit(1);
   }
@@ -191,7 +198,8 @@ if (process.argv.includes('--check')) {
 }
 
 writeFileSync(src, out);
-writeFileSync(join(root, 'public', 'blueprint', 'index.html'), out);
+mkdirSync(join(root, 'public', blueprintDir), { recursive: true });
+writeFileSync(join(root, 'public', blueprintDir, 'index.html'), out);
 console.log(
   `build-blueprint: ${PJ.length} projects, ${RS.length} research rows, ${TL.length} timeline items, ${skills.length} skill groups`,
 );
