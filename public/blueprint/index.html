@@ -216,6 +216,9 @@ body:has(.heatmap-panel:hover) #xy {
 .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:clamp(12px,2vw,20px);margin-top:24px}
 .skill-group b{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
 .skill-group .tg{margin-top:0}
+.skills-wrap{max-width:980px;margin:72px auto 0}
+.skills-cap{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);padding-bottom:10px;border-bottom:1.5px solid var(--ink)}
+.skills-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 @media(max-width:760px){.seal,.rail{display:none}.rw{grid-template-columns:50px 1fr}.rw b{font-size:36px}.ps{grid-column:2;justify-self:start}.tlw:before,.tlp{left:12px}.ti,.ti:nth-child(even){width:100%;margin:0;padding:0 0 44px 44px;text-align:left}.ti:after,.ti:nth-child(even):after{left:5px;right:auto}.tpb{margin:0 -10vw}.pub-item{grid-template-columns:36px 1fr}}
 @media(prefers-reduced-motion:reduce){.cube,.seal svg,.tpb div,.mp.fl{animation:none}}
 /* ── Halftone Wordmark Footer ──────────────────────────────────────── */
@@ -449,7 +452,19 @@ body:has(.heatmap-panel:hover) #xy {
 </div>
 </section>
 <section class="sheet" id="research"><header class="sh"><small>Sheet 04 / 06 — Research, Publications &amp; Certifications</small><h2>Revisions <mark>issued.</mark></h2><i></i></header><div id="rows"></div></section>
-<section class="sheet" id="path"><header class="sh"><small>Sheet 05 / 06 — Path</small><h2>Shipping while <mark>leading.</mark></h2><i></i></header><div class="tlw" id="tlw"><div class="tlp" id="tlp"></div></div></section>
+<section class="sheet" id="path"><header class="sh"><small>Sheet 05 / 06 — Path</small><h2>Shipping while <mark>leading.</mark></h2><i></i></header><div class="tlw" id="tlw"><div class="tlp" id="tlp"></div></div>
+<div class="skills-wrap"><small class="skills-cap">Toolkit — what I build with</small><div class="skills-grid" id="skills">
+<!-- gen:skills -->
+  <div class="skill-group"><b>Languages</b><div class="tg"><i>Python</i><i>Java</i><i>C / C++</i><i>SQL</i><i>TypeScript</i><i>JavaScript</i><i>Dart</i></div></div>
+  <div class="skill-group"><b>Backend &amp; Systems</b><div class="tg"><i>FastAPI</i><i>Spring Boot</i><i>Node.js</i><i>Express</i><i>Celery</i><i>Kafka</i><i>REST API Design</i><i>SQLAlchemy 2.0</i><i>Pydantic v2</i><i>Async I/O</i><i>SSE</i></div></div>
+  <div class="skill-group"><b>Databases &amp; Search</b><div class="tg"><i>PostgreSQL</i><i>pgvector (HNSW)</i><i>Full-Text BM25</i><i>PostGIS</i><i>Redis</i><i>SQLite</i><i>Supabase</i></div></div>
+  <div class="skill-group"><b>AI, LLMs &amp; NLP</b><div class="tg"><i>PyTorch</i><i>LoRA / PEFT</i><i>GRPO / DPO</i><i>Google MuRIL</i><i>RAG</i><i>NLI Entailment</i><i>Ollama</i><i>vLLM</i></div></div>
+  <div class="skill-group"><b>ML &amp; Data Science</b><div class="tg"><i>XGBoost</i><i>Scikit-learn</i><i>SHAP</i><i>Isolation Forest</i><i>Dempster-Shafer Theory</i><i>Deep Evidential Learning</i><i>Pandas</i><i>NumPy</i></div></div>
+  <div class="skill-group"><b>Security &amp; Auth</b><div class="tg"><i>AES-256-GCM</i><i>HMAC-SHA-256</i><i>RSA-OAEP</i><i>JWT (RS256)</i><i>Argon2</i><i>RBAC</i><i>Threat Modeling (Dolev-Yao)</i></div></div>
+  <div class="skill-group"><b>Cloud &amp; DevOps</b><div class="tg"><i>Docker</i><i>Kubernetes</i><i>AWS</i><i>GitHub Actions</i><i>MLflow</i><i>Prometheus</i><i>Grafana</i><i>Linux</i><i>Railway</i><i>Vercel</i></div></div>
+  <div class="skill-group"><b>Frontend &amp; Mobile</b><div class="tg"><i>React</i><i>Next.js</i><i>Tailwind CSS</i><i>Flutter</i><i>Electron</i></div></div>
+<!-- /gen:skills -->
+</div></div></section>
 <section class="sheet" id="contact"><header class="sh"><small>Sheet 06 / 06 — Contact</small><h2>Let's build something that <mark>holds.</mark></h2><i></i></header><div class="lks" id="lks"></div>
 </section>
 </main>

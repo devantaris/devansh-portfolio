@@ -53,7 +53,7 @@ export interface Certification {
 export interface SkillCategory {
     id: string;
     title: string;
-    skills: { name: string; logoUrl: string }[];
+    skills: { name: string; logoUrl?: string }[];
 }
 
 export const SITE = {
