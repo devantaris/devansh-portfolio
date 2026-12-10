@@ -4,178 +4,274 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>I build software — Devansh Kumar</title>
-<meta name="description" content="This view will go a layer deeper than the portfolio: how the systems are put together, where they bend, and what the numbers looked like under load.">
-<meta name="robots" content="noindex">
+<meta name="description" content="Devansh Kumar's systems drawn as a working metro map: a fraud decision engine, a payment switch, a legal RAG engine and a medical crypto pipeline. Ride a line through its components, then fail a payment provider and watch traffic reroute.">
 <link rel="canonical" href="https://devansh.qzz.io/engineer/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devansh.qzz.io/engineer/">
+<meta property="og:title" content="I build software — Devansh Kumar">
+<meta property="og:description" content="Four systems as one metro map: every line is a system, every train a request. Ride a line, then trigger a signal failure.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f3efe6">
+<script>try{localStorage.setItem('dk-persona','engineer')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=DM+Mono:wght@400;500&display=swap">
-<script>
-(function(){
-  try {
-    if (localStorage.getItem('dk-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-    localStorage.setItem('dk-persona', 'engineer');
-  } catch(e) {}
-})();
-</script>
-<style>
-:root{--bg:#f1ede2;--ink:#14213d;--blue:#2748c9;--ln:rgba(39,72,201,.1);--lm:rgba(39,72,201,.2);--l2:rgba(39,72,201,.5);--top:#fbf9f2;--lf:#d9dff5;--rt:#aebbe8;--hi:#ffd60a;--st:#d7263d;--ease:cubic-bezier(.16,1,.3,1);color-scheme:light}
-:root[data-theme="dark"]{--bg:#0b2a73;--ink:#f3f6ff;--blue:#9db9ff;--ln:rgba(157,185,255,.1);--lm:rgba(157,185,255,.2);--l2:rgba(157,185,255,.55);--top:#3a5fc9;--lf:#2849a6;--rt:#1a3680;--st:#ff6b7d;color-scheme:dark}
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);scrollbar-color:var(--l2) var(--bg)}
-body{background:var(--bg);color:var(--ink);font:400 13px/1.55 'DM Mono',ui-monospace,Menlo,monospace;-webkit-font-smoothing:antialiased;min-height:100svh;overflow-x:hidden}
-::selection{background:var(--hi);color:#14213d}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-a{color:inherit}
-.grid{position:fixed;inset:0;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px),linear-gradient(var(--lm) 1px,transparent 1px),linear-gradient(90deg,var(--lm) 1px,transparent 1px);background-size:20px 20px,20px 20px,100px 100px,100px 100px;pointer-events:none}
-.frame{position:fixed;inset:10px;border:1px solid var(--l2);pointer-events:none;z-index:1}
-.zt,.zl{position:fixed;z-index:1;display:flex;font-size:9px;letter-spacing:.1em;color:var(--blue);pointer-events:none}
-.zt{left:10px;right:10px;top:13px}.zt span{flex:1;text-align:center}
-.zl{top:10px;bottom:10px;left:14px;flex-direction:column}.zl span{flex:1;display:flex;align-items:center}
-
-.page{position:relative;z-index:2;max-width:1320px;margin:0 auto;min-height:100svh;padding:26px clamp(26px,4vw,56px) 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);grid-template-areas:"top top" "copy plate" "plan plan";column-gap:clamp(28px,5vw,80px);align-content:start}
-.top{grid-area:top;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
-.back{display:inline-flex;align-items:center;gap:10px;color:var(--blue);text-decoration:none}
-.back b{display:inline-grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--ink);color:var(--ink);font:800 15px/1 Archivo,sans-serif;font-stretch:75%;letter-spacing:.04em}
-.back:hover span{background:var(--hi);color:#14213d}
-.tbtn{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;background:var(--bg);border:1.5px solid var(--ink);color:var(--ink);font:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
-.tbtn:hover{background:var(--ink);color:var(--bg)}
-
-.copy{grid-area:copy;align-self:center;padding:clamp(32px,7vh,88px) 0 24px}
-h1{font:800 clamp(48px,6.6vw,96px)/.86 Archivo,'Arial Narrow',sans-serif;font-stretch:62%;font-variation-settings:'wdth' 62;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance;max-width:11em}
-.intro{margin-top:20px;max-width:60ch;font-size:13.5px;line-height:1.65}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
-.btn:hover{background:var(--hi);color:#14213d;border-color:#14213d}
-.btn.primary{background:var(--ink);color:var(--bg)}
-.btn.primary:hover{background:#14213d;color:#ffd60a}
-.btn svg{width:13px;height:13px;flex:none;transition:transform .35s var(--ease)}
-.btn:hover svg{transform:translate(2px,-2px)}
-
-/* drafting plate: the sheet for this view, mid-drawing */
-.plate{grid-area:plate;align-self:center;margin:clamp(12px,4vh,48px) 0 0}
-.plate svg{display:block;width:100%;height:auto;overflow:visible}
-.plate .sheet{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
-.plate .inner,.plate .tbk{fill:none;stroke:var(--ink);stroke-width:1}
-.plate .con{fill:none;stroke:var(--l2);stroke-width:1;stroke-dasharray:4 4}
-.plate .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-.plate .tp{fill:var(--top)}.plate .lf{fill:var(--lf)}.plate .rt{fill:var(--rt)}
-.plate .dimn{fill:none;stroke:var(--blue);stroke-width:1}
-.plate text{font:500 9px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;fill:var(--blue)}
-.plate text.k{fill:var(--ink)}
-.plate .pen{fill:var(--hi);stroke:var(--ink);stroke-width:1.2}
-.plate .stamp{fill:none;stroke:var(--st);stroke-width:2.4}
-.plate text.stampt{fill:var(--st);font:800 17px Archivo,sans-serif;font-stretch:75%;letter-spacing:.14em}
-figcaption{margin-top:10px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
-
-.plan{grid-area:plan;margin-top:clamp(28px,6vh,64px)}
-.plan table{width:100%;border-collapse:collapse;border-top:1.5px solid var(--ink)}
-.plan caption{text-align:left;padding-bottom:10px;font:800 clamp(22px,2.4vw,32px)/1 Archivo,sans-serif;font-stretch:75%;text-transform:uppercase}
-.plan td{padding:14px 0;border-bottom:1px solid var(--l2);text-align:left;vertical-align:top;font-size:14px;line-height:1.5}
-.plan .note{margin-top:16px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
-.plan .note a{color:var(--ink);text-underline-offset:4px}
-
-@media (prefers-reduced-motion:no-preference){
-  .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.1s var(--ease) forwards}
-  .d1{animation-delay:.15s}.d2{animation-delay:.45s}.d3{animation-delay:.75s}.d4{animation-delay:1.05s}.d5{animation-delay:1.35s}
-  .fillin{opacity:0;animation:fade .6s ease-out 1.5s forwards}
-  .pen{animation:pen 1.1s var(--ease) 1.35s both}
-  .stampg{opacity:0;transform-box:fill-box;transform-origin:center;animation:thump .32s var(--ease) 1.9s forwards}
-  @keyframes draw{to{stroke-dashoffset:0}}
-  @keyframes fade{to{opacity:1}}
-  @keyframes pen{from{transform:translate(0,-25px)}to{transform:translate(0,0)}}
-  @keyframes thump{0%{opacity:0;transform:rotate(-15deg) scale(1.8)}60%{opacity:1}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
-}
-@media (prefers-reduced-motion:reduce){.stampg{transform-box:fill-box;transform-origin:center;transform:rotate(-8deg)}}
-
-@media (max-width:860px){
-  .page{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "copy" "plate" "plan"}
-  .plate{max-width:520px}
-}
-@media (max-width:760px){
-  .zt,.zl{display:none}
-  .page{padding:22px 22px 32px}
-  .back span{display:none}
-  .tbtn{min-height:34px;padding:0 10px;font-size:10px}
-  .copy{padding-top:28px}
-  h1{font-size:clamp(44px,13vw,72px)}
-  .btn{flex:1 1 auto;justify-content:center}
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=Fragment+Mono&display=swap">
+<link rel="stylesheet" href="engineer.css">
 </head>
 <body>
-<div class="grid" aria-hidden="true"></div><div class="frame" aria-hidden="true"></div>
-<div class="zt" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
-<div class="zl" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+<a class="skip" href="#guides">Skip the map and read the line guides</a>
 
-<div class="page">
-  <header class="top">
-    <a class="back" href="../"><b>DK</b><span>All views</span></a>
-    <button id="thm" class="tbtn" type="button">Dark</button>
-  </header>
+<header class="chrome">
+  <a class="back" href="../">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M11.5 5.5 7 10l4.5 4.5"/></svg>
+    <span>All views</span>
+  </a>
+  <nav class="chrome-links" aria-label="Résumé and contact">
+    <a href="../resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <a href="mailto:work.devanshkumar@gmail.com?subject=Portfolio%20%E2%80%94%20Engineer%20view">Email</a>
+    <a href="https://github.com/devantaris" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://linkedin.com/in/devansh-kumar-3b3701217" target="_blank" rel="noopener">LinkedIn</a>
+  </nav>
+</header>
 
-  <section class="copy">
-    <h1>The engineer set is still on the drafting table.</h1>
-    <p class="intro">This view will go a layer deeper than the portfolio: how the systems are put together, where they bend, and what the numbers looked like under load.</p>
-    <div class="acts">
-      <a class="btn primary" href="../recruiter/">Open the full portfolio <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
-      <a class="btn" href="../resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-      <a class="btn" href="mailto:work.devanshkumar@gmail.com?subject=Portfolio%20%E2%80%94%20Engineer%20%C2%B7%20developer">Email Devansh</a>
+<main>
+<section class="hero" aria-labelledby="title">
+  <div class="board">
+    <div class="board-name">
+      <h1 id="title"><span class="h1-in">I build software</span></h1>
+      <p class="board-sub">Devansh Kumar, backend engineer. Four of my systems drawn as one network: each line is a system, each train a request. Ride one through its components, then fail a payment provider and watch the traffic move.</p>
     </div>
-  </section>
+    <div class="board-side">
+      <ul class="status" aria-label="Lines on the map">
+        <li><button type="button" class="status-row" data-line="mari"><span class="bullet b-mari" aria-hidden="true">M</span><span class="status-text"><span class="status-name">MARI</span><span class="status-what">fraud decisions</span></span><span class="status-state" data-state-for="mari">Good service</span></button></li>
+        <li><button type="button" class="status-row" data-line="ledger"><span class="bullet b-ledger" aria-hidden="true">L</span><span class="status-text"><span class="status-name">LedgerSwitch</span><span class="status-what">payments</span></span><span class="status-state" data-state-for="ledger">Good service</span></button></li>
+        <li><button type="button" class="status-row" data-line="legal"><span class="bullet b-legal" aria-hidden="true">Q</span><span class="status-text"><span class="status-name">LegalIQ</span><span class="status-what">legal RAG</span></span><span class="status-state" data-state-for="legal">Good service</span></button></li>
+        <li><button type="button" class="status-row" data-line="crypto"><span class="bullet b-crypto" aria-hidden="true">C</span><span class="status-text"><span class="status-name">CryptoFlow</span><span class="status-what">medical crypto</span></span><span class="status-state" data-state-for="crypto">Good service</span></button></li>
+      </ul>
+      <div class="board-act">
+        <button type="button" class="ride-btn" id="rideBtn" data-line="ledger">
+          <span>Ride a line</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="board-hint">Starts on LedgerSwitch. Pick a line above to ride that one instead.</p>
+      </div>
+    </div>
+  </div>
 
-  <figure class="plate">
-    <svg viewBox="0 0 440 300" role="img" aria-label="A drawing sheet with a half-drawn isometric block and an In drafting stamp">
-      <rect class="sheet" x="1" y="1" width="438" height="298"/>
-      <rect class="inner draw d1" x="14" y="14" width="412" height="272" style="--len:1368"/>
-      <path class="tbk draw d2" d="M246 222H426M246 222V286M246 238H426M246 254H426M246 270H426M296 222V286" style="--len:740"/>
-      <text x="252" y="234">Issued</text><text class="k" x="302" y="234">for construction</text>
-      <text x="252" y="250">For</text><text class="k" x="302" y="250">Engineer</text>
-      <text x="252" y="266">Status</text><text class="k" x="302" y="266">Drafting · 02</text>
-      <text x="252" y="282">Rev</text><text class="k" x="302" y="282">2026.D</text>
-      <path class="con" d="M70 210L170 160L270 210L170 260Z M170 160V60"/>
-      <g class="fillin"><path class="tp" d="M70 160L170 110L270 160L170 210Z"/><path class="lf" d="M70 160V210L170 260V210Z"/></g>
-      <path class="ln draw d3" d="M70 160L170 110L270 160L170 210Z" style="--len:448"/>
-      <path class="ln draw d4" d="M70 160V210L170 260V210" style="--len:212"/>
-      <path class="ln draw d5" d="M270 160V185" style="--len:25"/>
-      <path class="dimn" d="M70 276H170M70 270V282M170 270V282"/>
-      <text x="96" y="272">— TBD —</text>
-      <g class="pen"><path d="M271 186l16-30 6 3-16 30-7 4z"/></g>
-      <g class="stampg"><rect class="stamp" x="292" y="40" width="124" height="34"/><text class="stampt" x="303" y="63" textLength="102" lengthAdjust="spacingAndGlyphs">In drafting</text></g>
-    </svg>
-    <figcaption>Sheet 02 · issued for construction · the engineer view, mid-drawing</figcaption>
-  </figure>
+  <div class="map" id="map" aria-label="Network map">
+    <div class="map-scroll" id="mapScroll">
+      <svg id="net" viewBox="0 0 1600 820" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Metro map of four systems. Each station is a button that opens its details."></svg>
+    </div>
+    <div class="ride-led" id="rideLed" hidden>
+      <span class="bullet" id="ledBullet" aria-hidden="true"></span>
+      <span class="led-text"><span class="led-k" id="ledK">Next</span> <span class="led-v" id="ledV"></span></span>
+      <span class="led-dots" id="ledDots" aria-hidden="true"></span>
+    </div>
+    <p class="map-cap">Simplified diagram. Every station is a real component from the project's README; train frequencies are illustrative. <span class="map-pan">Drag sideways to see the whole map.</span></p>
+    <aside class="panel" id="panel" aria-labelledby="pTitle" hidden>
+      <div class="panel-sim" id="panelSim" hidden>
+        <span class="lamp lamp-red" aria-hidden="true"></span>
+        <span id="panelSimText">Signal failure running</span>
+        <button type="button" class="link-btn" id="backToDesk">Signal desk</button>
+      </div>
+      <div class="panel-head">
+        <span class="bullet" id="pBullet" aria-hidden="true"></span>
+        <span class="panel-line" id="pLine"></span>
+        <button type="button" class="x-btn" id="pClose" aria-label="Close panel (Esc)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+      </div>
+      <h2 class="panel-title" id="pTitle" tabindex="-1"></h2>
+      <p class="panel-sub" id="pSub"></p>
+      <p class="panel-job" id="pJob"></p>
+      <p class="panel-note" id="pNote"></p>
+      <button type="button" class="change-btn" id="pChange" hidden></button>
+      <div class="ride-ctl" id="rideCtl" hidden>
+        <div class="ride-prog" aria-hidden="true"><span id="rideProg"></span></div>
+        <div class="ride-btns">
+          <button type="button" id="rPrev" aria-label="Previous station">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+          </button>
+          <button type="button" id="rPause" aria-pressed="false">Pause</button>
+          <button type="button" id="rNext" aria-label="Next station">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
+          </button>
+          <button type="button" class="r-exit" id="rExit">Leave the train</button>
+        </div>
+      </div>
+      <div class="panel-acts" id="pActs"></div>
+    </aside>
 
-  <section class="plan">
-    <table>
-      <caption>Planned for this view</caption>
-      <tbody>
-        <tr><td>Architecture write-ups for MARI, LedgerSwitch and LegalIQ</td></tr>
-        <tr><td>Trade-offs and failure modes, with the load-test and benchmark numbers behind them</td></tr>
-        <tr><td>Guided code walkthroughs linked straight into the repositories</td></tr>
-        <tr><td>Notes on the stack and tooling I reach for, and why</td></tr>
-      </tbody>
-    </table>
-    <p class="note">Want something specific in it? <a href="mailto:work.devanshkumar@gmail.com?subject=Portfolio%20%E2%80%94%20Engineer%20%C2%B7%20developer">Tell me</a>, or <a href="../">pick another view</a>.</p>
-  </section>
-</div>
+    <aside class="panel desk" id="desk" aria-labelledby="dTitle" hidden>
+      <div class="panel-head">
+        <span class="bullet b-ledger" aria-hidden="true">L</span>
+        <span class="panel-line">LedgerSwitch · signal desk</span>
+        <button type="button" class="x-btn" id="dClose" aria-label="Close signal desk (Esc)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+      </div>
+      <h2 class="panel-title" id="dTitle" tabindex="-1">Signal failure at PSP_A</h2>
+      <p class="desk-disc">A replay of the failover demo in the LedgerSwitch README, not live data. Traffic shares follow the README's 5-second readings; individual trains and the breaker lamp are illustrative.</p>
+      <div class="panel-acts desk-acts">
+        <button type="button" class="act act-red" id="dRun">Trigger signal failure</button>
+        <button type="button" class="act" id="dReset" hidden>Reset</button>
+      </div>
+      <div class="desk-clock"><span class="desk-k">Demo clock</span><span class="desk-t" id="dClock">t = 30 s</span><span class="desk-phase" id="dPhase">PSP_A healthy</span></div>
+      <div class="psp-rows" id="pspRows">
+        <div class="psp-row" data-psp="A"><span class="psp-n">PSP_A</span><span class="psp-bar"><span></span></span><span class="psp-v">95.7%</span><span class="psp-brk" title="Circuit breaker"><span class="lamp lamp-green"></span><span class="brk-t">closed</span></span></div>
+        <div class="psp-row" data-psp="B"><span class="psp-n">PSP_B</span><span class="psp-bar"><span></span></span><span class="psp-v">4.3%</span><span class="psp-brk"><span class="lamp lamp-green"></span><span class="brk-t">closed</span></span></div>
+        <div class="psp-row" data-psp="C"><span class="psp-n">PSP_C</span><span class="psp-bar"><span></span></span><span class="psp-v">0.0%</span><span class="psp-brk"><span class="lamp lamp-green"></span><span class="brk-t">closed</span></span></div>
+      </div>
+      <figure class="desk-chart">
+        <canvas id="shareChart" width="320" height="76" aria-hidden="true"></canvas>
+        <figcaption>Traffic share by PSP, t = 30 s to 80 s</figcaption>
+      </figure>
+      <div class="desk-totals">
+        <div><span class="tot-v" id="totCap">—</span><span class="tot-k">payments captured</span></div>
+        <div><span class="tot-v" id="totAtt">—</span><span class="tot-k">PSP attempts succeeded</span></div>
+      </div>
+      <p class="desk-map" id="deskMap">On this map: <b id="cCap">0</b> captured · <b id="cFail">0</b> failed over · <b id="cUnk">0</b> parked in UNKNOWN</p>
+    </aside>
+    <div class="tip" id="tip" role="presentation" hidden></div>
+  </div>
+</section>
 
-<script>
-(function(){
-  var thm = document.getElementById('thm');
-  function sync(){
-    var dark = document.documentElement.dataset.theme === 'dark';
-    thm.textContent = dark ? 'Light' : 'Dark';
-    thm.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  }
-  thm.addEventListener('click', function(){
-    var r = document.documentElement, dark = r.dataset.theme === 'dark';
-    if (dark) r.removeAttribute('data-theme'); else r.dataset.theme = 'dark';
-    try { localStorage.setItem('dk-theme', dark ? 'light' : 'dark'); } catch(e) {}
-    sync();
-  });
-  sync();
-})();
-</script>
+<section class="guides" id="guides" aria-labelledby="guidesTitle">
+  <div class="guides-head">
+    <h2 id="guidesTitle">Line guides</h2>
+    <p>Every station on the map, in order, with the job it does and the number or trade-off behind it. Select a station name to find it on the map.</p>
+  </div>
+
+  <!-- MARI -->
+  <article class="guide" id="line-mari" data-line="mari" style="--lc:var(--mari)">
+    <header class="guide-head">
+      <span class="bullet big b-mari" aria-hidden="true">M</span>
+      <h3>MARI</h3>
+      <p class="guide-lede">A fraud decision engine that routes each transaction on risk <em>and</em> uncertainty, so it can decline to decide when its models disagree.</p>
+      <p class="guide-stack">Python 3.11 · XGBoost · scikit-learn · FastAPI · Docker</p>
+      <p class="guide-fact">First-author paper, <cite>Knowing When Not to Decide</cite>, under review at IEEE Access.</p>
+      <div class="guide-links">
+        <a class="act" href="https://github.com/devantaris/mari" target="_blank" rel="noopener">Repository</a>
+        <a class="act" href="https://mari-alpha.vercel.app" target="_blank" rel="noopener">Live demo</a>
+        <button type="button" class="act act-ride" data-ride="mari">Ride on the map</button>
+      </div>
+    </header>
+    <ol class="strip">
+      <li class="stop" data-station="m-api"><button type="button" class="stop-btn">POST /predict</button><span class="stop-sub">FastAPI</span><p class="stop-job">Takes a transaction as 31 numerical features and returns a decision, risk score, uncertainty and novelty flag.</p><p class="stop-note">Every response carries a cost simulation: expected loss and net utility.</p></li>
+      <li class="stop" data-station="m-ens"><button type="button" class="stop-btn">XGBoost ensemble</button><span class="stop-sub">5 bootstrap models</span><p class="stop-job">Five models score the transaction; their mean fraud probability is the risk score.</p><p class="stop-note">Ensemble ROC-AUC 0.9851 on 284,807 transactions with a 0.172% fraud rate.</p></li>
+      <li class="stop" data-station="m-unc"><button type="button" class="stop-btn">Disagreement</button><span class="stop-sub">epistemic uncertainty</span><p class="stop-job">The standard deviation across the five models: how far they disagree with each other.</p><p class="stop-note">A confident 80% and five models that average to 80% look identical to a single score. This axis tells them apart.</p></li>
+      <li class="stop" data-station="m-iso"><button type="button" class="stop-btn">Isolation Forest</button><span class="stop-sub">novelty</span><p class="stop-job">Trained on legitimate transactions only, so it flags behaviour the ensemble has never seen.</p><p class="stop-note">A novel pattern is escalated to an analyst queue even when the risk score looks calm.</p></li>
+      <li class="stop" data-station="m-route"><button type="button" class="stop-btn">Routing matrix</button><span class="stop-sub">risk × uncertainty</span><p class="stop-job">Places each transaction on a 2D grid and picks one of five states: APPROVE, STEP_UP_AUTH, ESCALATE_INVEST, DECLINE or ABSTAIN.</p><p class="stop-note">The README's matrix splits risk at 0.02 and uncertainty at 0.30 and 0.80. Low-confidence trains leave here for the ABSTAIN siding.</p></li>
+      <li class="stop siding" data-station="m-abs"><button type="button" class="stop-btn">ABSTAIN</button><span class="stop-sub">siding</span><p class="stop-job">Low risk but high model disagreement: the engine refuses to force a call and defers to the rule engine, uncertainty score attached.</p><p class="stop-note">Fraud in the abstain zone runs 290× above the baseline rate.</p></li>
+      <li class="stop siding" data-station="m-svm"><button type="button" class="stop-btn">SVM second opinion</button><span class="stop-sub">V2 · PCA space</span><p class="stop-job">A non-linear SVM re-examines abstentions before they reach the rule engine.</p><p class="stop-note">Clears 16.07% of abstentions safely.</p></li>
+      <li class="stop xchg" data-station="m-ds" data-change="c-uq"><button type="button" class="stop-btn">Dempster–Shafer fusion</button><span class="stop-sub">V3 · escalations</span><p class="stop-job">Fuses ensemble, SVM and Isolation Forest evidence on escalated cases.</p><p class="stop-note">Conflict K below 0.30 auto-resolves; 0.30 or above goes to a human. Automates 44.44% of escalations.</p></li>
+      <li class="stop" data-station="m-shap"><button type="button" class="stop-btn">SHAP reason codes</button><span class="stop-sub">V4 · PEND</span><p class="stop-job">Anything still unresolved moves to PEND with local SHAP feature reasons attached.</p><p class="stop-note">With V4, human review overhead reaches 0%.</p></li>
+      <li class="stop end" data-station="m-dec"><button type="button" class="stop-btn">Decision</button><span class="stop-sub">5 states</span><p class="stop-job">Each state maps to a payment-ops action: approve, OTP or biometric challenge, analyst queue, hard block, or rule engine.</p><p class="stop-note">Zero false auto-blocks on legitimate transactions; Brier score down 74.4% after calibration.</p></li>
+    </ol>
+  </article>
+
+  <!-- LedgerSwitch -->
+  <article class="guide" id="line-ledger" data-line="ledger" style="--lc:var(--ledger)">
+    <header class="guide-head">
+      <span class="bullet big b-ledger" aria-hidden="true">L</span>
+      <h3>LedgerSwitch</h3>
+      <p class="guide-lede">A payment switch on a double-entry ledger. It routes across payment providers and survives timeouts, duplicates and outages without losing or double-charging money.</p>
+      <p class="guide-stack">Java 21 · Spring Boot 3.5 · PostgreSQL 16 · Kafka · Redis · Resilience4j</p>
+      <p class="guide-fact">147 TPS at 0% errors under k6 load (p99 1.83 s); 62 tests, including jqwik property tests and Toxiproxy network chaos.</p>
+      <div class="guide-links">
+        <a class="act" href="https://github.com/devantaris/Ledger-Switch" target="_blank" rel="noopener">Repository</a>
+        <button type="button" class="act act-ride" data-ride="ledger">Ride on the map</button>
+        <button type="button" class="act act-red" data-fail>Trigger signal failure</button>
+      </div>
+      <div class="bends">
+        <h4>Where it bends, from the README</h4>
+        <ul>
+          <li>Routing state is per instance. Behind a load balancer, success windows and breakers would need shared counters.</li>
+          <li>A request that outlives its 30 s idempotency lock can be taken over by a retry; a fencing token would fix it.</li>
+        </ul>
+      </div>
+    </header>
+    <ol class="strip">
+      <li class="stop" data-station="ls-merch"><button type="button" class="stop-btn">Merchant</button><span class="stop-sub">POST /v1/payments</span><p class="stop-job">Sends a payment with an Idempotency-Key header.</p><p class="stop-note">Money is BIGINT paise. Floats cannot represent 0.1 exactly, so sums drift; integers in minor units do not.</p></li>
+      <li class="stop xchg" data-station="ls-idem" data-change="lq-ingest"><button type="button" class="stop-btn">Idempotency keys</button><span class="stop-sub">Postgres + Redis</span><p class="stop-job">Postgres is the source of truth; Redis only caches completed responses, so if Redis is down Postgres answers.</p><p class="stop-note">100 concurrent requests on one key produce exactly 1 PSP charge; the rest get 409.</p></li>
+      <li class="stop" data-station="ls-sm"><button type="button" class="stop-btn">State machine</button><span class="stop-sub">optimistic locking</span><p class="stop-job">Updates run as UPDATE … WHERE id = ? AND version = ?. Response, webhook, poller and reconciliation can race; the loser reloads and does nothing.</p><p class="stop-note">Late or out-of-order events never move a payment backwards.</p></li>
+      <li class="stop" data-station="ls-router"><button type="button" class="stop-btn">Router</button><span class="stop-sub">success rate · Thompson</span><p class="stop-job">Ranks providers by a Laplace-smoothed success rate over a 5-minute window, or by Thompson sampling, with a circuit breaker per PSP.</p><p class="stop-note">Greedy ranking never notices a recovered PSP. Thompson sampling keeps sending it a little traffic, so recovery is found automatically.</p></li>
+      <li class="stop fork" data-station="ls-pspa"><button type="button" class="stop-btn">PSP_A</button><span class="stop-sub">mock PSP</span><p class="stop-job">Simulated provider with failure knobs: degraded, outage, flaky timeouts, slow.</p><p class="stop-note">In the failover demo it drops to 40% success with 10% errors and 5% timeouts.</p></li>
+      <li class="stop fork" data-station="ls-pspb"><button type="button" class="stop-btn">PSP_B</button><span class="stop-sub">mock PSP</span><p class="stop-job">Second provider; takes the traffic PSP_A loses.</p><p class="stop-note">Carried 4.3% of traffic before the failure and 89.8% fifteen seconds after it.</p></li>
+      <li class="stop fork" data-station="ls-pspc"><button type="button" class="stop-btn">PSP_C</button><span class="stop-sub">mock PSP</span><p class="stop-job">Third provider, kept in the ranking.</p><p class="stop-note">Went from 0.0% to 6.8% of traffic over the demo run.</p></li>
+      <li class="stop" data-station="ls-unk"><button type="button" class="stop-btn">UNKNOWN resolver</button><span class="stop-sub">webhook · status poll</span><p class="stop-job">A timeout might already have charged the customer, so the payment parks in UNKNOWN until a webhook or the status poller resolves it.</p><p class="stop-note">Fails over only on definitive outcomes. Failing over on a timeout could charge twice.</p></li>
+      <li class="stop" data-station="ls-ledger"><button type="button" class="stop-btn">Double-entry ledger</button><span class="stop-sub">append-only</span><p class="stop-job">Every journal sums to zero. A deferred trigger rejects an unbalanced COMMIT, and triggers block UPDATE and DELETE on postings.</p><p class="stop-note">Invariants held across ~48,000 payments of load testing.</p></li>
+      <li class="stop" data-station="ls-outbox"><button type="button" class="stop-btn">Outbox to Kafka</button><span class="stop-sub">transactional outbox</span><p class="stop-job">The state change and its event commit together; a relay publishes with FOR UPDATE SKIP LOCKED.</p><p class="stop-note">At-least-once delivery with consumers deduplicating on event id. If Kafka is down, payments keep working and events queue.</p></li>
+      <li class="stop end" data-station="ls-recon"><button type="button" class="stop-btn">Reconciliation</button><span class="stop-sub">settlement files</span><p class="stop-job">Matches the ledger against each PSP's settlement file. Amount mismatches are flagged, never auto-fixed.</p><p class="stop-note">5,300 payments reconciled with zero missing from the ledger.</p></li>
+    </ol>
+  </article>
+
+  <!-- LegalIQ -->
+  <article class="guide" id="line-legal" data-line="legal" style="--lc:var(--legal)">
+    <header class="guide-head">
+      <span class="bullet big b-legal" aria-hidden="true">Q</span>
+      <h3>LegalIQ</h3>
+      <p class="guide-lede">A self-hosted, multi-tenant legal RAG engine: hybrid retrieval, answers checked sentence by sentence against their citations, and redlines that open in Word.</p>
+      <p class="guide-stack">Python 3.12 · FastAPI · PostgreSQL 16 + pgvector · Redis · Ollama / vLLM · React 19</p>
+      <p class="guide-fact">On Stanford LegalBench-RAG, MRR 0.284 against 0.218 for a hosted OpenAI dense baseline (+30.3%).</p>
+      <div class="guide-links">
+        <a class="act" href="https://github.com/devantaris/legaliq" target="_blank" rel="noopener">Repository</a>
+        <button type="button" class="act act-ride" data-ride="legal">Ride on the map</button>
+      </div>
+    </header>
+    <ol class="strip">
+      <li class="stop xchg" data-station="lq-ingest" data-change="ls-idem"><button type="button" class="stop-btn">Ingest queue</button><span class="stop-sub">Redis workers</span><p class="stop-job">OCR, parsing and embedding run on async workers, off the request path.</p><p class="stop-note">Progress streams to the browser over SSE: 20, 45, 70, 90, 100%.</p></li>
+      <li class="stop" data-station="lq-tenant"><button type="button" class="stop-btn">Tenant guard</button><span class="stop-sub">5-role RBAC</span><p class="stop-job">Resolves organisation and member on every request; roles run Owner, Admin, Legal Counsel, Reviewer, Viewer.</p><p class="stop-note">Viewer is read-only: no uploads, no deletions.</p></li>
+      <li class="stop fork" data-station="lq-dense"><button type="button" class="stop-btn">Dense retrieval</button><span class="stop-sub">bge-m3 · pgvector HNSW</span><p class="stop-job">Embeddings live in PostgreSQL 16 behind an HNSW cosine index.</p><p class="stop-note">Runs alongside the sparse track; both rankings meet at fusion.</p></li>
+      <li class="stop fork" data-station="lq-bm25"><button type="button" class="stop-btn">Sparse retrieval</button><span class="stop-sub">BM25 · tsvector GIN</span><p class="stop-job">Full-text ranking over the same chunks, from a GIN index in the same database.</p><p class="stop-note">No second search service to run: both tracks are Postgres.</p></li>
+      <li class="stop" data-station="lq-rrf"><button type="button" class="stop-btn">Rank fusion</button><span class="stop-sub">RRF · k = 60</span><p class="stop-job">Reciprocal Rank Fusion merges the dense and sparse rankings into one list.</p><p class="stop-note">Recall@1 14.4% against 8.5% for the hosted OpenAI baseline (+69.4%); Recall@8 46.2% against 31.9%.</p></li>
+      <li class="stop" data-station="lq-llm"><button type="button" class="stop-btn">Local LLM</button><span class="stop-sub">Ollama · vLLM</span><p class="stop-job">Generation runs on local Ollama or vLLM by default, with a hosted provider as an optional fallback.</p><p class="stop-note">Trade-off: privileged contracts stay inside the network, at the price of small local models (llama3.2:3b by default).</p></li>
+      <li class="stop" data-station="lq-nli"><button type="button" class="stop-btn">Entailment guard</button><span class="stop-sub">sentence-level NLI</span><p class="stop-job">Checks every sentence of an answer against the cited text: containment, named entities and numbers.</p><p class="stop-note">An altered figure fails: $5,000,000 is not $500,000.</p></li>
+      <li class="stop end" data-station="lq-red"><button type="button" class="stop-btn">Word redlines</button><span class="stop-sub">w:ins · w:del</span><p class="stop-job">Exports native Word track changes with attorney notes, ready to send to opposing counsel.</p><p class="stop-note">37 backend unit tests pass, including the OpenXML tracked-changes generator.</p></li>
+    </ol>
+  </article>
+
+  <!-- CryptoFlow -->
+  <article class="guide" id="line-crypto" data-line="crypto" style="--lc:var(--crypto)">
+    <header class="guide-head">
+      <span class="bullet big b-crypto" aria-hidden="true">C</span>
+      <h3>CryptoFlow</h3>
+      <p class="guide-lede">A six-stage pipeline that encrypts a patient's scan, report and metadata as one tamper-evident unit, and records how trustworthy the data was before it was sealed.</p>
+      <p class="guide-stack">Python · AES-256-GCM · HMAC-SHA-256 · RSA-OAEP · Dempster–Shafer · Deep Evidential Learning</p>
+      <p class="guide-fact">76 tests, 37 of them for the uncertainty stage. Trains on this line run as three coupled cars: image, report, metadata.</p>
+      <div class="guide-links">
+        <a class="act" href="https://github.com/devantaris/cryptoflow" target="_blank" rel="noopener">Repository</a>
+        <a class="act" href="https://cryptoflow-beta.vercel.app" target="_blank" rel="noopener">Live demo</a>
+        <button type="button" class="act act-ride" data-ride="crypto">Ride on the map</button>
+      </div>
+    </header>
+    <ol class="strip">
+      <li class="stop" data-station="c-ing"><button type="button" class="stop-btn">Ingest</button><span class="stop-sub">64-byte header</span><p class="stop-job">Normalises the DICOM scan, report and metadata, each behind a typed 64-byte binary header.</p><p class="stop-note">Three modalities enter as three separate cars.</p></li>
+      <li class="stop xchg" data-station="c-uq" data-change="m-ds"><button type="button" class="stop-btn">Uncertainty</button><span class="stop-sub">DST vs DEL</span><p class="stop-job">Dempster–Shafer and Deep Evidential Learning score the data's reliability before encryption; the report rides inside the bundle.</p><p class="stop-note">Adds 3 ms. On the sample bundle: DST 99.97% reliable, DEL 96.87%.</p></li>
+      <li class="stop" data-station="c-key"><button type="button" class="stop-btn">Key generation</button><span class="stop-sub">CSPRNG</span><p class="stop-job">Fresh AES-256 keys, 96-bit nonces and a 256-bit HMAC key for every bundle.</p><p class="stop-note">An optional RSA-OAEP envelope wraps the keyring for the receiving institution.</p></li>
+      <li class="stop" data-station="c-aes"><button type="button" class="stop-btn">AES-256-GCM</button><span class="stop-sub">per modality</span><p class="stop-job">Encrypts each modality separately, each with a 128-bit authentication tag.</p><p class="stop-note">119.94 MB/s encryption and 131.49 MB/s decryption on a 25 MB bundle.</p></li>
+      <li class="stop" data-station="c-hmac"><button type="button" class="stop-btn">Cross-modal binding</button><span class="stop-sub">HMAC-SHA-256</span><p class="stop-job">One hash over every ciphertext, tag and nonce, so swapping, injecting or dropping any file breaks the bundle. The cars couple here.</p><p class="stop-note">Blocked 7 of 7 simulated attacks, including a cross-patient report swap.</p></li>
+      <li class="stop end" data-station="c-pkg"><button type="button" class="stop-btn">Split courier</button><span class="stop-sub">.cryptoflow + .keyring</span><p class="stop-job">Writes the encrypted bundle; key material travels on a separate, out-of-band channel.</p><p class="stop-note">Storage overhead is 0.11% at 1 MB and under 0.01% at 25 MB.</p></li>
+    </ol>
+  </article>
+
+  <aside class="depot" aria-labelledby="depotTitle">
+    <h3 id="depotTitle">Also in the depot</h3>
+    <p><b>Vivek</b>, explainable hate-speech detection that holds up on Romanized Hinglish. A team capstone built by four students; phonetic canonicalisation lifted Hinglish accuracy from 55.0% to 90.0%. <a href="https://github.com/devantaris/vivek-hate-speech" target="_blank" rel="noopener">Repository</a></p>
+  </aside>
+</section>
+</main>
+
+<footer class="terminus">
+  <div class="terminus-in">
+    <p class="terminus-big">This train terminates here.</p>
+    <p class="terminus-sub">Pick a repository, or tell me what you would break first.</p>
+    <nav class="terminus-links" aria-label="Contact">
+      <a href="mailto:work.devanshkumar@gmail.com?subject=Portfolio%20%E2%80%94%20Engineer%20view">work.devanshkumar@gmail.com</a>
+      <a href="https://github.com/devantaris" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/devansh-kumar-3b3701217" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="../resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <a href="../">All views</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="engineer.js" defer></script>
 </body>
 </html>

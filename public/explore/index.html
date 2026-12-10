@@ -4,177 +4,323 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Just looking around — Devansh Kumar</title>
-<meta name="description" content="This view will be the playground: the same work, told with more motion and fewer bullet points.">
-<meta name="robots" content="noindex">
+<meta name="description" content="Fly through Devansh Kumar's work: six systems as worlds in orbit, from a fraud engine at 0.9851 ROC-AUC to a payment switch at 147 TPS. Drag to orbit, click a world to warp in.">
 <link rel="canonical" href="https://devansh.qzz.io/explore/">
+<meta name="theme-color" content="#05060d">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Devansh Kumar">
+<meta property="og:title" content="Just looking around — Devansh Kumar">
+<meta property="og:description" content="Six systems as worlds in orbit around one builder. Drag to orbit, click a world to warp in; every figure comes from its project's README.">
+<meta property="og:url" content="https://devansh.qzz.io/explore/">
+<meta property="og:image" content="https://devansh.qzz.io/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Just looking around — Devansh Kumar">
+<meta name="twitter:description" content="Six systems as worlds in orbit. Drag to orbit, click a world to warp in.">
+<meta name="twitter:image" content="https://devansh.qzz.io/images/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=DM+Mono:wght@400;500&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,300..600&family=Saira:wdth,wght@75..110,300..700&display=swap">
+<link rel="stylesheet" href="explore.css">
 <script>
-(function(){
+(function () {
+  try { localStorage.setItem('dk-persona', 'explore'); } catch (e) {}
   try {
-    if (localStorage.getItem('dk-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-    localStorage.setItem('dk-persona', 'explore');
-  } catch(e) {}
+    if (/[?&]atlas\b/.test(location.search)) return;
+    var c = document.createElement('canvas');
+    var g = c.getContext('webgl2') || c.getContext('webgl');
+    if (g) {
+      document.documentElement.classList.add('gl');
+      var l = g.getExtension('WEBGL_lose_context'); if (l) l.loseContext();
+    }
+  } catch (e) {}
 })();
 </script>
-<style>
-:root{--bg:#f1ede2;--ink:#14213d;--blue:#2748c9;--ln:rgba(39,72,201,.1);--lm:rgba(39,72,201,.2);--l2:rgba(39,72,201,.5);--top:#fbf9f2;--lf:#d9dff5;--rt:#aebbe8;--hi:#ffd60a;--st:#d7263d;--ease:cubic-bezier(.16,1,.3,1);color-scheme:light}
-:root[data-theme="dark"]{--bg:#0b2a73;--ink:#f3f6ff;--blue:#9db9ff;--ln:rgba(157,185,255,.1);--lm:rgba(157,185,255,.2);--l2:rgba(157,185,255,.55);--top:#3a5fc9;--lf:#2849a6;--rt:#1a3680;--st:#ff6b7d;color-scheme:dark}
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);scrollbar-color:var(--l2) var(--bg)}
-body{background:var(--bg);color:var(--ink);font:400 13px/1.55 'DM Mono',ui-monospace,Menlo,monospace;-webkit-font-smoothing:antialiased;min-height:100svh;overflow-x:hidden}
-::selection{background:var(--hi);color:#14213d}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-a{color:inherit}
-.grid{position:fixed;inset:0;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px),linear-gradient(var(--lm) 1px,transparent 1px),linear-gradient(90deg,var(--lm) 1px,transparent 1px);background-size:20px 20px,20px 20px,100px 100px,100px 100px;pointer-events:none}
-.frame{position:fixed;inset:10px;border:1px solid var(--l2);pointer-events:none;z-index:1}
-.zt,.zl{position:fixed;z-index:1;display:flex;font-size:9px;letter-spacing:.1em;color:var(--blue);pointer-events:none}
-.zt{left:10px;right:10px;top:13px}.zt span{flex:1;text-align:center}
-.zl{top:10px;bottom:10px;left:14px;flex-direction:column}.zl span{flex:1;display:flex;align-items:center}
-
-.page{position:relative;z-index:2;max-width:1320px;margin:0 auto;min-height:100svh;padding:26px clamp(26px,4vw,56px) 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);grid-template-areas:"top top" "copy plate" "plan plan";column-gap:clamp(28px,5vw,80px);align-content:start}
-.top{grid-area:top;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
-.back{display:inline-flex;align-items:center;gap:10px;color:var(--blue);text-decoration:none}
-.back b{display:inline-grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--ink);color:var(--ink);font:800 15px/1 Archivo,sans-serif;font-stretch:75%;letter-spacing:.04em}
-.back:hover span{background:var(--hi);color:#14213d}
-.tbtn{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;background:var(--bg);border:1.5px solid var(--ink);color:var(--ink);font:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
-.tbtn:hover{background:var(--ink);color:var(--bg)}
-
-.copy{grid-area:copy;align-self:center;padding:clamp(32px,7vh,88px) 0 24px}
-h1{font:800 clamp(48px,6.6vw,96px)/.86 Archivo,'Arial Narrow',sans-serif;font-stretch:62%;font-variation-settings:'wdth' 62;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance;max-width:11em}
-.intro{margin-top:20px;max-width:60ch;font-size:13.5px;line-height:1.65}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
-.btn:hover{background:var(--hi);color:#14213d;border-color:#14213d}
-.btn.primary{background:var(--ink);color:var(--bg)}
-.btn.primary:hover{background:#14213d;color:#ffd60a}
-.btn svg{width:13px;height:13px;flex:none;transition:transform .35s var(--ease)}
-.btn:hover svg{transform:translate(2px,-2px)}
-
-/* drafting plate: the sheet for this view, mid-drawing */
-.plate{grid-area:plate;align-self:center;margin:clamp(12px,4vh,48px) 0 0}
-.plate svg{display:block;width:100%;height:auto;overflow:visible}
-.plate .sheet{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
-.plate .inner,.plate .tbk{fill:none;stroke:var(--ink);stroke-width:1}
-.plate .con{fill:none;stroke:var(--l2);stroke-width:1;stroke-dasharray:4 4}
-.plate .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-.plate .tp{fill:var(--top)}.plate .lf{fill:var(--lf)}.plate .rt{fill:var(--rt)}
-.plate .dimn{fill:none;stroke:var(--blue);stroke-width:1}
-.plate text{font:500 9px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;fill:var(--blue)}
-.plate text.k{fill:var(--ink)}
-.plate .pen{fill:var(--hi);stroke:var(--ink);stroke-width:1.2}
-.plate .stamp{fill:none;stroke:var(--st);stroke-width:2.4}
-.plate text.stampt{fill:var(--st);font:800 17px Archivo,sans-serif;font-stretch:75%;letter-spacing:.14em}
-figcaption{margin-top:10px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
-
-.plan{grid-area:plan;margin-top:clamp(28px,6vh,64px)}
-.plan table{width:100%;border-collapse:collapse;border-top:1.5px solid var(--ink)}
-.plan caption{text-align:left;padding-bottom:10px;font:800 clamp(22px,2.4vw,32px)/1 Archivo,sans-serif;font-stretch:75%;text-transform:uppercase}
-.plan td{padding:14px 0;border-bottom:1px solid var(--l2);text-align:left;vertical-align:top;font-size:14px;line-height:1.5}
-.plan .note{margin-top:16px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
-.plan .note a{color:var(--ink);text-underline-offset:4px}
-
-@media (prefers-reduced-motion:no-preference){
-  .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.1s var(--ease) forwards}
-  .d1{animation-delay:.15s}.d2{animation-delay:.45s}.d3{animation-delay:.75s}.d4{animation-delay:1.05s}.d5{animation-delay:1.35s}
-  .fillin{opacity:0;animation:fade .6s ease-out 1.5s forwards}
-  .pen{animation:pen 1.1s var(--ease) 1.35s both}
-  .stampg{opacity:0;transform-box:fill-box;transform-origin:center;animation:thump .32s var(--ease) 1.9s forwards}
-  @keyframes draw{to{stroke-dashoffset:0}}
-  @keyframes fade{to{opacity:1}}
-  @keyframes pen{from{transform:translate(0,-25px)}to{transform:translate(0,0)}}
-  @keyframes thump{0%{opacity:0;transform:rotate(-15deg) scale(1.8)}60%{opacity:1}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
 }
-@media (prefers-reduced-motion:reduce){.stampg{transform-box:fill-box;transform-origin:center;transform:rotate(-8deg)}}
-
-@media (max-width:860px){
-  .page{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "copy" "plate" "plan"}
-  .plate{max-width:520px}
-}
-@media (max-width:760px){
-  .zt,.zl{display:none}
-  .page{padding:22px 22px 32px}
-  .back span{display:none}
-  .tbtn{min-height:34px;padding:0 10px;font-size:10px}
-  .copy{padding-top:28px}
-  h1{font-size:clamp(44px,13vw,72px)}
-  .btn{flex:1 1 auto;justify-content:center}
-}
-</style>
+</script>
 </head>
 <body>
-<div class="grid" aria-hidden="true"></div><div class="frame" aria-hidden="true"></div>
-<div class="zt" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
-<div class="zl" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+<a class="skip" href="#worlds">Skip to the list of worlds</a>
 
-<div class="page">
-  <header class="top">
-    <a class="back" href="../"><b>DK</b><span>All views</span></a>
-    <button id="thm" class="tbtn" type="button">Dark</button>
-  </header>
+<div id="stage" class="stage" aria-hidden="true"></div>
+<div id="tags" class="tags" aria-hidden="true"></div>
+<div id="veil" class="veil" aria-hidden="true"></div>
 
-  <section class="copy">
-    <h1>The exploring set is still on the drafting table.</h1>
-    <p class="intro">This view will be the playground: the same work, told with more motion and fewer bullet points.</p>
-    <div class="acts">
-      <a class="btn primary" href="../recruiter/">Open the full portfolio <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
-      <a class="btn" href="../resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-      <a class="btn" href="mailto:work.devanshkumar@gmail.com?subject=Portfolio%20%E2%80%94%20Curious%20visitor">Email Devansh</a>
-    </div>
-  </section>
+<header class="bar">
+  <a class="allviews" href="../">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+    <span>All views</span>
+  </a>
+  <nav class="links" aria-label="Résumé and contact">
+    <a href="../resume.pdf">Résumé</a>
+    <a href="mailto:work.devanshkumar@gmail.com">Email</a>
+    <a href="https://github.com/devantaris" rel="me noopener">GitHub</a>
+    <a href="https://linkedin.com/in/devansh-kumar-3b3701217" rel="me noopener">LinkedIn</a>
+  </nav>
+</header>
 
-  <figure class="plate">
-    <svg viewBox="0 0 440 300" role="img" aria-label="A drawing sheet with a half-drawn isometric block and an In drafting stamp">
-      <rect class="sheet" x="1" y="1" width="438" height="298"/>
-      <rect class="inner draw d1" x="14" y="14" width="412" height="272" style="--len:1368"/>
-      <path class="tbk draw d2" d="M246 222H426M246 222V286M246 238H426M246 254H426M246 270H426M296 222V286" style="--len:740"/>
-      <text x="252" y="234">Issued</text><text class="k" x="302" y="234">for information</text>
-      <text x="252" y="250">For</text><text class="k" x="302" y="250">Curious visitor</text>
-      <text x="252" y="266">Status</text><text class="k" x="302" y="266">Drafting · 05</text>
-      <text x="252" y="282">Rev</text><text class="k" x="302" y="282">2026.D</text>
-      <path class="con" d="M70 210L170 160L270 210L170 260Z M170 160V60"/>
-      <g class="fillin"><path class="tp" d="M70 160L170 110L270 160L170 210Z"/><path class="lf" d="M70 160V210L170 260V210Z"/></g>
-      <path class="ln draw d3" d="M70 160L170 110L270 160L170 210Z" style="--len:448"/>
-      <path class="ln draw d4" d="M70 160V210L170 260V210" style="--len:212"/>
-      <path class="ln draw d5" d="M270 160V185" style="--len:25"/>
-      <path class="dimn" d="M70 276H170M70 270V282M170 270V282"/>
-      <text x="96" y="272">— TBD —</text>
-      <g class="pen"><path d="M271 186l16-30 6 3-16 30-7 4z"/></g>
-      <g class="stampg"><rect class="stamp" x="292" y="40" width="124" height="34"/><text class="stampt" x="303" y="63" textLength="102" lengthAdjust="spacingAndGlyphs">In drafting</text></g>
-    </svg>
-    <figcaption>Sheet 05 · issued for information · the curious visitor view, mid-drawing</figcaption>
-  </figure>
+<section class="ident" aria-labelledby="title">
+  <h1 id="title">Devansh Kumar</h1>
+  <p class="role">Backend engineer &amp; applied ML</p>
+  <p class="lede">Six systems in orbit around one builder. Every world is a real project, and every figure on it comes from that project's README.</p>
+</section>
 
-  <section class="plan">
-    <table>
-      <caption>Planned for this view</caption>
-      <tbody>
-        <tr><td>An interactive tour of the projects, built for wandering</td></tr>
-        <tr><td>Experiments in motion and generative drawing</td></tr>
-        <tr><td>The story behind the blueprint design of this site</td></tr>
-      </tbody>
-    </table>
-    <p class="note">Want something specific in it? <a href="mailto:work.devanshkumar@gmail.com?subject=Portfolio%20%E2%80%94%20Curious%20visitor">Tell me</a>, or <a href="../">pick another view</a>.</p>
-  </section>
+<nav class="catalogue" id="worlds" aria-label="Worlds in this system">
+  <button class="sheet-toggle" id="sheet-toggle" type="button" aria-expanded="false" aria-controls="worldlist">
+    <span>Worlds</span><span class="count">13 bodies</span>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5" /></svg>
+  </button>
+  <div class="worldlist" id="worldlist">
+    <h2 class="cat-h">Worlds</h2>
+    <ol class="cat">
+      <li><button type="button" data-go="mari" style="--hue:#4fe3ff"><i></i><b>MARI</b><span>0.9851 ROC-AUC</span></button></li>
+      <li><button type="button" data-go="ledgerswitch" style="--hue:#ffb347"><i></i><b>LedgerSwitch</b><span>147 TPS</span></button></li>
+      <li><button type="button" data-go="legaliq" style="--hue:#78cfff"><i></i><b>LegalIQ</b><span>+69.4% R@1</span></button></li>
+      <li><button type="button" data-go="vivek" style="--hue:#c77dff"><i></i><b>Vivek</b><span>55 → 90%</span></button></li>
+      <li><button type="button" data-go="cryptoflow" style="--hue:#ff7a3d"><i></i><b>CryptoFlow</b><span>~120 MB/s</span></button></li>
+      <li><button type="button" data-go="satyalabel" style="--hue:#bde9ff"><i></i><b>SatyaLabel</b><span>SIH 2026</span></button></li>
+    </ol>
+    <h2 class="cat-h">Minor bodies</h2>
+    <ol class="cat minor">
+      <li><button type="button" data-go="edusupervision" style="--hue:#a3ae8f"><i></i><b>EduSupervision</b></button></li>
+      <li><button type="button" data-go="grindos" style="--hue:#8fb3c4"><i></i><b>GrindOS</b></button></li>
+      <li><button type="button" data-go="deadlinewatch" style="--hue:#c4a576"><i></i><b>DeadlineWatch</b></button></li>
+      <li><button type="button" data-go="skillsync" style="--hue:#9ea6cc"><i></i><b>SkillSync</b></button></li>
+      <li><button type="button" data-go="biome" style="--hue:#8fb07a"><i></i><b>Biome</b></button></li>
+    </ol>
+    <ol class="cat extra">
+      <li><button type="button" data-go="star" style="--hue:#ffb45e"><i></i><b>The star</b><span>Devansh Kumar</span></button></li>
+      <li><button type="button" data-go="comet" class="uncat" style="--hue:#bcd6ff"><i></i><b>Uncatalogued object</b><span>?</span></button></li>
+    </ol>
+  </div>
+</nav>
+
+<div class="readout" aria-hidden="true">
+  <p class="status"><i></i><span id="status">Acquiring</span></p>
+  <dl>
+    <div><dt>Range</dt><dd id="r-range">—</dd></div>
+    <div><dt>Az</dt><dd id="r-az">—</dd></div>
+    <div><dt>El</dt><dd id="r-el">—</dd></div>
+  </dl>
 </div>
+<p class="hint" id="hint">Drag to orbit · Scroll to zoom · Click a world</p>
+<button class="pause" id="pause" type="button" aria-pressed="false">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><path class="p" d="M5.5 3.5v9M10.5 3.5v9" /></svg><span>Pause motion</span>
+</button>
+<p class="sr" id="live" aria-live="polite"></p>
 
-<script>
-(function(){
-  var thm = document.getElementById('thm');
-  function sync(){
-    var dark = document.documentElement.dataset.theme === 'dark';
-    thm.textContent = dark ? 'Light' : 'Dark';
-    thm.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  }
-  thm.addEventListener('click', function(){
-    var r = document.documentElement, dark = r.dataset.theme === 'dark';
-    if (dark) r.removeAttribute('data-theme'); else r.dataset.theme = 'dark';
-    try { localStorage.setItem('dk-theme', dark ? 'light' : 'dark'); } catch(e) {}
-    sync();
-  });
-  sync();
-})();
+<section class="atlas-head" aria-labelledby="atlas-title">
+  <h1 id="atlas-title">Devansh Kumar</h1>
+  <p class="role">Backend engineer &amp; applied ML</p>
+  <p class="lede">This view is normally a system you fly through, with each project a world in orbit. Your browser can't draw it right now, so here is the same system as a list: every world, its number and its links.</p>
+  <p class="atlas-links"><a href="../">All views</a> <a href="../recruiter/">Full portfolio</a> <a href="../resume.pdf">Résumé</a> <a href="mailto:work.devanshkumar@gmail.com">Email</a></p>
+</section>
+
+<aside class="dossier" id="dossier" aria-label="World details">
+  <div class="dossier-bar">
+    <button class="back" id="back" type="button">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+      <span>Back to system</span><kbd>Esc</kbd>
+    </button>
+    <p class="where" aria-hidden="true">In orbit · <span id="dossier-where"></span></p>
+    <div class="step">
+      <button id="prev" type="button" aria-label="Previous world"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></button>
+      <button id="next" type="button" aria-label="Next world"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></button>
+    </div>
+  </div>
+  <div class="dossier-scroll">
+
+    <article class="world" id="w-mari" data-world="mari" tabindex="-1" aria-labelledby="h-mari" style="--hue:#4fe3ff">
+      <header><h2 id="h-mari">MARI</h2><p class="kind">Staged fraud engine · applied ML · paper under review at IEEE Access</p></header>
+      <p class="big"><span class="num" data-scramble aria-hidden="true">0.9851</span><span class="sr">0.9851</span><span class="unit">ROC-AUC on 284,807 card transactions, 0.172% of them fraud</span></p>
+      <p class="what">Routes every transaction on risk × uncertainty into five states, including ABSTAIN: it refuses to force a call when the evidence is thin. An SVM second opinion, Dempster-Shafer fusion and SHAP-backed deferral take manual review to zero.</p>
+      <dl class="readings">
+        <div><dt>DECLINE precision</dt><dd>100%</dd></div>
+        <div><dt>Brier score reduction</dt><dd>74.4%</dd></div>
+        <div><dt>Escalations automated</dt><dd>44.44%</dd></div>
+        <div><dt>False auto-blocks</dt><dd>0</dd></div>
+        <div><dt>Paper</dt><dd>“Knowing When Not to Decide”, first author</dd></div>
+      </dl>
+      <div class="stack"><h3>Stack</h3><ul><li>Python</li><li>FastAPI</li><li>XGBoost</li><li>Isolation Forest</li><li>Calibrated SVM</li><li>Dempster-Shafer</li><li>SHAP</li><li>Docker</li><li>Railway</li></ul></div>
+      <p class="go"><a class="primary" href="https://mari-alpha.vercel.app" rel="noopener">Live demo</a><a href="https://github.com/devantaris/mari" rel="noopener">Source on GitHub</a></p>
+    </article>
+
+    <article class="world" id="w-ledgerswitch" data-world="ledgerswitch" tabindex="-1" aria-labelledby="h-ledgerswitch" style="--hue:#ffb347">
+      <header><h2 id="h-ledgerswitch">LedgerSwitch</h2><p class="kind">Payment switch &amp; double-entry ledger · Java / Spring Boot</p></header>
+      <p class="big"><span class="num" data-scramble aria-hidden="true">147 TPS</span><span class="sr">147 TPS</span><span class="unit">sustained under k6 load at 0% errors, 150 req/s offered</span></p>
+      <p class="what">Routes payments across several PSPs on a double-entry ledger that never loses or double-charges money. Thompson-sampling routing with per-PSP circuit breakers moved traffic off a degraded PSP in about ten seconds.</p>
+      <dl class="readings">
+        <div><dt>p99 latency at 150 req/s</dt><dd>1.83 s</dd></div>
+        <div><dt>Payments captured while only 87.7% of PSP attempts succeeded</dt><dd>96.4%</dd></div>
+        <div><dt>PSP failover</dt><dd>~10 s</dd></div>
+        <div><dt>Ledger invariants held</dt><dd>~48,000 payments</dd></div>
+        <div><dt>Charges from 100 racing threads</dt><dd>exactly 1</dd></div>
+        <div><dt>Tests</dt><dd>62</dd></div>
+      </dl>
+      <div class="stack"><h3>Stack</h3><ul><li>Java 21</li><li>Spring Boot 3.5</li><li>PostgreSQL 16</li><li>Kafka</li><li>Redis</li><li>Resilience4j</li><li>Testcontainers</li><li>k6</li><li>Prometheus</li><li>Grafana</li><li>OpenTelemetry</li><li>Docker Compose</li></ul></div>
+      <p class="go"><a class="primary" href="https://github.com/devantaris/Ledger-Switch" rel="noopener">Source on GitHub</a></p>
+    </article>
+
+    <article class="world" id="w-legaliq" data-world="legaliq" tabindex="-1" aria-labelledby="h-legaliq" style="--hue:#78cfff">
+      <header><h2 id="h-legaliq">LegalIQ</h2><p class="kind">Legal document intelligence · self-hosted RAG</p></header>
+      <p class="big"><span class="num" data-scramble aria-hidden="true">+69.4%</span><span class="sr">+69.4%</span><span class="unit">Recall@1 on Stanford's LegalBench-RAG, against a hosted OpenAI dense baseline</span></p>
+      <p class="what">A multi-tenant legal RAG engine: bge-m3 vectors and BM25 fused by Reciprocal Rank Fusion, a sentence-level NLI guard that blocks unsupported numeric claims, and native Word track-changes redlines.</p>
+      <dl class="readings">
+        <div><dt>Recall@1</dt><dd>14.4% vs 8.5%</dd></div>
+        <div><dt>Recall@8</dt><dd>46.2% vs 31.9%</dd></div>
+        <div><dt>MRR</dt><dd>0.284 vs 0.218</dd></div>
+        <div><dt>Access control</dt><dd>5-role RBAC, audit logs</dd></div>
+      </dl>
+      <div class="stack"><h3>Stack</h3><ul><li>Python 3.12</li><li>FastAPI</li><li>PostgreSQL 16</li><li>pgvector (HNSW)</li><li>BM25</li><li>Redis</li><li>Ollama</li><li>vLLM</li><li>React 19</li><li>TypeScript</li><li>Docker</li></ul></div>
+      <p class="go"><a class="primary" href="https://github.com/devantaris/legaliq" rel="noopener">Source on GitHub</a></p>
+    </article>
+
+    <article class="world" id="w-vivek" data-world="vivek" tabindex="-1" aria-labelledby="h-vivek" style="--hue:#c77dff">
+      <header><h2 id="h-vivek">Vivek</h2><p class="kind">Explainable hate-speech detection · team capstone of four</p></header>
+      <p class="big"><span class="num" data-scramble aria-hidden="true">55% → 90%</span><span class="sr">55% to 90%</span><span class="unit">accuracy on Romanized Hinglish, after phonetic canonicalization</span></p>
+      <p class="what">Moderation that holds up on Hinglish: Google MuRIL plus a Qwen2.5 LoRA model aligned with a composite reward that penalises identity-term shortcuts. Built by a team of four, supervised by Dr. Pradeepika Verma.</p>
+      <dl class="readings">
+        <div><dt>Macro-F1, reward-aligned</dt><dd>0.952</dd></div>
+        <div><dt>AUC</dt><dd>0.994</dd></div>
+        <div><dt>BPSN fairness AUC</dt><dd>up to +0.270</dd></div>
+        <div><dt>API latency</dt><dd>&lt;65 ms</dd></div>
+        <div><dt>Tests passing</dt><dd>101</dd></div>
+      </dl>
+      <div class="stack"><h3>Stack</h3><ul><li>Python</li><li>PyTorch</li><li>Qwen2.5-1.5B (LoRA)</li><li>GRPO / DPO</li><li>Google MuRIL</li><li>FastAPI</li><li>Gradio</li><li>pytest</li></ul></div>
+      <p class="go"><a class="primary" href="https://github.com/devantaris/vivek-hate-speech" rel="noopener">Source on GitHub</a></p>
+    </article>
+
+    <article class="world" id="w-cryptoflow" data-world="cryptoflow" tabindex="-1" aria-labelledby="h-cryptoflow" style="--hue:#ff7a3d">
+      <header><h2 id="h-cryptoflow">CryptoFlow</h2><p class="kind">Cryptographic pipeline for medical data · security research</p></header>
+      <p class="big"><span class="num" data-scramble aria-hidden="true">~120 MB/s</span><span class="sr">about 120 MB/s</span><span class="unit">encryption on a 25 MB multimodal bundle (119.94 MB/s), with 7 of 7 simulated attacks blocked</span></p>
+      <p class="what">A six-stage pipeline and binary container for DICOM, radiology reports and EHR. Cross-modal HMAC binding blocks splicing attacks, an RSA-OAEP envelope protects keys in transit, and a Dolev-Yao threat model backs the claims.</p>
+      <dl class="readings">
+        <div><dt>Decryption, 25 MB bundle</dt><dd>131.49 MB/s</dd></div>
+        <div><dt>Simulated attack vectors blocked</dt><dd>7 / 7</dd></div>
+        <div><dt>Uncertainty stage overhead</dt><dd>3 ms</dd></div>
+        <div><dt>Tests</dt><dd>76</dd></div>
+      </dl>
+      <div class="stack"><h3>Stack</h3><ul><li>Python</li><li>AES-256-GCM</li><li>HMAC-SHA-256</li><li>RSA-OAEP</li><li>Dempster-Shafer</li><li>Deep Evidential Learning</li><li>DICOM</li><li>pytest</li><li>Typer CLI</li></ul></div>
+      <p class="go"><a class="primary" href="https://cryptoflow-beta.vercel.app" rel="noopener">Live demo</a><a href="https://github.com/devantaris/cryptoflow" rel="noopener">Source on GitHub</a></p>
+    </article>
+
+    <article class="world" id="w-satyalabel" data-world="satyalabel" tabindex="-1" aria-labelledby="h-satyalabel" style="--hue:#bde9ff">
+      <header><h2 id="h-satyalabel">SatyaLabel</h2><p class="kind">Legal Metrology label compliance scanner</p></header>
+      <p class="big"><span class="num">SIH 2026</span><span class="unit">Built for Smart India Hackathon 2026, problem SIH26034</span></p>
+      <p class="what">Dual-engine OCR with OpenCV preprocessing pulls the mandated fields off a product label, and an explainable rule engine checks them. Every pass or fail is traceable to a specific regulation clause.</p>
+      <dl class="readings">
+        <div><dt>OCR</dt><dd>dual engine</dd></div>
+        <div><dt>Verdicts</dt><dd>cite the clause</dd></div>
+        <div><dt>Evidence</dt><dd>court-ready PDF</dd></div>
+        <div><dt>Findings</dt><dd>PostGIS geo-tagged</dd></div>
+      </dl>
+      <div class="stack"><h3>Stack</h3><ul><li>Flutter</li><li>Dart</li><li>OCR</li><li>OpenCV</li><li>Celery</li><li>Redis</li><li>PostGIS</li><li>Docker</li></ul></div>
+      <p class="go"><a class="primary" href="https://github.com/devantaris/SatyaLabel" rel="noopener">Source on GitHub</a></p>
+    </article>
+
+    <article class="world minor" id="w-edusupervision" data-world="edusupervision" tabindex="-1" aria-labelledby="h-edusupervision" style="--hue:#a0ff60">
+      <header><h2 id="h-edusupervision">EduSupervision</h2><p class="kind">Teacher training and evaluation platform with AI scoring</p></header>
+      <p class="what">An async FastAPI backend with pgvector semantic plagiarism detection, and a Celery + Redis queue for background Gemini inference and OCR. Three-tier RBAC with RS256 JWT auth.</p>
+      <dl class="readings">
+        <div><dt>Search</dt><dd>pgvector, semantic</dd></div>
+        <div><dt>Queues</dt><dd>Celery + Redis</dd></div>
+        <div><dt>Roles</dt><dd>3-tier RBAC</dd></div>
+      </dl>
+      <div class="stack"><h3>Stack</h3><ul><li>Next.js 14</li><li>React 19</li><li>FastAPI</li><li>Python 3.12</li><li>PostgreSQL 16</li><li>pgvector</li><li>Redis</li><li>Celery</li><li>Gemini</li><li>Docker</li></ul></div>
+      <p class="go"><a class="primary" href="https://edu-supervision.vercel.app" rel="noopener">Live demo</a><a href="https://github.com/devantaris/EduSupervision" rel="noopener">Source on GitHub</a></p>
+    </article>
+
+    <article class="world minor" id="w-grindos" data-world="grindos" tabindex="-1" aria-labelledby="h-grindos" style="--hue:#7fe6ff">
+      <header><h2 id="h-grindos">GrindOS</h2><p class="kind">Placement-prep tracker with spaced repetition</p></header>
+      <p class="what">A curated 25-week DSA plan with SM-2 review scheduling, behind two interfaces on one Supabase backend: a retro OS-style shell and a modern analytics dashboard.</p>
+      <dl class="readings">
+        <div><dt>Curated problems</dt><dd>332</dd></div>
+        <div><dt>Plan</dt><dd>25 weeks</dd></div>
+        <div><dt>Tests</dt><dd>30 (Vitest)</dd></div>
+      </dl>
+      <div class="stack"><h3>Stack</h3><ul><li>React 19</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Supabase</li><li>Recharts</li><li>Vitest</li></ul></div>
+      <p class="go"><a class="primary" href="https://leetcode-psi.vercel.app" rel="noopener">Live demo</a><a href="https://github.com/devantaris/leetcode" rel="noopener">Source on GitHub</a></p>
+    </article>
+
+    <article class="world minor" id="w-deadlinewatch" data-world="deadlinewatch" tabindex="-1" aria-labelledby="h-deadlinewatch" style="--hue:#ffc06b">
+      <header><h2 id="h-deadlinewatch">DeadlineWatch</h2><p class="kind">Local agent that pulls deadlines out of Gmail</p></header>
+      <p class="what">Standard-library Python that polls Gmail over IMAP, extracts deadlines with any OpenAI-compatible LLM, stores them in SQLite and pings Telegram when something is due soon.</p>
+      <dl class="readings">
+        <div><dt>Dependencies</dt><dd>none</dd></div>
+        <div><dt>Polling</dt><dd>every 5 min</dd></div>
+        <div><dt>Models</dt><dd>Groq, OpenRouter, Ollama</dd></div>
+      </dl>
+      <div class="stack"><h3>Stack</h3><ul><li>Python</li><li>IMAP</li><li>SQLite</li><li>Telegram Bot API</li><li>OpenAI-compatible LLMs</li></ul></div>
+      <p class="go"><a class="primary" href="https://github.com/devantaris/deadlinewatch" rel="noopener">Source on GitHub</a></p>
+    </article>
+
+    <article class="world minor" id="w-skillsync" data-world="skillsync" tabindex="-1" aria-labelledby="h-skillsync" style="--hue:#9fb4ff">
+      <header><h2 id="h-skillsync">SkillSync</h2><p class="kind">Peer-to-peer course marketplace on a credit economy</p></header>
+      <p class="what">Creators publish courses and earn credits; learners spend them. An AI validator scores submissions 0–100 and gates publishing at 70.</p>
+      <dl class="readings">
+        <div><dt>Creator share</dt><dd>85%</dd></div>
+        <div><dt>Starting credits</dt><dd>100</dd></div>
+        <div><dt>Publish gate</dt><dd>score ≥ 70</dd></div>
+      </dl>
+      <div class="stack"><h3>Stack</h3><ul><li>React 19</li><li>Vite</li><li>Node.js</li><li>Express</li><li>Supabase</li><li>PostgreSQL</li><li>Razorpay</li></ul></div>
+      <p class="go"><a class="primary" href="https://github.com/devantaris/SkillSync" rel="noopener">Source on GitHub</a></p>
+    </article>
+
+    <article class="world minor" id="w-biome" data-world="biome" tabindex="-1" aria-labelledby="h-biome" style="--hue:#a0ff60">
+      <header><h2 id="h-biome">Biome</h2><p class="kind">Focus timer where deep work grows a world</p></header>
+      <p class="what">Finish a focus session, earn a plant, place it on a world grid that grows as you level up. An offline PWA plus an Electron desktop build, synced through Firestore.</p>
+      <dl class="readings">
+        <div><dt>Achievements</dt><dd>30+</dd></div>
+        <div><dt>Session length</dt><dd>5–120 min</dd></div>
+        <div><dt>Soundscapes</dt><dd>5</dd></div>
+      </dl>
+      <div class="stack"><h3>Stack</h3><ul><li>TypeScript</li><li>React 19</li><li>Electron</li><li>Firebase</li><li>Vite</li><li>Tailwind CSS</li><li>Web Audio API</li></ul></div>
+      <p class="go"><a class="primary" href="https://github.com/devantaris/Biome" rel="noopener">Source on GitHub</a></p>
+    </article>
+
+    <article class="world star" id="w-star" data-world="star" tabindex="-1" aria-labelledby="h-star" style="--hue:#ffb45e">
+      <header><h2 id="h-star">Devansh Kumar</h2><p class="kind">Backend engineer &amp; applied ML · B.Tech CSE, Bennett University, 2028</p></header>
+      <p class="big"><span class="num">2027</span><span class="unit">Available from 2027 · open to SWE roles and internships</span></p>
+      <p class="what">Builds software that knows its limits: a fraud engine that abstains when the evidence is thin, a payment switch that never double-charges, a legal RAG engine that grounds every answer in a cited source.</p>
+      <dl class="readings">
+        <div><dt>CGPA</dt><dd>8.75 / 10</dd></div>
+        <div><dt>IEEE Access</dt><dd>first author, under review</dd></div>
+        <div><dt>IEEE InterSys 2026</dt><dd>co-author, published</dd></div>
+        <div><dt>IEEE Student Branch</dt><dd>former Chairperson, 100+ members</dd></div>
+      </dl>
+      <p class="go"><a class="primary" href="../resume.pdf">Résumé (PDF)</a><a href="mailto:work.devanshkumar@gmail.com">Email</a><a href="https://github.com/devantaris" rel="me noopener">GitHub</a><a href="https://linkedin.com/in/devansh-kumar-3b3701217" rel="me noopener">LinkedIn</a><a href="../recruiter/">Full portfolio</a></p>
+    </article>
+
+    <article class="world comet" id="w-comet" data-world="comet" tabindex="-1" aria-labelledby="h-comet" style="--hue:#bcd6ff">
+      <header><h2 id="h-comet">Simply Universe</h2><p class="kind">Co-authored book · Pothi Publications</p></header>
+      <p class="what">A book explaining cosmological phenomena and the principles of astrophysics, written for science enthusiasts. The one object in this system that isn't software.</p>
+    </article>
+
+  </div>
+</aside>
+
+<script type="module">
+const root = document.documentElement;
+function atlas(err) {
+  root.classList.remove('gl', 'gl-ready', 'is-focus', 'is-flying');
+  const stage = document.getElementById('stage');
+  if (stage) stage.textContent = '';
+  if (err) console.warn('[explore] showing the list view:', err);
+}
+if (root.classList.contains('gl')) {
+  const watchdog = setTimeout(() => { if (!window.__cosmos) atlas('three.js did not load in time'); }, 15000);
+  import('./cosmos.js')
+    .then((m) => m.start())
+    .then(() => clearTimeout(watchdog))
+    .catch((e) => { clearTimeout(watchdog); atlas(e); });
+}
 </script>
 </body>
 </html>

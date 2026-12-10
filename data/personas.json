@@ -14,7 +14,7 @@
     "label": "I build software",
     "who": "Engineer · developer",
     "what": "Architecture, trade-offs and the code behind the systems.",
-    "status": "soon",
+    "status": "live",
     "soonHeading": "The engineer set is still on the drafting table.",
     "soonIntro": "This view will go a layer deeper than the portfolio: how the systems are put together, where they bend, and what the numbers looked like under load.",
     "planned": [
@@ -22,7 +22,8 @@
       "Trade-offs and failure modes, with the load-test and benchmark numbers behind them",
       "Guided code walkthroughs linked straight into the repositories",
       "Notes on the stack and tooling I reach for, and why"
-    ]
+    ],
+    "design": "engineer"
   },
   {
     "id": "student",
@@ -30,7 +31,7 @@
     "label": "I'm a student",
     "who": "Fellow student · junior",
     "what": "How I learned, what I'd skip, and what actually helped.",
-    "status": "soon",
+    "status": "live",
     "soonHeading": "The student set is still on the drafting table.",
     "soonIntro": "This view is for anyone a year or two behind me: the honest path from first contest to shipping systems, with the resources that earned their place.",
     "planned": [
@@ -38,7 +39,8 @@
       "What leading a 100+ member IEEE branch taught me about teams",
       "The DSA, systems and ML resources I actually used",
       "Answers to the questions juniors ask me most"
-    ]
+    ],
+    "design": "student"
   },
   {
     "id": "client",
@@ -46,7 +48,7 @@
     "label": "I need something built",
     "who": "Client · freelance",
     "what": "What I can build for you, how a project runs, how to start.",
-    "status": "soon",
+    "status": "live",
     "soonHeading": "The client set is still on the drafting table.",
     "soonIntro": "This view will lay out what I take on as freelance work and how a project runs from first message to handover. Until it's up, email me with what you need.",
     "planned": [
@@ -54,7 +56,8 @@
       "How a project runs, from scoping and estimate to handover",
       "Past work written up as short case studies",
       "A short brief form to get a project started"
-    ]
+    ],
+    "design": "client"
   },
   {
     "id": "explore",
@@ -62,13 +65,14 @@
     "label": "Just looking around",
     "who": "Curious visitor",
     "what": "A playful, experimental pass over the same work.",
-    "status": "soon",
+    "status": "live",
     "soonHeading": "The exploring set is still on the drafting table.",
     "soonIntro": "This view will be the playground: the same work, told with more motion and fewer bullet points.",
     "planned": [
       "An interactive tour of the projects, built for wandering",
       "Experiments in motion and generative drawing",
       "The story behind the blueprint design of this site"
-    ]
+    ],
+    "design": "explore"
   }
 ]

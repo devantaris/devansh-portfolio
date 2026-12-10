@@ -31,7 +31,7 @@ const site = profile.siteUrl.replace(/\/$/, '');
 const arrow =
   '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
 
-const live = personas.find((p) => p.status === 'live');
+const live = personas.find((p) => p.design === 'blueprint') ?? personas.find((p) => p.status === 'live');
 if (!live) throw new Error('build-gateway: no persona has status "live"');
 const href = (p) => `${p.id}/`;
 
@@ -67,7 +67,8 @@ const doors = personas
   .join('\n') + '\n';
 
 const liveCount = personas.filter((p) => p.status === 'live').length;
-const status = `    <div><dt>Issued</dt><dd>${liveCount} of ${personas.length} sets · ${personas.length - liveCount} in drafting</dd></div>\n`;
+const drafting = personas.length - liveCount;
+const status = `    <div><dt>Issued</dt><dd>${drafting ? `${liveCount} of ${personas.length} sets · ${drafting} in drafting` : `All ${personas.length} sets issued`}</dd></div>\n`;
 const skip = `    <a href="${esc(href(live))}">Skip straight to the full portfolio</a>\n`;
 
 const replaceRegion = (html, name, body) => {
@@ -130,5 +131,5 @@ for (const [f, html] of outputs) {
   writeFileSync(f, html);
 }
 console.log(
-  `build-gateway: ${personas.length} doors (${liveCount} live → /${live.id}/), ${outputs.size - 1} drafting pages`,
+  `build-gateway: ${personas.length} doors (${liveCount} live, full portfolio at /${live.id}/), ${outputs.size - 1} drafting pages`,
 );

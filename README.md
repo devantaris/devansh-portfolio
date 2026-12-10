@@ -19,13 +19,13 @@
 | Door | Path | Status |
 |---|---|---|
 | I'm hiring: recruiter / hiring manager | `/recruiter/` | **Live**: the Blueprint portfolio below |
-| I build software: engineer / developer | `/engineer/` | In drafting (coming soon) |
-| I'm a student: fellow student / junior | `/student/` | In drafting |
-| I need something built: client / freelance | `/client/` | In drafting |
-| Just looking around: curious visitor | `/explore/` | In drafting |
+| I build software: engineer / developer | `/engineer/` | **Live**: transit map. Each system is a metro line, requests ride as trains, and "signal failure" replays LedgerSwitch's PSP failover |
+| I'm a student: fellow student / junior | `/student/` | **Live**: pixel-art game overworld. Walk the path level by level, open loot chests of resources |
+| I need something built: client / freelance | `/client/` | **Live**: flat-pack assembly manual. Parts list, animated build steps, brief form → email |
+| Just looking around: curious visitor | `/explore/` | **Live**: three.js cosmos. Projects as planets, click to warp |
 
-- Doors, copy and each view's planned contents live in `data/personas.json`. `npm run gateway` (also part of `npm run build`) regenerates `public/gateway.html` and the "in drafting" pages from `scripts/templates/soon.html`.
-- To launch a new view, set that persona's `status` to `live` and point its folder at the new design. The persona with `"design": "blueprint"` gets the Blueprint mirrored to `public/<id>/index.html` by `build-blueprint.mjs`.
+- Doors and copy live in `data/personas.json`. `npm run gateway` (also part of `npm run build`) regenerates `public/gateway.html`, plus an "in drafting" page from `scripts/templates/soon.html` for any persona whose `status` is `soon`.
+- Views are hand-built static pages in `public/<id>/` (vanilla JS; GSAP from cdnjs on the client view, three.js from jsdelivr on the cosmos). Each view's design brief is in `.planning/surfaces/<id>.md`. The persona with `"design": "blueprint"` gets the Blueprint mirrored to `public/<id>/index.html` by `build-blueprint.mjs`.
 - Returning visitors see their last pick marked (`localStorage` key `dk-persona`). Picking a row stamps it "ISSUED" before navigating.
 - Design rules for all of these pages: [DESIGN.md](DESIGN.md).
 

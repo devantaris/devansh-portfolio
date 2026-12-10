@@ -4,178 +4,388 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>I need something built — Devansh Kumar</title>
-<meta name="description" content="This view will lay out what I take on as freelance work and how a project runs from first message to handover. Until it's up, email me with what you need.">
-<meta name="robots" content="noindex">
+<meta name="description" content="Hire Devansh Kumar to build it: backend APIs, ML and LLM features, data pipelines, and web or mobile apps. See the parts, the six steps from brief to handover, real finished projects, and send a brief.">
 <link rel="canonical" href="https://devansh.qzz.io/client/">
+<meta name="theme-color" content="#faf9f5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Devansh Kumar">
+<meta property="og:title" content="DEVANSH build kit — I need something built">
+<meta property="og:description" content="Seven parts I have built before, six steps from brief to handover, and a brief form that writes the email for you.">
+<meta property="og:url" content="https://devansh.qzz.io/client/">
+<meta property="og:image" content="https://devansh.qzz.io/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DEVANSH build kit — I need something built">
+<meta name="twitter:description" content="Backend, ML, LLM, data and app builds, laid out like flat-pack instructions.">
+<meta name="twitter:image" content="https://devansh.qzz.io/images/og-image.jpg">
+<script>try{localStorage.setItem('dk-persona','client')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=DM+Mono:wght@400;500&display=swap">
-<script>
-(function(){
-  try {
-    if (localStorage.getItem('dk-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-    localStorage.setItem('dk-persona', 'client');
-  } catch(e) {}
-})();
-</script>
-<style>
-:root{--bg:#f1ede2;--ink:#14213d;--blue:#2748c9;--ln:rgba(39,72,201,.1);--lm:rgba(39,72,201,.2);--l2:rgba(39,72,201,.5);--top:#fbf9f2;--lf:#d9dff5;--rt:#aebbe8;--hi:#ffd60a;--st:#d7263d;--ease:cubic-bezier(.16,1,.3,1);color-scheme:light}
-:root[data-theme="dark"]{--bg:#0b2a73;--ink:#f3f6ff;--blue:#9db9ff;--ln:rgba(157,185,255,.1);--lm:rgba(157,185,255,.2);--l2:rgba(157,185,255,.55);--top:#3a5fc9;--lf:#2849a6;--rt:#1a3680;--st:#ff6b7d;color-scheme:dark}
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);scrollbar-color:var(--l2) var(--bg)}
-body{background:var(--bg);color:var(--ink);font:400 13px/1.55 'DM Mono',ui-monospace,Menlo,monospace;-webkit-font-smoothing:antialiased;min-height:100svh;overflow-x:hidden}
-::selection{background:var(--hi);color:#14213d}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-a{color:inherit}
-.grid{position:fixed;inset:0;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px),linear-gradient(var(--lm) 1px,transparent 1px),linear-gradient(90deg,var(--lm) 1px,transparent 1px);background-size:20px 20px,20px 20px,100px 100px,100px 100px;pointer-events:none}
-.frame{position:fixed;inset:10px;border:1px solid var(--l2);pointer-events:none;z-index:1}
-.zt,.zl{position:fixed;z-index:1;display:flex;font-size:9px;letter-spacing:.1em;color:var(--blue);pointer-events:none}
-.zt{left:10px;right:10px;top:13px}.zt span{flex:1;text-align:center}
-.zl{top:10px;bottom:10px;left:14px;flex-direction:column}.zl span{flex:1;display:flex;align-items:center}
-
-.page{position:relative;z-index:2;max-width:1320px;margin:0 auto;min-height:100svh;padding:26px clamp(26px,4vw,56px) 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);grid-template-areas:"top top" "copy plate" "plan plan";column-gap:clamp(28px,5vw,80px);align-content:start}
-.top{grid-area:top;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
-.back{display:inline-flex;align-items:center;gap:10px;color:var(--blue);text-decoration:none}
-.back b{display:inline-grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--ink);color:var(--ink);font:800 15px/1 Archivo,sans-serif;font-stretch:75%;letter-spacing:.04em}
-.back:hover span{background:var(--hi);color:#14213d}
-.tbtn{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;background:var(--bg);border:1.5px solid var(--ink);color:var(--ink);font:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
-.tbtn:hover{background:var(--ink);color:var(--bg)}
-
-.copy{grid-area:copy;align-self:center;padding:clamp(32px,7vh,88px) 0 24px}
-h1{font:800 clamp(48px,6.6vw,96px)/.86 Archivo,'Arial Narrow',sans-serif;font-stretch:62%;font-variation-settings:'wdth' 62;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance;max-width:11em}
-.intro{margin-top:20px;max-width:60ch;font-size:13.5px;line-height:1.65}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
-.btn:hover{background:var(--hi);color:#14213d;border-color:#14213d}
-.btn.primary{background:var(--ink);color:var(--bg)}
-.btn.primary:hover{background:#14213d;color:#ffd60a}
-.btn svg{width:13px;height:13px;flex:none;transition:transform .35s var(--ease)}
-.btn:hover svg{transform:translate(2px,-2px)}
-
-/* drafting plate: the sheet for this view, mid-drawing */
-.plate{grid-area:plate;align-self:center;margin:clamp(12px,4vh,48px) 0 0}
-.plate svg{display:block;width:100%;height:auto;overflow:visible}
-.plate .sheet{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
-.plate .inner,.plate .tbk{fill:none;stroke:var(--ink);stroke-width:1}
-.plate .con{fill:none;stroke:var(--l2);stroke-width:1;stroke-dasharray:4 4}
-.plate .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-.plate .tp{fill:var(--top)}.plate .lf{fill:var(--lf)}.plate .rt{fill:var(--rt)}
-.plate .dimn{fill:none;stroke:var(--blue);stroke-width:1}
-.plate text{font:500 9px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;fill:var(--blue)}
-.plate text.k{fill:var(--ink)}
-.plate .pen{fill:var(--hi);stroke:var(--ink);stroke-width:1.2}
-.plate .stamp{fill:none;stroke:var(--st);stroke-width:2.4}
-.plate text.stampt{fill:var(--st);font:800 17px Archivo,sans-serif;font-stretch:75%;letter-spacing:.14em}
-figcaption{margin-top:10px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
-
-.plan{grid-area:plan;margin-top:clamp(28px,6vh,64px)}
-.plan table{width:100%;border-collapse:collapse;border-top:1.5px solid var(--ink)}
-.plan caption{text-align:left;padding-bottom:10px;font:800 clamp(22px,2.4vw,32px)/1 Archivo,sans-serif;font-stretch:75%;text-transform:uppercase}
-.plan td{padding:14px 0;border-bottom:1px solid var(--l2);text-align:left;vertical-align:top;font-size:14px;line-height:1.5}
-.plan .note{margin-top:16px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
-.plan .note a{color:var(--ink);text-underline-offset:4px}
-
-@media (prefers-reduced-motion:no-preference){
-  .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.1s var(--ease) forwards}
-  .d1{animation-delay:.15s}.d2{animation-delay:.45s}.d3{animation-delay:.75s}.d4{animation-delay:1.05s}.d5{animation-delay:1.35s}
-  .fillin{opacity:0;animation:fade .6s ease-out 1.5s forwards}
-  .pen{animation:pen 1.1s var(--ease) 1.35s both}
-  .stampg{opacity:0;transform-box:fill-box;transform-origin:center;animation:thump .32s var(--ease) 1.9s forwards}
-  @keyframes draw{to{stroke-dashoffset:0}}
-  @keyframes fade{to{opacity:1}}
-  @keyframes pen{from{transform:translate(0,-25px)}to{transform:translate(0,0)}}
-  @keyframes thump{0%{opacity:0;transform:rotate(-15deg) scale(1.8)}60%{opacity:1}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
-}
-@media (prefers-reduced-motion:reduce){.stampg{transform-box:fill-box;transform-origin:center;transform:rotate(-8deg)}}
-
-@media (max-width:860px){
-  .page{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "copy" "plate" "plan"}
-  .plate{max-width:520px}
-}
-@media (max-width:760px){
-  .zt,.zl{display:none}
-  .page{padding:22px 22px 32px}
-  .back span{display:none}
-  .tbtn{min-height:34px;padding:0 10px;font-size:10px}
-  .copy{padding-top:28px}
-  h1{font-size:clamp(44px,13vw,72px)}
-  .btn{flex:1 1 auto;justify-content:center}
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="client.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="client.js"></script>
 </head>
 <body>
-<div class="grid" aria-hidden="true"></div><div class="frame" aria-hidden="true"></div>
-<div class="zt" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
-<div class="zl" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+<a class="skip" href="#brief">Skip to the brief form</a>
 
-<div class="page">
-  <header class="top">
-    <a class="back" href="../"><b>DK</b><span>All views</span></a>
-    <button id="thm" class="tbtn" type="button">Dark</button>
-  </header>
+<header class="top wrap">
+  <a class="allviews" href="../"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>All views</a>
+  <p class="top-mark" aria-hidden="true">DEVANSH <span>build kit</span></p>
+  <nav class="top-links" aria-label="Contact and resume">
+    <a href="../resume.pdf">Resume <span class="sub">PDF</span></a>
+    <a href="mailto:work.devanshkumar@gmail.com">Email</a>
+    <a href="https://github.com/devantaris" rel="me noopener">GitHub</a>
+    <a href="https://linkedin.com/in/devansh-kumar-3b3701217" rel="me noopener">LinkedIn</a>
+  </nav>
+</header>
 
-  <section class="copy">
-    <h1>The client set is still on the drafting table.</h1>
-    <p class="intro">This view will lay out what I take on as freelance work and how a project runs from first message to handover. Until it's up, email me with what you need.</p>
-    <div class="acts">
-      <a class="btn primary" href="../recruiter/">Open the full portfolio <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
-      <a class="btn" href="../resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-      <a class="btn" href="mailto:work.devanshkumar@gmail.com?subject=Portfolio%20%E2%80%94%20Client%20%C2%B7%20freelance">Email Devansh</a>
+<main id="main">
+
+<!-- COVER -->
+<section class="cover wrap" aria-labelledby="cover-h">
+  <div class="cover-copy">
+    <h1 id="cover-h"><span class="pn">DEVANSH</span> <span class="pk"><span class="mk">build kit</span></span></h1>
+    <p class="lede">Freelance software for founders, small teams and labs: backend APIs, ML and LLM features, data pipelines, and the web or mobile app on top.</p>
+    <ul class="facts" aria-label="What's in this kit">
+      <li class="fact-person"><svg class="iso mini" data-mini="fig" data-pose="stand" data-sw="1.6" aria-hidden="true"></svg><span><b>1×</b> developer, start to finish</span></li>
+      <li><b>7</b> parts</li>
+      <li><b>6</b> steps</li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-primary" href="#brief">Start your build<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-2" href="#parts">See what’s in the box</a>
     </div>
-  </section>
-
-  <figure class="plate">
-    <svg viewBox="0 0 440 300" role="img" aria-label="A drawing sheet with a half-drawn isometric block and an In drafting stamp">
-      <rect class="sheet" x="1" y="1" width="438" height="298"/>
-      <rect class="inner draw d1" x="14" y="14" width="412" height="272" style="--len:1368"/>
-      <path class="tbk draw d2" d="M246 222H426M246 222V286M246 238H426M246 254H426M246 270H426M296 222V286" style="--len:740"/>
-      <text x="252" y="234">Issued</text><text class="k" x="302" y="234">for tender</text>
-      <text x="252" y="250">For</text><text class="k" x="302" y="250">Client</text>
-      <text x="252" y="266">Status</text><text class="k" x="302" y="266">Drafting · 04</text>
-      <text x="252" y="282">Rev</text><text class="k" x="302" y="282">2026.D</text>
-      <path class="con" d="M70 210L170 160L270 210L170 260Z M170 160V60"/>
-      <g class="fillin"><path class="tp" d="M70 160L170 110L270 160L170 210Z"/><path class="lf" d="M70 160V210L170 260V210Z"/></g>
-      <path class="ln draw d3" d="M70 160L170 110L270 160L170 210Z" style="--len:448"/>
-      <path class="ln draw d4" d="M70 160V210L170 260V210" style="--len:212"/>
-      <path class="ln draw d5" d="M270 160V185" style="--len:25"/>
-      <path class="dimn" d="M70 276H170M70 270V282M170 270V282"/>
-      <text x="96" y="272">— TBD —</text>
-      <g class="pen"><path d="M271 186l16-30 6 3-16 30-7 4z"/></g>
-      <g class="stampg"><rect class="stamp" x="292" y="40" width="124" height="34"/><text class="stampt" x="303" y="63" textLength="102" lengthAdjust="spacingAndGlyphs">In drafting</text></g>
-    </svg>
-    <figcaption>Sheet 04 · issued for tender · the client view, mid-drawing</figcaption>
+    <p class="spec">Devansh Kumar · backend engineer and applied-ML builder · B.Tech CSE, Bennett University · Python, Java, TypeScript, Dart</p>
+  </div>
+  <figure class="cover-fig">
+    <svg id="cover-art" class="iso" role="img" aria-label="Line drawing: seven modules (a database drum, an API box, an ML box, a document cartridge, a monitor, a padlock and a phone) fly in along dashed arrows and click onto a base plate, while a small figure gives a thumbs-up."></svg>
+    <span id="cover-tip" class="tip" aria-hidden="true"></span>
+    <figcaption>
+      <button id="replay" class="replay" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg>Assemble again</button>
+      <span class="cap-hint">Point at a part to name it.</span>
+    </figcaption>
   </figure>
+</section>
 
-  <section class="plan">
-    <table>
-      <caption>Planned for this view</caption>
-      <tbody>
-        <tr><td>What I build: backend APIs, ML-backed features, data pipelines and mobile apps</td></tr>
-        <tr><td>How a project runs, from scoping and estimate to handover</td></tr>
-        <tr><td>Past work written up as short case studies</td></tr>
-        <tr><td>A short brief form to get a project started</td></tr>
-      </tbody>
-    </table>
-    <p class="note">Want something specific in it? <a href="mailto:work.devanshkumar@gmail.com?subject=Portfolio%20%E2%80%94%20Client%20%C2%B7%20freelance">Tell me</a>, or <a href="../">pick another view</a>.</p>
-  </section>
-</div>
+<!-- PARTS -->
+<section id="parts" class="parts" aria-labelledby="parts-h">
+  <div class="wrap sec-head">
+    <h2 id="parts-h">What’s in the box</h2>
+    <p>Seven parts. Each is something I’ve already built in a real project, linked so you can check the work.</p>
+  </div>
+  <div class="wrap parts-grid">
+    <figure class="inv">
+      <svg id="inv-art" class="iso" aria-hidden="true"></svg>
+      <figcaption>Exploded view. Point at a part, or a row in the list, to match them up.</figcaption>
+    </figure>
+    <div>
+      <ol class="prt-list">
+        <li class="prt" data-part="A" id="part-A">
+          <span class="prt-code" aria-hidden="true">A</span>
+          <svg class="iso mini" data-mini="A" data-sw="1.6" aria-hidden="true"></svg>
+          <div class="prt-body">
+            <h3><span class="qty">1×</span> <span class="nm">API module</span></h3>
+            <p>Backend APIs and services in FastAPI or Spring Boot, on PostgreSQL and Redis, with background workers for the slow jobs.</p>
+            <p class="proof">Built in <a href="https://github.com/devantaris/Ledger-Switch">LedgerSwitch</a> and <a href="https://github.com/devantaris/EduSupervision">EduSupervision</a></p>
+          </div>
+        </li>
+        <li class="prt" data-part="B" id="part-B">
+          <span class="prt-code" aria-hidden="true">B</span>
+          <svg class="iso mini" data-mini="B" data-sw="1.6" aria-hidden="true"></svg>
+          <div class="prt-body">
+            <h3><span class="qty">1×</span> <span class="nm">ML module</span></h3>
+            <p>Models that score, rank or flag, served behind an API, with calibrated scores and an explanation for each decision.</p>
+            <p class="proof">Built in <a href="https://github.com/devantaris/mari">MARI</a> and <a href="https://github.com/devantaris/vivek-hate-speech">Vivek</a> (team of four)</p>
+          </div>
+        </li>
+        <li class="prt" data-part="C" id="part-C">
+          <span class="prt-code" aria-hidden="true">C</span>
+          <svg class="iso mini" data-mini="C" data-sw="1.6" aria-hidden="true"></svg>
+          <div class="prt-body">
+            <h3><span class="qty">1×</span> <span class="nm">LLM / RAG module</span></h3>
+            <p>Search and answers over your own documents, with citations back to the source, on hosted or self-hosted models.</p>
+            <p class="proof">Built in <a href="https://github.com/devantaris/legaliq">LegalIQ</a> and <a href="https://github.com/devantaris/deadlinewatch">DeadlineWatch</a></p>
+          </div>
+        </li>
+        <li class="prt" data-part="D" id="part-D">
+          <span class="prt-code" aria-hidden="true">D</span>
+          <svg class="iso mini" data-mini="D" data-sw="1.6" aria-hidden="true"></svg>
+          <div class="prt-body">
+            <h3><span class="qty">1×</span> <span class="nm">Data &amp; automation pipeline</span></h3>
+            <p>Jobs that pull, clean and move data on a schedule, and small agents that watch an inbox or a feed and alert you.</p>
+            <p class="proof">Built in <a href="https://github.com/devantaris/deadlinewatch">DeadlineWatch</a> and <a href="https://github.com/devantaris/cryptoflow">CryptoFlow</a></p>
+          </div>
+        </li>
+        <li class="prt" data-part="E" id="part-E">
+          <span class="prt-code" aria-hidden="true">E</span>
+          <svg class="iso mini" data-mini="E" data-sw="1.6" aria-hidden="true"></svg>
+          <div class="prt-body">
+            <h3><span class="qty">1×</span> <span class="nm">Mobile app</span></h3>
+            <p>Cross-platform apps in Flutter, talking to the same backend as your web app.</p>
+            <p class="proof">Built in <a href="https://github.com/devantaris/SatyaLabel">SatyaLabel</a> (Smart India Hackathon 2026)</p>
+          </div>
+        </li>
+        <li class="prt" data-part="F" id="part-F">
+          <span class="prt-code" aria-hidden="true">F</span>
+          <svg class="iso mini" data-mini="F" data-sw="1.6" aria-hidden="true"></svg>
+          <div class="prt-body">
+            <h3><span class="qty">1×</span> <span class="nm">Web front-end</span></h3>
+            <p>React and Next.js interfaces: dashboards, admin panels and the front of your product.</p>
+            <p class="proof">Built in <a href="https://edu-supervision.vercel.app">EduSupervision</a> and <a href="https://leetcode-psi.vercel.app">GrindOS</a></p>
+          </div>
+        </li>
+        <li class="prt" data-part="G" id="part-G">
+          <span class="prt-code" aria-hidden="true">G</span>
+          <svg class="iso mini" data-mini="G" data-sw="1.6" aria-hidden="true"></svg>
+          <div class="prt-body">
+            <h3><span class="qty">1×</span> <span class="nm">Security layer</span></h3>
+            <p>Sign-in, roles and audit logs, plus encryption where the data is sensitive: RS256 JWT, RBAC, AES-256-GCM.</p>
+            <p class="proof">Built in <a href="https://github.com/devantaris/cryptoflow">CryptoFlow</a> and <a href="https://github.com/devantaris/legaliq">LegalIQ</a></p>
+          </div>
+        </li>
+      </ol>
+      <p class="not-incl"><svg class="iso mini ghostmini" data-mini="base" data-sw="1.6" aria-hidden="true"></svg><span><b>Not included:</b> the idea. That part is yours.</span></p>
+    </div>
+  </div>
+</section>
 
-<script>
-(function(){
-  var thm = document.getElementById('thm');
-  function sync(){
-    var dark = document.documentElement.dataset.theme === 'dark';
-    thm.textContent = dark ? 'Light' : 'Dark';
-    thm.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  }
-  thm.addEventListener('click', function(){
-    var r = document.documentElement, dark = r.dataset.theme === 'dark';
-    if (dark) r.removeAttribute('data-theme'); else r.dataset.theme = 'dark';
-    try { localStorage.setItem('dk-theme', dark ? 'light' : 'dark'); } catch(e) {}
-    sync();
-  });
-  sync();
-})();
-</script>
+<!-- STEPS -->
+<section id="steps" class="steps" aria-labelledby="steps-h">
+  <div class="wrap sec-head">
+    <h2 id="steps-h">How it goes together</h2>
+    <p>Six steps from your first message to handover. Scroll, and the build follows along.</p>
+  </div>
+  <div class="wrap steps-grid">
+    <div class="stage" aria-hidden="true">
+      <div class="stage-in">
+        <div class="stage-num"><span id="stage-num">1</span></div>
+        <svg id="step-art" class="iso"></svg>
+        <ol class="stage-dots"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li></ol>
+      </div>
+    </div>
+    <div class="steps-col">
+      <span class="stage-rail" aria-hidden="true"><i></i></span>
+      <ol class="steps-list">
+        <li class="step" data-step="1">
+          <span class="num" aria-hidden="true">1</span>
+          <h3><span class="vh">Step 1: </span>Brief</h3>
+          <p>You tell me what you need and why, by email or with the form below. A paragraph is enough to start.</p>
+          <p class="callout"><svg class="iso mini" data-mini="base" data-sw="1.6" aria-hidden="true"></svg><b>1×</b> brief</p>
+        </li>
+        <li class="step" data-step="2">
+          <span class="num" aria-hidden="true">2</span>
+          <h3><span class="vh">Step 2: </span>Scope</h3>
+          <p>We agree what’s in, what’s out and what “done” means, in writing, before any code.</p>
+          <p class="callout"><svg class="iso mini" data-mini="dowels" data-sw="1.6" aria-hidden="true"></svg><b>4×</b> fixings: goals, limits, deadline, “done”</p>
+        </li>
+        <li class="step" data-step="3">
+          <span class="num" aria-hidden="true">3</span>
+          <h3><span class="vh">Step 3: </span>Build</h3>
+          <p>I build in small pieces you can see working, in a repository you can read along the way.</p>
+          <p class="callout"><svg class="iso mini" data-mini="A+B+C" data-sw="1.6" aria-hidden="true"></svg>only the parts your brief needs</p>
+        </li>
+        <li class="step" data-step="4">
+          <span class="num" aria-hidden="true">4</span>
+          <h3><span class="vh">Step 4: </span>Test</h3>
+          <p>Automated tests on the parts that carry weight, then we run it against your real cases together.</p>
+          <p class="callout"><svg class="iso mini" data-mini="checks" data-sw="1.6" aria-hidden="true"></svg>every part checked</p>
+        </li>
+        <li class="step" data-step="5">
+          <span class="num" aria-hidden="true">5</span>
+          <h3><span class="vh">Step 5: </span>Ship</h3>
+          <p>It goes live where it needs to run: your server, Vercel, Railway or a Docker image.</p>
+          <p class="callout"><svg class="iso mini" data-mini="live" data-sw="1.6" aria-hidden="true"></svg><b>1×</b> live build</p>
+        </li>
+        <li class="step" data-step="6">
+          <span class="num" aria-hidden="true">6</span>
+          <h3><span class="vh">Step 6: </span>Handover</h3>
+          <p>You get the code, the setup docs and a walkthrough, so you can run it without me.</p>
+          <p class="callout"><svg class="iso mini" data-mini="booklet+key" data-sw="1.6" aria-hidden="true"></svg><b>1×</b> docs, <b>1×</b> keys</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- FINISHED PIECES -->
+<section id="pieces" class="pieces" aria-labelledby="pieces-h">
+  <div class="wrap sec-head">
+    <h2 id="pieces-h">Finished pieces</h2>
+    <p>Three real builds with their real numbers. Each drawing uses the parts that build actually needed.</p>
+  </div>
+  <div class="wrap">
+    <ol class="piece-list">
+      <li class="piece">
+        <svg class="iso piece-art" data-piece="A,B" aria-hidden="true"></svg>
+        <div class="piece-body">
+          <h3>MARI <span>fraud decision engine</span></h3>
+          <p>Scores card transactions and routes each one to approve, step-up, escalate, decline or abstain, and abstains when the evidence is thin.</p>
+          <p class="uses"><span class="vh">Parts used: </span><span class="pc" title="API module">A</span><span class="pc" title="ML module">B</span></p>
+        </div>
+        <div class="dim">
+          <div class="dim-bar"><span class="dim-v">0.9851</span></div>
+          <p class="dim-l">ROC-AUC on 284,807 transactions</p>
+        </div>
+        <p class="piece-links"><a href="https://mari-alpha.vercel.app">Live demo</a><a href="https://github.com/devantaris/mari">Code</a></p>
+      </li>
+      <li class="piece">
+        <svg class="iso piece-art" data-piece="A,D" aria-hidden="true"></svg>
+        <div class="piece-body">
+          <h3>LedgerSwitch <span>payment switch and ledger</span></h3>
+          <p>Routes payments across several providers on a double-entry ledger that never loses or double-charges money, even when a provider fails.</p>
+          <p class="uses"><span class="vh">Parts used: </span><span class="pc" title="API module">A</span><span class="pc" title="Data pipeline">D</span></p>
+        </div>
+        <div class="dim">
+          <div class="dim-bar"><span class="dim-v">147 TPS</span></div>
+          <p class="dim-l">at 0% errors under k6 load tests</p>
+        </div>
+        <p class="piece-links"><a href="https://github.com/devantaris/Ledger-Switch">Code</a></p>
+      </li>
+      <li class="piece">
+        <svg class="iso piece-art" data-piece="A,C,D,F,G" aria-hidden="true"></svg>
+        <div class="piece-body">
+          <h3>LegalIQ <span>legal document intelligence</span></h3>
+          <p>A self-hosted legal search-and-answer engine. Every answer cites its source, and a checker blocks claims the documents don’t support.</p>
+          <p class="uses"><span class="vh">Parts used: </span><span class="pc" title="API module">A</span><span class="pc" title="LLM / RAG module">C</span><span class="pc" title="Data pipeline">D</span><span class="pc" title="Web front-end">F</span><span class="pc" title="Security layer">G</span></p>
+        </div>
+        <div class="dim">
+          <div class="dim-bar"><span class="dim-v">+69.4%</span></div>
+          <p class="dim-l">Recall@1 over a hosted OpenAI baseline on LegalBench-RAG</p>
+        </div>
+        <p class="piece-links"><a href="https://github.com/devantaris/legaliq">Code</a></p>
+      </li>
+    </ol>
+    <div class="also">
+      <h3 class="also-h">Also built</h3>
+      <ul>
+        <li><b>EduSupervision</b> <span>Teacher training and evaluation platform with AI scoring and semantic search.</span> <span class="uses"><span class="vh">Parts used: </span><span class="pc">A</span><span class="pc">C</span><span class="pc">D</span><span class="pc">F</span><span class="pc">G</span></span> <a href="https://edu-supervision.vercel.app">Live demo</a></li>
+        <li><b>DeadlineWatch</b> <span>A local agent that reads Gmail, pulls out deadlines with an LLM and alerts on Telegram.</span> <span class="uses"><span class="vh">Parts used: </span><span class="pc">C</span><span class="pc">D</span></span> <a href="https://github.com/devantaris/deadlinewatch">Code</a></li>
+        <li><b>SatyaLabel</b> <span>Flutter label-compliance scanner with OCR and a rule engine you can trace, built for Smart India Hackathon 2026.</span> <span class="uses"><span class="vh">Parts used: </span><span class="pc">E</span><span class="pc">A</span></span> <a href="https://github.com/devantaris/SatyaLabel">Code</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE YOU START -->
+<section class="notes" aria-labelledby="notes-h">
+  <div class="wrap sec-head">
+    <h2 id="notes-h">Before you start</h2>
+    <p>The one page of the manual worth reading twice.</p>
+  </div>
+  <div class="wrap panels">
+    <div class="panel warn">
+      <svg class="bang" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M32 16 L32 38"/><circle class="dot" cx="32" cy="47" r="2.6"/></svg>
+      <p><span class="vh">Note: </span>I’m a full-time student (B.Tech CSE at Bennett University, class of 2028). Tell me your timeline up front and I’ll say honestly whether it fits.</p>
+    </div>
+    <div class="panel do">
+      <div class="panel-art"><svg class="iso mini" data-mini="fig" data-pose="read" data-sw="2" aria-hidden="true"></svg><svg class="verdict yes" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M14 24.5 L21 31.5 L34 17"/></svg></div>
+      <p><b>Do:</b> describe the problem and who has it. A rough paragraph is plenty.</p>
+    </div>
+    <div class="panel dont">
+      <div class="panel-art"><svg class="iso mini" data-mini="fig" data-pose="stack" data-sw="2" aria-hidden="true"></svg><svg class="verdict no" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M16 16 L32 32 M32 16 L16 32"/></svg></div>
+      <p><b>Don’t:</b> wait for a perfect spec. Scoping is step 2, and we do it together.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BRIEF -->
+<section id="brief" class="brief" aria-labelledby="brief-h">
+  <div class="wrap sec-head">
+    <h2 id="brief-h">Start your build</h2>
+    <p>Pick the parts and describe the idea. Your email app opens with the brief written out, and nothing is sent until you press send there.</p>
+  </div>
+  <form id="brief-form" class="wrap" novalidate>
+    <div class="brief-grid">
+      <div class="brief-fields">
+        <div id="err-summary" class="err-summary" tabindex="-1" role="alert" hidden></div>
+
+        <fieldset id="fs-parts" class="fs">
+          <legend><span class="num" aria-hidden="true">1</span>Which parts does it need?</legend>
+          <p class="hint" id="h-parts">Pick any. “Not sure yet” is a fine answer.</p>
+          <div class="picks">
+            <label class="pick"><input type="checkbox" name="parts" value="A" id="p-A" data-label="API module" aria-describedby="h-parts e-parts"><span class="pick-box"><svg class="iso mini" data-mini="A" data-sw="1.5" aria-hidden="true"></svg><span class="pick-t"><b>A</b> API module<span class="pick-s">FastAPI or Spring Boot</span></span><span class="tick" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4.5 10.5 L8.5 14.5 L15.5 6"/></svg></span></span></label>
+            <label class="pick"><input type="checkbox" name="parts" value="B" id="p-B" data-label="ML module" aria-describedby="h-parts e-parts"><span class="pick-box"><svg class="iso mini" data-mini="B" data-sw="1.5" aria-hidden="true"></svg><span class="pick-t"><b>B</b> ML module<span class="pick-s">scoring, ranking, flagging</span></span><span class="tick" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4.5 10.5 L8.5 14.5 L15.5 6"/></svg></span></span></label>
+            <label class="pick"><input type="checkbox" name="parts" value="C" id="p-C" data-label="LLM / RAG module" aria-describedby="h-parts e-parts"><span class="pick-box"><svg class="iso mini" data-mini="C" data-sw="1.5" aria-hidden="true"></svg><span class="pick-t"><b>C</b> LLM / RAG module<span class="pick-s">answers over your documents</span></span><span class="tick" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4.5 10.5 L8.5 14.5 L15.5 6"/></svg></span></span></label>
+            <label class="pick"><input type="checkbox" name="parts" value="D" id="p-D" data-label="Data &amp; automation pipeline" aria-describedby="h-parts e-parts"><span class="pick-box"><svg class="iso mini" data-mini="D" data-sw="1.5" aria-hidden="true"></svg><span class="pick-t"><b>D</b> Data pipeline<span class="pick-s">scheduled jobs, agents, alerts</span></span><span class="tick" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4.5 10.5 L8.5 14.5 L15.5 6"/></svg></span></span></label>
+            <label class="pick"><input type="checkbox" name="parts" value="E" id="p-E" data-label="Mobile app" aria-describedby="h-parts e-parts"><span class="pick-box"><svg class="iso mini" data-mini="E" data-sw="1.5" aria-hidden="true"></svg><span class="pick-t"><b>E</b> Mobile app<span class="pick-s">Flutter</span></span><span class="tick" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4.5 10.5 L8.5 14.5 L15.5 6"/></svg></span></span></label>
+            <label class="pick"><input type="checkbox" name="parts" value="F" id="p-F" data-label="Web front-end" aria-describedby="h-parts e-parts"><span class="pick-box"><svg class="iso mini" data-mini="F" data-sw="1.5" aria-hidden="true"></svg><span class="pick-t"><b>F</b> Web front-end<span class="pick-s">React or Next.js</span></span><span class="tick" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4.5 10.5 L8.5 14.5 L15.5 6"/></svg></span></span></label>
+            <label class="pick"><input type="checkbox" name="parts" value="G" id="p-G" data-label="Security layer" aria-describedby="h-parts e-parts"><span class="pick-box"><svg class="iso mini" data-mini="G" data-sw="1.5" aria-hidden="true"></svg><span class="pick-t"><b>G</b> Security layer<span class="pick-s">sign-in, roles, encryption</span></span><span class="tick" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4.5 10.5 L8.5 14.5 L15.5 6"/></svg></span></span></label>
+            <label class="pick pick-unsure"><input type="checkbox" name="parts" value="X" id="p-unsure" data-label="Not sure yet, help me choose" aria-describedby="h-parts e-parts"><span class="pick-box"><span class="pick-q" aria-hidden="true">?</span><span class="pick-t">Not sure yet<span class="pick-s">help me choose</span></span><span class="tick" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4.5 10.5 L8.5 14.5 L15.5 6"/></svg></span></span></label>
+          </div>
+          <p class="err" id="e-parts" hidden></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-desc"><span class="num" aria-hidden="true">2</span>What are you building?</label>
+          <p class="hint" id="h-desc">The problem, who it’s for, and anything that already exists.</p>
+          <textarea id="f-desc" name="desc" rows="5" aria-describedby="h-desc e-desc" required></textarea>
+          <p class="err" id="e-desc" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="f-when"><span class="num" aria-hidden="true">3</span>When do you need it? <span class="opt">Optional</span></label>
+          <p class="hint" id="h-when">Pick one or write your own.</p>
+          <div class="chips" role="group" aria-label="Timeline suggestions">
+            <button type="button" class="chip" data-v="No fixed date" aria-pressed="false">No fixed date</button>
+            <button type="button" class="chip" data-v="Within a month" aria-pressed="false">Within a month</button>
+            <button type="button" class="chip" data-v="1–3 months" aria-pressed="false">1–3 months</button>
+            <button type="button" class="chip" data-v="More than 3 months" aria-pressed="false">More than 3 months</button>
+          </div>
+          <input id="f-when" name="when" type="text" autocomplete="off" aria-describedby="h-when" placeholder="For example: a working demo before March">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="f-name"><span class="num" aria-hidden="true">4</span>Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" aria-describedby="e-name" required>
+            <p class="err" id="e-name" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Your email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="e-email" required>
+            <p class="err" id="e-email" hidden></p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="kit" aria-labelledby="kit-h">
+        <div class="kit-sheet">
+          <div class="kit-top">
+            <h3 id="kit-h">Your parts list</h3>
+            <p id="kit-count" class="kit-count" aria-live="polite">No parts yet</p>
+          </div>
+          <svg id="build-art" class="iso" aria-hidden="true"></svg>
+          <ul id="kit-list" class="kit-list" aria-label="Parts you picked"></ul>
+          <p id="kit-empty" class="kit-empty">Nothing picked yet. Choose parts and they’ll show up here.</p>
+          <p class="kit-note"><b>This is not a quote.</b> It’s the list that goes into your email, so we have something concrete to talk about.</p>
+        </div>
+        <div class="send">
+          <button type="submit" class="btn btn-primary">Open email with my brief<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+          <button type="button" id="copy-brief" class="btn btn-2">Copy brief instead</button>
+        </div>
+        <p id="send-status" class="send-status" tabindex="-1" role="status" hidden>Your email app should open with the brief filled in. Nothing is sent until you press send there. No email app? Use “Copy brief instead” and send it to work.devanshkumar@gmail.com.</p>
+      </aside>
+    </div>
+  </form>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <svg class="iso mini foot-fig" data-mini="fig" data-pose="thumbs" data-sw="2" aria-hidden="true"></svg>
+    <div class="foot-copy">
+      <p class="foot-big">Rather just talk first? Email <a href="mailto:work.devanshkumar@gmail.com">work.devanshkumar@gmail.com</a></p>
+      <nav class="foot-links" aria-label="Elsewhere">
+        <a href="../">All views</a>
+        <a href="../resume.pdf">Resume (PDF)</a>
+        <a href="https://github.com/devantaris" rel="me noopener">GitHub</a>
+        <a href="https://linkedin.com/in/devansh-kumar-3b3701217" rel="me noopener">LinkedIn</a>
+      </nav>
+      <p class="fine">Devansh Kumar. Every drawing on this page is line art made for it.</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

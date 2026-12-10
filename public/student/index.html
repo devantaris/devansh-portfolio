@@ -1,181 +1,317 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>I'm a student — Devansh Kumar</title>
-<meta name="description" content="This view is for anyone a year or two behind me: the honest path from first contest to shipping systems, with the resources that earned their place.">
-<meta name="robots" content="noindex">
+<meta name="description" content="The student path: how Devansh Kumar went from school exams to CodeChef contests, IEEE leadership, internships, research and shipped systems, with the resources that helped. Play it as a map or read it as a log.">
 <link rel="canonical" href="https://devansh.qzz.io/student/">
+<meta name="theme-color" content="#1b1530">
+<meta property="og:type" content="website">
+<meta property="og:title" content="I'm a student — Devansh Kumar">
+<meta property="og:description" content="Nine levels from school exams to shipped systems, five chests of resources, and one flag left for you. Devansh Kumar's student path, as a playable map.">
+<meta property="og:url" content="https://devansh.qzz.io/student/">
+<meta property="og:image" content="https://devansh.qzz.io/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+document.documentElement.className = 'js';
+try { localStorage.setItem('dk-persona', 'student'); } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=DM+Mono:wght@400;500&display=swap">
-<script>
-(function(){
-  try {
-    if (localStorage.getItem('dk-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-    localStorage.setItem('dk-persona', 'student');
-  } catch(e) {}
-})();
-</script>
-<style>
-:root{--bg:#f1ede2;--ink:#14213d;--blue:#2748c9;--ln:rgba(39,72,201,.1);--lm:rgba(39,72,201,.2);--l2:rgba(39,72,201,.5);--top:#fbf9f2;--lf:#d9dff5;--rt:#aebbe8;--hi:#ffd60a;--st:#d7263d;--ease:cubic-bezier(.16,1,.3,1);color-scheme:light}
-:root[data-theme="dark"]{--bg:#0b2a73;--ink:#f3f6ff;--blue:#9db9ff;--ln:rgba(157,185,255,.1);--lm:rgba(157,185,255,.2);--l2:rgba(157,185,255,.55);--top:#3a5fc9;--lf:#2849a6;--rt:#1a3680;--st:#ff6b7d;color-scheme:dark}
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);scrollbar-color:var(--l2) var(--bg)}
-body{background:var(--bg);color:var(--ink);font:400 13px/1.55 'DM Mono',ui-monospace,Menlo,monospace;-webkit-font-smoothing:antialiased;min-height:100svh;overflow-x:hidden}
-::selection{background:var(--hi);color:#14213d}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-a{color:inherit}
-.grid{position:fixed;inset:0;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px),linear-gradient(var(--lm) 1px,transparent 1px),linear-gradient(90deg,var(--lm) 1px,transparent 1px);background-size:20px 20px,20px 20px,100px 100px,100px 100px;pointer-events:none}
-.frame{position:fixed;inset:10px;border:1px solid var(--l2);pointer-events:none;z-index:1}
-.zt,.zl{position:fixed;z-index:1;display:flex;font-size:9px;letter-spacing:.1em;color:var(--blue);pointer-events:none}
-.zt{left:10px;right:10px;top:13px}.zt span{flex:1;text-align:center}
-.zl{top:10px;bottom:10px;left:14px;flex-direction:column}.zl span{flex:1;display:flex;align-items:center}
-
-.page{position:relative;z-index:2;max-width:1320px;margin:0 auto;min-height:100svh;padding:26px clamp(26px,4vw,56px) 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);grid-template-areas:"top top" "copy plate" "plan plan";column-gap:clamp(28px,5vw,80px);align-content:start}
-.top{grid-area:top;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
-.back{display:inline-flex;align-items:center;gap:10px;color:var(--blue);text-decoration:none}
-.back b{display:inline-grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--ink);color:var(--ink);font:800 15px/1 Archivo,sans-serif;font-stretch:75%;letter-spacing:.04em}
-.back:hover span{background:var(--hi);color:#14213d}
-.tbtn{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;background:var(--bg);border:1.5px solid var(--ink);color:var(--ink);font:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
-.tbtn:hover{background:var(--ink);color:var(--bg)}
-
-.copy{grid-area:copy;align-self:center;padding:clamp(32px,7vh,88px) 0 24px}
-h1{font:800 clamp(48px,6.6vw,96px)/.86 Archivo,'Arial Narrow',sans-serif;font-stretch:62%;font-variation-settings:'wdth' 62;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance;max-width:11em}
-.intro{margin-top:20px;max-width:60ch;font-size:13.5px;line-height:1.65}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
-.btn:hover{background:var(--hi);color:#14213d;border-color:#14213d}
-.btn.primary{background:var(--ink);color:var(--bg)}
-.btn.primary:hover{background:#14213d;color:#ffd60a}
-.btn svg{width:13px;height:13px;flex:none;transition:transform .35s var(--ease)}
-.btn:hover svg{transform:translate(2px,-2px)}
-
-/* drafting plate: the sheet for this view, mid-drawing */
-.plate{grid-area:plate;align-self:center;margin:clamp(12px,4vh,48px) 0 0}
-.plate svg{display:block;width:100%;height:auto;overflow:visible}
-.plate .sheet{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
-.plate .inner,.plate .tbk{fill:none;stroke:var(--ink);stroke-width:1}
-.plate .con{fill:none;stroke:var(--l2);stroke-width:1;stroke-dasharray:4 4}
-.plate .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-.plate .tp{fill:var(--top)}.plate .lf{fill:var(--lf)}.plate .rt{fill:var(--rt)}
-.plate .dimn{fill:none;stroke:var(--blue);stroke-width:1}
-.plate text{font:500 9px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;fill:var(--blue)}
-.plate text.k{fill:var(--ink)}
-.plate .pen{fill:var(--hi);stroke:var(--ink);stroke-width:1.2}
-.plate .stamp{fill:none;stroke:var(--st);stroke-width:2.4}
-.plate text.stampt{fill:var(--st);font:800 17px Archivo,sans-serif;font-stretch:75%;letter-spacing:.14em}
-figcaption{margin-top:10px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
-
-.plan{grid-area:plan;margin-top:clamp(28px,6vh,64px)}
-.plan table{width:100%;border-collapse:collapse;border-top:1.5px solid var(--ink)}
-.plan caption{text-align:left;padding-bottom:10px;font:800 clamp(22px,2.4vw,32px)/1 Archivo,sans-serif;font-stretch:75%;text-transform:uppercase}
-.plan td{padding:14px 0;border-bottom:1px solid var(--l2);text-align:left;vertical-align:top;font-size:14px;line-height:1.5}
-.plan .note{margin-top:16px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
-.plan .note a{color:var(--ink);text-underline-offset:4px}
-
-@media (prefers-reduced-motion:no-preference){
-  .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.1s var(--ease) forwards}
-  .d1{animation-delay:.15s}.d2{animation-delay:.45s}.d3{animation-delay:.75s}.d4{animation-delay:1.05s}.d5{animation-delay:1.35s}
-  .fillin{opacity:0;animation:fade .6s ease-out 1.5s forwards}
-  .pen{animation:pen 1.1s var(--ease) 1.35s both}
-  .stampg{opacity:0;transform-box:fill-box;transform-origin:center;animation:thump .32s var(--ease) 1.9s forwards}
-  @keyframes draw{to{stroke-dashoffset:0}}
-  @keyframes fade{to{opacity:1}}
-  @keyframes pen{from{transform:translate(0,-25px)}to{transform:translate(0,0)}}
-  @keyframes thump{0%{opacity:0;transform:rotate(-15deg) scale(1.8)}60%{opacity:1}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
-}
-@media (prefers-reduced-motion:reduce){.stampg{transform-box:fill-box;transform-origin:center;transform:rotate(-8deg)}}
-
-@media (max-width:860px){
-  .page{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "copy" "plate" "plan"}
-  .plate{max-width:520px}
-}
-@media (max-width:760px){
-  .zt,.zl{display:none}
-  .page{padding:22px 22px 32px}
-  .back span{display:none}
-  .tbtn{min-height:34px;padding:0 10px;font-size:10px}
-  .copy{padding-top:28px}
-  h1{font-size:clamp(44px,13vw,72px)}
-  .btn{flex:1 1 auto;justify-content:center}
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Pixelify+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="student.css">
 </head>
 <body>
-<div class="grid" aria-hidden="true"></div><div class="frame" aria-hidden="true"></div>
-<div class="zt" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
-<div class="zl" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+<a class="skip" href="#log">Skip the game and read the quest log</a>
 
-<div class="page">
-  <header class="top">
-    <a class="back" href="../"><b>DK</b><span>All views</span></a>
-    <button id="thm" class="tbtn" type="button">Dark</button>
-  </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-left" viewBox="0 0 8 8"><path d="M3 1h1v1H3zM2 2h2v1H2zM1 3h6v2H1zM2 5h2v1H2zM3 6h1v1H3z"/></symbol>
+    <symbol id="i-right" viewBox="0 0 8 8"><path d="M4 1h1v1H4zM4 2h2v1H4zM1 3h6v2H1zM4 5h2v1H4zM4 6h1v1H4z"/></symbol>
+    <symbol id="i-tl" viewBox="0 0 8 8"><path d="M5 1h1v6H5zM4 2h1v4H4zM3 3h1v2H3z"/></symbol>
+    <symbol id="i-tr" viewBox="0 0 8 8"><path d="M2 1h1v6H2zM3 2h1v4H3zM4 3h1v2H4z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 8 8"><path d="M1 2h6v1H1zM2 3h4v1H2zM3 4h2v1H3z"/></symbol>
+    <symbol id="i-snd" viewBox="0 0 8 8"><path d="M0 3h2v2H0zM2 2h1v4H2zM3 1h1v6H3zM5 3h1v2H5zM6 2h1v1H6zM6 5h1v1H6zM7 3h1v2H7z"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 8 8"><path d="M0 3h2v2H0zM2 2h1v4H2zM3 1h1v6H3zM5 2h1v1H5zM7 2h1v1H7zM6 3h1v1H6zM5 4h1v1H5zM7 4h1v1H7z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 8 8"><path d="M1 1h6v1H1zM1 3h6v1H1zM1 5h6v1H1z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 8 8"><path d="M1 1h1v1H1zM6 1h1v1H6zM2 2h1v1H2zM5 2h1v1H5zM3 3h2v2H3zM2 5h1v1H2zM5 5h1v1H5zM1 6h1v1H1zM6 6h1v1H6z"/></symbol>
+    <symbol id="i-out" viewBox="0 0 8 8"><path d="M3 1h4v4H6V3H5v1H4v1H3v1H2V5h1V4h1V3h1V2H3zM1 2h1v5h5v1H1z"/></symbol>
+  </defs>
+</svg>
 
-  <section class="copy">
-    <h1>The student set is still on the drafting table.</h1>
-    <p class="intro">This view is for anyone a year or two behind me: the honest path from first contest to shipping systems, with the resources that earned their place.</p>
-    <div class="acts">
-      <a class="btn primary" href="../recruiter/">Open the full portfolio <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
-      <a class="btn" href="../resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-      <a class="btn" href="mailto:work.devanshkumar@gmail.com?subject=Portfolio%20%E2%80%94%20Fellow%20student%20%C2%B7%20junior">Email Devansh</a>
+<main>
+<section class="walk" id="walk" aria-label="The overworld map">
+  <div class="stage" id="stage">
+    <canvas id="map" aria-hidden="true"></canvas>
+
+    <header class="hud" id="hud">
+      <a class="chip back" href="../"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg><span>All views</span></a>
+
+      <div class="status panel" id="status">
+        <div class="lv">
+          <span class="lv-k">LV</span><span class="lv-n" id="lvNum">1</span><span class="lv-of">/9</span>
+          <span class="lv-area" id="lvArea">School Town</span>
+        </div>
+        <div class="xp" id="xpMeter" role="meter" aria-label="Experience points" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0">
+          <span class="xp-fill" id="xpFill"></span>
+        </div>
+        <div class="xp-row">
+          <span class="xp-num"><span id="xpNum">0</span> / 1000 XP</span>
+          <span class="pips" id="pips"></span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <nav class="links" id="links" aria-label="Resume and contact">
+          <a class="chip" href="../resume.pdf">Resume</a>
+          <a class="chip" href="mailto:work.devanshkumar@gmail.com">Email</a>
+          <a class="chip" href="https://github.com/devantaris" rel="me">GitHub</a>
+          <a class="chip" href="https://linkedin.com/in/devansh-kumar-3b3701217" rel="me">LinkedIn</a>
+        </nav>
+        <button class="chip icon-btn" id="soundBtn" type="button" aria-pressed="false" title="Sound effects (off)">
+          <svg class="ico" aria-hidden="true"><use href="#i-mute"/></svg><span class="sr-only">Sound effects</span>
+        </button>
+        <button class="chip icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links">
+          <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span class="sr-only">Links</span>
+        </button>
+        <div class="inv" id="inv" role="group" aria-label="Inventory"></div>
+      </div>
+    </header>
+
+    <div class="title" id="title">
+      <div class="title-top">
+        <h1 class="logo"><span>The path</span> <span>so far</span></h1>
+      </div>
+      <div class="title-bottom">
+        <p class="title-sub panel">I'm Devansh, a CSE student at Bennett University. This map is my route from school exams to shipped systems: nine levels, five chests of resources, and one flag at the end that's yours to claim.</p>
+        <a class="start" id="startBtn" href="#log"><span>Press start</span></a>
+      </div>
     </div>
-  </section>
 
-  <figure class="plate">
-    <svg viewBox="0 0 440 300" role="img" aria-label="A drawing sheet with a half-drawn isometric block and an In drafting stamp">
-      <rect class="sheet" x="1" y="1" width="438" height="298"/>
-      <rect class="inner draw d1" x="14" y="14" width="412" height="272" style="--len:1368"/>
-      <path class="tbk draw d2" d="M246 222H426M246 222V286M246 238H426M246 254H426M246 270H426M296 222V286" style="--len:740"/>
-      <text x="252" y="234">Issued</text><text class="k" x="302" y="234">for study</text>
-      <text x="252" y="250">For</text><text class="k" x="302" y="250">Fellow student</text>
-      <text x="252" y="266">Status</text><text class="k" x="302" y="266">Drafting · 03</text>
-      <text x="252" y="282">Rev</text><text class="k" x="302" y="282">2026.D</text>
-      <path class="con" d="M70 210L170 160L270 210L170 260Z M170 160V60"/>
-      <g class="fillin"><path class="tp" d="M70 160L170 110L270 160L170 210Z"/><path class="lf" d="M70 160V210L170 260V210Z"/></g>
-      <path class="ln draw d3" d="M70 160L170 110L270 160L170 210Z" style="--len:448"/>
-      <path class="ln draw d4" d="M70 160V210L170 260V210" style="--len:212"/>
-      <path class="ln draw d5" d="M270 160V185" style="--len:25"/>
-      <path class="dimn" d="M70 276H170M70 270V282M170 270V282"/>
-      <text x="96" y="272">— TBD —</text>
-      <g class="pen"><path d="M271 186l16-30 6 3-16 30-7 4z"/></g>
-      <g class="stampg"><rect class="stamp" x="292" y="40" width="124" height="34"/><text class="stampt" x="303" y="63" textLength="102" lengthAdjust="spacingAndGlyphs">In drafting</text></g>
-    </svg>
-    <figcaption>Sheet 03 · issued for study · the fellow student view, mid-drawing</figcaption>
-  </figure>
+    <ul class="legend panel" id="legend" aria-label="Controls">
+      <li><kbd><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg><span class="sr-only">Left arrow</span></kbd><kbd><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg><span class="sr-only">Right arrow</span></kbd> walk</li>
+      <li><kbd>Enter</kbd> open</li>
+      <li>or just scroll</li>
+    </ul>
 
-  <section class="plan">
-    <table>
-      <caption>Planned for this view</caption>
-      <tbody>
-        <tr><td>The path from first CodeChef contest to production systems, mistakes included</td></tr>
-        <tr><td>What leading a 100+ member IEEE branch taught me about teams</td></tr>
-        <tr><td>The DSA, systems and ML resources I actually used</td></tr>
-        <tr><td>Answers to the questions juniors ask me most</td></tr>
-      </tbody>
-    </table>
-    <p class="note">Want something specific in it? <a href="mailto:work.devanshkumar@gmail.com?subject=Portfolio%20%E2%80%94%20Fellow%20student%20%C2%B7%20junior">Tell me</a>, or <a href="../">pick another view</a>.</p>
-  </section>
-</div>
+    <div class="toast" id="toast" aria-hidden="true"></div>
+    <div class="hits" id="hits"></div>
 
-<script>
-(function(){
-  var thm = document.getElementById('thm');
-  function sync(){
-    var dark = document.documentElement.dataset.theme === 'dark';
-    thm.textContent = dark ? 'Light' : 'Dark';
-    thm.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  }
-  thm.addEventListener('click', function(){
-    var r = document.documentElement, dark = r.dataset.theme === 'dark';
-    if (dark) r.removeAttribute('data-theme'); else r.dataset.theme = 'dark';
-    try { localStorage.setItem('dk-theme', dark ? 'light' : 'dark'); } catch(e) {}
-    sync();
-  });
-  sync();
-})();
-</script>
+    <div class="dlg" id="dlg" hidden>
+      <div class="dlg-box panel">
+        <canvas class="dlg-face" id="dlgFace" width="20" height="20" aria-hidden="true"></canvas>
+        <div class="dlg-main">
+          <p class="dlg-head"><span class="dlg-lv" id="dlgLv">LV 1</span><span class="dlg-area" id="dlgArea">School Town</span></p>
+          <h2 class="dlg-title" id="dlgTitle">Title</h2>
+          <p class="dlg-meta" id="dlgMeta"></p>
+          <div class="dlg-tabs" id="dlgTabs" role="group" aria-label="Dialogue pages"></div>
+          <p class="dlg-text" id="dlgText" aria-hidden="true"><span class="v"></span><span class="g"></span></p>
+          <div class="dlg-foot">
+            <div class="dlg-cta" id="dlgCta"></div>
+            <button class="btn-px gold" id="dlgChest" type="button" hidden>Open chest</button>
+            <button class="btn-px" id="dlgNext" type="button">Next <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <p class="dlg-hint" id="dlgHint" hidden>Scroll or press <kbd><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg><span class="sr-only">Right arrow</span></kbd> to walk on</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="loot panel" id="loot" role="dialog" aria-modal="false" aria-labelledby="lootTitle" tabindex="-1" hidden>
+      <div class="loot-head">
+        <canvas class="loot-ico" id="lootIco" width="14" height="14" aria-hidden="true"></canvas>
+        <div>
+          <p class="loot-k" id="lootLv">Chest</p>
+          <h2 class="loot-title" id="lootTitle">Loot</h2>
+        </div>
+        <button class="chip icon-btn loot-x" id="lootClose" type="button"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span class="sr-only">Close chest</span></button>
+      </div>
+      <div class="loot-body" id="lootBody"></div>
+    </div>
+
+    <div class="pad" id="pad" role="group" aria-label="Walk controls">
+      <button class="pad-b" id="padPrev" type="button"><svg class="ico" aria-hidden="true"><use href="#i-tl"/></svg><span class="sr-only">Previous level</span></button>
+      <button class="pad-b pad-a" id="padA" type="button"><span aria-hidden="true">A</span><span class="sr-only">Open or continue</span></button>
+      <button class="pad-b" id="padNext" type="button"><svg class="ico" aria-hidden="true"><use href="#i-tr"/></svg><span class="sr-only">Next level</span></button>
+    </div>
+
+    <p class="sr-only" id="announce" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="log" id="log" aria-labelledby="logTitle">
+  <div class="log-in">
+    <h2 class="log-title" id="logTitle">Quest log</h2>
+    <p class="log-intro">Every level on the map, as plain text. Same facts, no controller needed.</p>
+
+    <ol class="levels" id="levels">
+      <li class="lv-item" id="level-1" data-area="School Town" data-biome="town">
+        <div class="lv-no" aria-hidden="true">01</div>
+        <div class="lv-body">
+          <h3 class="lv-title">Sunbeam School Varuna</h3>
+          <p class="lv-meta">Varanasi · Grades 10 and 12</p>
+          <p class="pg"><span class="pg-k">What happened</span> <span class="pg-t">Finished Class 10 with 95% and Class 12 with 89% in Physics, Chemistry and Maths.</span></p>
+          <p class="pg"><span class="pg-k">What it unlocked</span> <span class="pg-t">A seat in B.Tech Computer Science &amp; Engineering at Bennett University, and the next eight levels of this map.</span></p>
+          <p class="pg"><span class="pg-k">Lesson</span> <span class="pg-t">Marks open the next door. They don't tell you what to build once you're through it.</span></p>
+        </div>
+      </li>
+
+      <li class="lv-item" id="level-2" data-area="Campus" data-biome="campus">
+        <div class="lv-no" aria-hidden="true">02</div>
+        <div class="lv-body">
+          <h3 class="lv-title">B.Tech CSE, Bennett University</h3>
+          <p class="lv-meta">Greater Noida · Aug 2024 – Aug 2028 · CGPA 8.75 / 10</p>
+          <p class="pg"><span class="pg-k">What happened</span> <span class="pg-t">Started B.Tech in Computer Science &amp; Engineering. Core coursework: data structures and algorithms, OOP, DBMS, operating systems, computer networks and software engineering. CGPA 8.75 out of 10.</span></p>
+          <p class="pg"><span class="pg-k">What it took</span> <span class="pg-t">Writing the basics out by hand, one language at a time: C, then C++, Python, Java and Flutter. Every exercise lives in my-coding-journey, from pointer drills to linked lists to sorting.</span></p>
+          <p class="pg"><span class="pg-k">Lesson</span> <span class="pg-t">Type the boring exercises yourself before you let any tool write them. It's slower, and it's why the next language comes faster.</span></p>
+          <div class="lv-loot" data-name="Starter kit" data-icon="book">
+            <h4 class="loot-h">Chest: Starter kit</h4>
+            <ul class="loot-list">
+              <li><a href="https://github.com/devantaris/my-coding-journey">my-coding-journey</a> <span>My exercise archive, C to C++ to Python to Java to Flutter, typed by hand.</span></li>
+              <li><a href="https://github.com/devantaris">github.com/devantaris</a> <span>Everything I've built since, in public.</span></li>
+            </ul>
+            <p class="loot-also">Worth a look: <a href="https://cs50.harvard.edu/x/">CS50x</a>, Harvard's free intro to computer science.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="lv-item" id="level-3" data-area="Contest Arena" data-biome="arena">
+        <div class="lv-no" aria-hidden="true">03</div>
+        <div class="lv-body">
+          <h3 class="lv-title">CodeChef, LeetCode and GrindOS</h3>
+          <p class="lv-meta">Rated contests · stats as of Dec 2026</p>
+          <p class="pg"><span class="pg-k">What happened</span> <span class="pg-t">Started rated contests on CodeChef. Today I'm <span data-cc="stars">2</span>★ in <span data-cc="division">Div 3</span>: rating <span data-cc="rating">1415</span>, peak <span data-cc="highestRating">1453</span>, global rank <span data-cc="globalRank">1506</span>, most recently in <span data-cc="contest">Starters 265</span>.</span></p>
+          <p class="pg"><span class="pg-k">What it took</span> <span class="pg-t">57 LeetCode problems (33 easy, 22 medium, 2 hard) with a best streak of 13 days, and a tracker of my own: GrindOS, 332 curated problems over 25 weeks with SM-2 spaced repetition.</span></p>
+          <p class="pg"><span class="pg-k">Lesson</span> <span class="pg-t">Two stars is a starting rating, not a verdict. A written plan you can see beats a streak you have to remember.</span></p>
+          <div class="lv-loot" data-name="Contest kit" data-icon="disk">
+            <h4 class="loot-h">Chest: Contest kit</h4>
+            <ul class="loot-list">
+              <li><a href="https://leetcode-psi.vercel.app">GrindOS (live)</a> <span>My DSA prep tracker: 332 problems, 25 weeks, SM-2 reviews. Try it without an account.</span></li>
+              <li><a href="https://github.com/devantaris/leetcode">GrindOS source</a> <span>React 19, TypeScript and Supabase.</span></li>
+              <li><a href="https://www.codechef.com/users/s24cseu0828">My CodeChef profile</a> <span>Rating history, contest by contest.</span></li>
+              <li><a href="https://leetcode.com/u/vantaris/">My LeetCode profile</a> <span>Solved count and streaks.</span></li>
+            </ul>
+            <p class="loot-also">Worth a look: <a href="https://cp-algorithms.com/">CP-Algorithms</a>, a free reference for contest algorithms.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="lv-item" id="level-4" data-area="IEEE Castle" data-biome="castle">
+        <div class="lv-no" aria-hidden="true">04</div>
+        <div class="lv-body">
+          <h3 class="lv-title">Chairperson, IEEE Student Branch</h3>
+          <p class="lv-meta">Bennett University · Sep 2025 – Aug 2026</p>
+          <p class="pg"><span class="pg-k">What happened</span> <span class="pg-t">Chaired a branch of 100+ members. We ran Global AI Summit 2.0 (3,000–4,000+ attendees) and Triverse 3.0 (600+ participants), and placed 3rd for IEEE UP Section's Best Emerging Student Branch Award 2025.</span></p>
+          <p class="pg"><span class="pg-k">What it took</span> <span class="pg-t">Structured partnership outreach that secured ₹1.48L+ in sponsorships, while running technical tracks, software divisions and flagship events at the same time.</span></p>
+          <p class="pg"><span class="pg-k">Lesson</span> <span class="pg-t">Leading 100+ people is mostly writing things down, so nobody has to guess what happens next.</span></p>
+        </div>
+      </li>
+
+      <li class="lv-item" id="level-5" data-area="Raahi Outpost" data-biome="autumn">
+        <div class="lv-no" aria-hidden="true">05</div>
+        <div class="lv-body">
+          <h3 class="lv-title">Application Developer (Flutter), Raahi</h3>
+          <p class="lv-meta">Noida · Oct – Dec 2025</p>
+          <p class="pg"><span class="pg-k">What happened</span> <span class="pg-t">Built and launched a cross-platform app for iOS, Android and the web in Flutter with BLoC, working with an engineering team.</span></p>
+          <p class="pg"><span class="pg-k">What it took</span> <span class="pg-t">Secure authentication, SQLite local persistence, 4+ sprint releases, and holding a 60fps frame budget on 120Hz displays by isolating repaints with RepaintBoundary.</span></p>
+          <p class="pg"><span class="pg-k">Lesson</span> <span class="pg-t">Shipping with a team changes how you write code: someone else has to read it on Monday.</span></p>
+        </div>
+      </li>
+
+      <li class="lv-item" id="level-6" data-area="BuildIt Docks" data-biome="docks">
+        <div class="lv-no" aria-hidden="true">06</div>
+        <div class="lv-body">
+          <h3 class="lv-title">Software Engineer Intern, BuildIt</h3>
+          <p class="lv-meta">Noida · Mar – Jul 2026</p>
+          <p class="pg"><span class="pg-k">What happened</span> <span class="pg-t">Built lead-generation automation pipelines and REST API integrations processing 500+ leads a week, plus internal dashboards.</span></p>
+          <p class="pg"><span class="pg-k">What it took</span> <span class="pg-t">SQL-driven analytics in Python and PostgreSQL, and client-facing web apps shipped across agile sprints with continuous integration.</span></p>
+          <p class="pg"><span class="pg-k">Lesson</span> <span class="pg-t">Real users make SQL matter. A dashboard is only as honest as the query behind it.</span></p>
+          <div class="lv-loot" data-name="Scroll case" data-icon="scroll">
+            <h4 class="loot-h">Chest: Scroll case (certifications)</h4>
+            <ul class="loot-list">
+              <li><a href="https://www.coursera.org/account/accomplishments/specialization/TYJU31W22CSJ">IBM Machine Learning Professional Certificate</a> <span>IBM · Feb 2026</span></li>
+              <li><b>AWS Academy Graduate</b> <span>Cloud Foundations and Cloud Security Foundations (Feb 2026), Generative AI Foundations (Sep 2026)</span></li>
+              <li><b>FastAPI &amp; Backend Development Specialization</b> <span>Packt / Coursera · Mar 2026</span></li>
+              <li><b>Machine Learning Specialization</b> <span>Stanford Online &amp; DeepLearning.AI · Oct 2026</span></li>
+              <li><b>AI &amp; ML Engineering Professional Certificate</b> <span>Microsoft · Oct 2026</span></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <li class="lv-item" id="level-7" data-area="Research Tower" data-biome="tower">
+        <div class="lv-no" aria-hidden="true">07</div>
+        <div class="lv-body">
+          <h3 class="lv-title">Undergraduate Researcher, Bennett University</h3>
+          <p class="lv-meta">2025 – 2026 · IEEE InterSys 2026</p>
+          <p class="pg"><span class="pg-k">What happened</span> <span class="pg-t">Co-authored "From Signals to Skeletons", a methodological review of camera-based pose estimation for neurodegenerative gait monitoring, published at IEEE InterSys 2026.</span></p>
+          <p class="pg"><span class="pg-k">What it took</span> <span class="pg-t">Leading the comparative analysis and literature synthesis, sorting vision-based kinematic methods into an evaluation framework. Also on the shelf: a first-author fraud-decisioning paper under review at IEEE Access, and the co-authored book Simply Universe.</span></p>
+          <p class="pg"><span class="pg-k">Lesson</span> <span class="pg-t">A literature review is a build too. You structure other people's methods until the gaps show.</span></p>
+          <div class="lv-loot" data-name="Research kit" data-icon="quill">
+            <h4 class="loot-h">Chest: Research kit</h4>
+            <ul class="loot-list">
+              <li><a href="https://doi.org/10.1109/intersys69825.2026.11565413">From Signals to Skeletons</a> <span>The InterSys 2026 paper on IEEE.</span></li>
+              <li><a href="https://scholar.google.com/citations?user=K6k6CfcAAAAJ">Google Scholar</a> <span>My publications in one place.</span></li>
+              <li><a href="https://orcid.org/0009-0008-0687-5963">ORCID</a> <span>My researcher ID.</span></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <li class="lv-item" id="level-8" data-area="The Foundry" data-biome="foundry">
+        <div class="lv-no" aria-hidden="true">08</div>
+        <div class="lv-body">
+          <h3 class="lv-title">Big builds: MARI, LedgerSwitch, LegalIQ</h3>
+          <p class="lv-meta">Python · Java · FastAPI · Spring Boot · PostgreSQL</p>
+          <p class="pg"><span class="pg-k">MARI</span> <span class="pg-t">A fraud engine that routes card transactions on risk × uncertainty and abstains when evidence is thin: 0.9851 ROC-AUC on 284,807 transactions, zero false auto-blocks. The paper is under review at IEEE Access.</span></p>
+          <p class="pg"><span class="pg-k">LedgerSwitch</span> <span class="pg-t">A Java 21 and Spring Boot payment switch on a double-entry ledger: 147 TPS at 0% errors in k6 load tests, exactly-once charging, and about 10s to fail over from a degraded PSP, backed by 62 tests.</span></p>
+          <p class="pg"><span class="pg-k">LegalIQ</span> <span class="pg-t">A self-hosted legal RAG engine with hybrid retrieval and citation-grounded answers: +69.4% Recall@1 over a hosted dense baseline on LegalBench-RAG, with an NLI guard against unsupported claims.</span></p>
+          <p class="pg"><span class="pg-k">Lesson</span> <span class="pg-t">Each build got better once I decided what it must refuse to do: guess, double-charge, or cite something that isn't there.</span></p>
+          <div class="lv-loot" data-name="Builder's kit" data-icon="hammer">
+            <h4 class="loot-h">Chest: Builder's kit</h4>
+            <ul class="loot-list">
+              <li><a href="https://mari-alpha.vercel.app">MARI (live demo)</a> <span>Send it a transaction and watch it route, or abstain.</span></li>
+              <li><a href="https://github.com/devantaris/Ledger-Switch">LedgerSwitch source</a> <span>Java 21, Spring Boot, PostgreSQL, Kafka, Redis.</span></li>
+              <li><a href="https://github.com/devantaris/legaliq">LegalIQ source</a> <span>FastAPI, pgvector, BM25, React 19.</span></li>
+              <li><a href="https://github.com/devantaris">All 28 public repos</a> <span>The rest of the workshop.</span></li>
+            </ul>
+            <p class="loot-also">Worth a look: <a href="https://12factor.net/">The Twelve-Factor App</a>, a short classic on building services.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="lv-item" id="level-9" data-area="Your Turn" data-biome="summit">
+        <div class="lv-no" aria-hidden="true">09</div>
+        <div class="lv-body">
+          <h3 class="lv-title">Next level: you</h3>
+          <p class="lv-meta">Unclaimed</p>
+          <p class="pg"><span class="pg-k">Your move</span> <span class="pg-t">This flag is still unclaimed. Pick one level above and start it this week: a rated contest, a branch event, a repo you actually finish.</span></p>
+          <p class="pg"><span class="pg-k">Ask me</span> <span class="pg-t">Got a question this map doesn't answer? Email me. Questions from juniors are the reason this page exists.</span></p>
+          <div class="lv-cta">
+            <a class="btn-px gold" href="mailto:work.devanshkumar@gmail.com?subject=Question%20from%20the%20student%20path">Email me a question</a>
+            <a class="btn-px" href="https://leetcode-psi.vercel.app">Start with GrindOS</a>
+            <a class="btn-px" href="../">See all views</a>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-line">Every tile, sprite and sound on this page is drawn in code. Numbers come from my resume data; CodeChef stats sync automatically.</p>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="../">All views</a>
+      <a href="../resume.pdf">Resume</a>
+      <a href="mailto:work.devanshkumar@gmail.com">work.devanshkumar@gmail.com</a>
+      <a href="https://github.com/devantaris">GitHub</a>
+      <a href="https://linkedin.com/in/devansh-kumar-3b3701217">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+</main>
+
+<script src="student.js" defer></script>
 </body>
 </html>
