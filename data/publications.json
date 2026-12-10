@@ -2,15 +2,15 @@
   {
     "number": "01",
     "title": "\"Knowing When Not to Decide: A Staged Uncertainty-Aware Framework for Fraud Decisioning\"",
-    "badge": "FIRST AUTHOR // RESEARCH MANUSCRIPT",
-    "status": "TARGETING IEEE TDSC & CONFERENCES",
-    "description": "Architected a staged decisioning framework routing 284K+ transactions through distinct uncertainty layers: abstention-aware XGBoost ensemble router, calibrated SVM second-opinion for epistemic uncertainty, Dempster-Shafer belief fusion across 3 evidence sources, and SHAP-backed structured deferral. Achieved 100% DECLINE precision and 100% automation rate.",
+    "badge": "FIRST AUTHOR // JOURNAL MANUSCRIPT",
+    "status": "UNDER REVIEW // IEEE ACCESS",
+    "description": "Staged decisioning framework that routes card transactions on risk × uncertainty: a 5-model bootstrap XGBoost ensemble with Isolation Forest novelty, a calibrated SVM second opinion, Dempster-Shafer belief fusion and SHAP-backed deferral. 0.9851 ROC-AUC on 284,807 transactions, 74.4% Brier reduction, and a fully automated decision lifecycle with zero false auto-blocks.",
     "link": "https://mari-alpha.vercel.app",
     "linkText": "VIEW MARI FRAMEWORK →",
     "blueprint": {
       "order": 1,
       "title": "Knowing When Not to Decide",
-      "line": "IEEE Access (under review) · staged uncertainty-aware fraud decisioning · first author",
+      "line": "IEEE Access · staged uncertainty-aware fraud decisioning · first author",
       "state": "Under review"
     }
   },
@@ -19,13 +19,13 @@
     "title": "\"From Signals to Skeletons: A Methodological Perspective on Pose-Estimation-Based Gait Analysis for Neurodegenerative Diseases\"",
     "badge": "CO-AUTHOR // CONFERENCE PAPER",
     "status": "IEEE INTERSYS 2026 // PUBLISHED",
-    "description": "Methodological review of camera-based pose estimation for neurodegenerative gait monitoring.",
+    "description": "Methodological review of camera-based pose estimation for neurodegenerative gait monitoring, structuring vision-based kinematic methods into an evaluation framework. Co-authored with D. Sethi, R. Golash, A. Goyal and M. Singh.",
     "link": "https://doi.org/10.1109/intersys69825.2026.11565413",
     "linkText": "VIEW ON IEEE →",
     "blueprint": {
       "order": 2,
       "title": "From Signals to Skeletons",
-      "line": "IEEE InterSys 2026 · pose-estimation gait review · co-author",
+      "line": "IEEE InterSys 2026 · pose-estimation gait analysis review · co-author",
       "state": "Published"
     }
   },
@@ -34,9 +34,9 @@
     "title": "Simply Universe",
     "badge": "PUBLISHED BOOK // CO-AUTHOR",
     "status": "POTHI PUBLICATIONS",
-    "description": "Co-authored published book breaking down cosmological phenomena, astrophysics principles, and systemic models for scientific enthusiasts. Explores theoretical bounds and foundational laws governing physical architectures.",
-    "link": "https://devantaris.github.io",
-    "linkText": "SEE CITATION →",
+    "description": "Co-authored book explaining cosmological phenomena and astrophysics principles for science enthusiasts.",
+    "link": null,
+    "linkText": null,
     "blueprint": {
       "order": 3,
       "title": "Simply Universe",

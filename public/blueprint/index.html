@@ -646,9 +646,9 @@ var PJ=[
 ];
 
 var RS=[
-["01","Knowing When Not to Decide","IEEE Access (under review) · staged uncertainty-aware fraud decisioning · first author","Under review","https://mari-alpha.vercel.app"],
-["02","From Signals to Skeletons","IEEE InterSys 2026 · pose-estimation gait review · co-author","Published","https://doi.org/10.1109/intersys69825.2026.11565413"],
-["03","Simply Universe","Pothi Publications · co-authored book on cosmological phenomena","Published","https://devantaris.github.io"]
+["01","Knowing When Not to Decide","IEEE Access · staged uncertainty-aware fraud decisioning · first author","Under review","https://mari-alpha.vercel.app"],
+["02","From Signals to Skeletons","IEEE InterSys 2026 · pose-estimation gait analysis review · co-author","Published","https://doi.org/10.1109/intersys69825.2026.11565413"],
+["03","Simply Universe","Pothi Publications · co-authored book on cosmological phenomena","Published",null]
 ];
 
 var TL=[
@@ -677,7 +677,7 @@ $('#cards').innerHTML=PJ.map(function(p){return '<article class="card"><div clas
 
 $$('.mini').forEach(function(sv,k){var L=PJ[k].st,n=L.length,w=64,gp=(320-n*w)/(n-1);L.forEach(function(t,i){var x=i*(w+gp);E('rect',{x:x,y:12,width:w,height:36,fill:'var(--bg)',stroke:'currentColor','stroke-width':1.4,'stroke-dasharray':(k==0&&i==n-1)?'4 3':'none'},sv);var tx=E('text',{x:x+w/2,y:34,'text-anchor':'middle',class:'t'},sv);tx.textContent=t;tx.style.fontSize='9px';if(i<n-1)E('path',{d:'M'+(x+w)+' 30H'+(x+w+gp),class:'cn mp',fill:'none'},sv)})});
 
-$('#rows').innerHTML=RS.map(function(r){return '<div class="rw"><b>'+r[0]+'</b><div><h4><span>'+r[1]+'</span></h4><small>'+r[2]+'</small></div><em class="ps '+(r[3]==='Under review'?'ur':'pb')+'">'+r[3]+'</em></div>'}).join('');
+$('#rows').innerHTML=RS.map(function(r){return '<div class="rw"><b>'+r[0]+'</b><div><h4>'+(r[4]?'<a href="'+r[4]+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><span>'+r[1]+'</span> ↗</a>':'<span>'+r[1]+'</span>')+'</h4><small>'+r[2]+'</small></div><em class="ps '+(r[3]==='Under review'?'ur':'pb')+'">'+r[3]+'</em></div>'}).join('');
 
 $('#tlw').insertAdjacentHTML('beforeend',TL.map(function(t){return '<div class="ti"><small>'+t[0]+'</small><h4>'+t[1]+'</h4><p>'+t[2]+'</p></div>'}).join(''));
 

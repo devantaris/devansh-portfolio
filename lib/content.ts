@@ -36,8 +36,8 @@ export interface Publication {
     badge: string;
     status: string;
     description: string;
-    link: string;
-    linkText: string;
+    link: string | null;
+    linkText: string | null;
 }
 
 export interface SkillCategory {
