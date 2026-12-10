@@ -1,0 +1,39 @@
+{
+  "note": "Gallery prints for the recruiter/landing pages. Derived from the owner's own photos in this repo; no generative edits.",
+  "files": {
+    "portrait-silver-*.webp": {
+      "origin": "public/images/devansh-portrait.webp",
+      "transforms": [
+        "grayscale",
+        "S-curve tone (silver-gelatin look)",
+        "contrast x1.06",
+        "resize",
+        "webp q82"
+      ]
+    },
+    "portrait-colour-*.webp": {
+      "origin": "public/images/devansh-portrait.webp",
+      "transforms": [
+        "resize",
+        "webp q82"
+      ]
+    },
+    "award-silver-560.webp": {
+      "origin": "public/images/devansh-award.webp",
+      "transforms": [
+        "crop x140-700 y40-640",
+        "grayscale",
+        "S-curve tone",
+        "contrast x1.06",
+        "webp q82"
+      ]
+    },
+    "award-colour-560.webp": {
+      "origin": "public/images/devansh-award.webp",
+      "transforms": [
+        "crop x140-700 y40-640",
+        "webp q82"
+      ]
+    }
+  }
+}

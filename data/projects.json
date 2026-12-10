@@ -56,6 +56,15 @@
         "FastAPI"
       ],
       "url": "https://mari-alpha.vercel.app"
+    },
+    "gallery": {
+      "order": 1,
+      "canvas": "navy",
+      "figure": "0.9851",
+      "unit": "ROC-AUC on 284,807 card transactions",
+      "medium": "Python, XGBoost, Isolation Forest, Dempster-Shafer, SHAP, FastAPI",
+      "year": "2026",
+      "text": "Routes card transactions on risk × uncertainty into five states, including ABSTAIN when evidence is thin. Zero false auto-blocks."
     }
   },
   {
@@ -119,6 +128,15 @@
         "Resilience4j"
       ],
       "url": "https://github.com/devantaris/Ledger-Switch"
+    },
+    "gallery": {
+      "order": 2,
+      "canvas": "oxblood",
+      "figure": "147",
+      "unit": "TPS sustained at 0% errors (k6)",
+      "medium": "Java 21, Spring Boot, PostgreSQL, Kafka, Redis, Resilience4j",
+      "year": "2026",
+      "text": "A payment switch on a double-entry ledger that routes across PSPs and never loses or double-charges money. Fails over in about ten seconds."
     }
   },
   {
@@ -180,6 +198,15 @@
         "vLLM"
       ],
       "url": "https://github.com/devantaris/legaliq"
+    },
+    "gallery": {
+      "order": 3,
+      "canvas": "forest",
+      "figure": "+69.4%",
+      "unit": "Recall@1 over an OpenAI dense baseline, LegalBench-RAG",
+      "medium": "Python, FastAPI, pgvector, BM25, Redis, Ollama, vLLM",
+      "year": "2026",
+      "text": "Self-hosted legal RAG. Vector and keyword search fused by rank, every answer cited, and an NLI guard that blocks unsupported numeric claims."
     }
   },
   {
@@ -237,6 +264,16 @@
         "FastAPI"
       ],
       "url": "https://github.com/devantaris/vivek-hate-speech"
+    },
+    "gallery": {
+      "order": 4,
+      "canvas": "indigo",
+      "figure": "90%",
+      "unit": "accuracy on Romanized Hinglish, up from 55%",
+      "medium": "PyTorch, Qwen2.5-1.5B (LoRA), GRPO / DPO, MuRIL, FastAPI",
+      "year": "2026",
+      "credit": "Team capstone, four members",
+      "text": "Explainable hate-speech detection with a reward-aligned model that penalises identity-term shortcuts. Macro-F1 0.952."
     }
   },
   {
@@ -294,6 +331,15 @@
         "DICOM"
       ],
       "url": "https://github.com/devantaris/cryptoflow"
+    },
+    "gallery": {
+      "order": 5,
+      "canvas": "charcoal",
+      "figure": "7/7",
+      "unit": "simulated attack vectors blocked",
+      "medium": "Python, AES-256-GCM, HMAC-SHA-256, RSA-OAEP, DICOM",
+      "year": "2026",
+      "text": "A six-stage cryptographic pipeline for multimodal medical bundles. Cross-modal HMAC binding stops splicing; encrypts at ~120 MB/s."
     }
   },
   {
@@ -352,6 +398,16 @@
         "Docker"
       ],
       "url": "https://github.com/devantaris/SatyaLabel"
+    },
+    "gallery": {
+      "order": 6,
+      "canvas": "black",
+      "figure": "2",
+      "unit": "OCR engines; every verdict cites its rule",
+      "medium": "Flutter, OpenCV, OCR, Celery, Redis, PostGIS",
+      "year": "2026",
+      "text": "A Legal Metrology label scanner with dual-engine OCR. Every pass or fail traces back to a specific regulation clause.",
+      "credit": "Smart India Hackathon 2026 · SIH26034"
     }
   },
   {
@@ -486,8 +542,8 @@
   },
   {
     "id": "portfolio",
-    "name": "Devansh Portfolio — Blueprint",
-    "tagline": "This site: an engineering-drawing portfolio with live coding telemetry, generated from JSON.",
+    "name": "Blueprint — the previous exhibition",
+    "tagline": "The previous exhibition: an engineering-drawing portfolio with live coding telemetry, archived at /blueprint/.",
     "tech": [
       "HTML",
       "JavaScript",
@@ -496,7 +552,7 @@
       "TypeScript",
       "GitHub Actions"
     ],
-    "demo": "https://devansh.qzz.io",
+    "demo": "https://devansh.qzz.io/blueprint/",
     "code": "https://github.com/devantaris/devansh-portfolio",
     "color": "#b500fa",
     "poster": null,

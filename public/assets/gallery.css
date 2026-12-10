@@ -1,0 +1,132 @@
+/* Gallery world — shared tokens and components for the landing page (/) and the
+   recruiter portfolio (/recruiter/). Page-specific layout lives in each page. */
+
+:root {
+  /* the room */
+  --wall: #f7f7f5;
+  --wall-2: #efefec;
+  --floor: #d6d5d1;
+  --ink: #121212;
+  --ink-2: #474745;
+  --ink-3: #6b6b68;            /* 5.2:1 on --wall: smallest text colour allowed */
+  --line: rgba(18, 18, 18, .14);
+  --line-2: rgba(18, 18, 18, .28);
+  --dot: #d81e1e;              /* the red "sold" dot: the only accent */
+
+  /* canvases (one per work) and their paint */
+  --paint: #f4f2ec;
+  --c-navy: #1d2742;
+  --c-oxblood: #5a1515;
+  --c-forest: #123d2c;
+  --c-charcoal: #353533;
+  --c-indigo: #2b2250;
+  --c-black: #161616;
+
+  /* type */
+  --sans: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --t-label: 12px;
+  --t-small: 14px;
+  --t-body: 16px;
+  --t-lede: 20px;
+  --t-h3: 28px;
+  --t-h2: clamp(36px, 4.4vw, 60px);
+  --t-display: clamp(56px, 8.6vw, 132px);
+
+  /* grid and space (8-pt) */
+  --margin: clamp(24px, 5.6vw, 104px);
+  --gutter: clamp(16px, 2vw, 28px);
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 72px; --s7: 112px; --s8: 168px;
+
+  /* motion */
+  --ease: cubic-bezier(.2, .7, .1, 1);
+  --ease-hang: cubic-bezier(.34, 1.36, .5, 1);
+  --slow: 900ms;
+
+  /* gallery shadow: offset + soft blur, light from above-left */
+  --shadow-work: 0 1px 1px rgba(0,0,0,.06), 6px 14px 28px -10px rgba(0,0,0,.32), 18px 38px 60px -30px rgba(0,0,0,.28);
+
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--wall); -webkit-text-size-adjust: 100%; scrollbar-color: var(--line-2) var(--wall); }
+body {
+  margin: 0; background: var(--wall); color: var(--ink);
+  font: 400 var(--t-body)/1.6 var(--sans); font-feature-settings: "ss01", "tnum" 0;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+::selection { background: var(--ink); color: var(--wall); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+/* 12-column grid */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-inline: var(--margin); }
+
+/* small caps label voice used across wall text and chrome */
+.label { font-size: var(--t-label); line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+
+/* the red dot */
+.dot { display: inline-block; width: .62em; height: .62em; border-radius: 50%; background: var(--dot); vertical-align: .06em; flex: none; }
+
+/* museum wall label */
+.wl { font-size: var(--t-small); line-height: 1.5; color: var(--ink); max-width: 34ch; }
+.wl-title { margin: 0; font-size: var(--t-body); font-weight: 700; line-height: 1.3; letter-spacing: -.005em; }
+.wl-year { margin: 0; color: var(--ink-2); }
+.wl-meta { margin: var(--s2) 0 0; color: var(--ink-2); }
+.wl-meta div { display: grid; grid-template-columns: 7.5em 1fr; gap: 0 var(--s2); }
+.wl-meta dt { color: var(--ink-3); }
+.wl-meta dd { margin: 0; font-variant-numeric: tabular-nums; }
+.wl-text { margin: var(--s2) 0 0; color: var(--ink-2); }
+.wl-links { margin: var(--s2) 0 0; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
+.wl-links a { font-weight: 600; text-decoration: underline; }
+.wl-links a:hover { text-decoration-thickness: 2px; }
+
+/* monochrome canvas (a work): flat paint, light falloff only, no fake texture */
+.canvas {
+  position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3;
+  background: var(--c, var(--c-black)); color: var(--paint); box-shadow: var(--shadow-work);
+  isolation: isolate; overflow: hidden;
+}
+.canvas::after { /* faint canvas weave and edge falloff */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgba(255,255,255,.07), transparent 60%),
+    radial-gradient(140% 120% at 50% 50%, transparent 55%, rgba(0,0,0,.22) 100%);
+}
+.canvas-fig { font-weight: 600; font-size: clamp(40px, 6vw, 96px); line-height: .95; letter-spacing: -.035em; font-variant-numeric: tabular-nums; text-align: center; }
+.canvas-unit { display: block; margin-top: .55em; font-size: clamp(11px, .9vw, 13px); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; opacity: .78; }
+
+/* matted silver print that develops to colour */
+.print { position: relative; background: #fff; padding: clamp(14px, 2.2vw, 30px); box-shadow: var(--shadow-work); }
+.print picture, .print img { display: block; width: 100%; }
+.print .develop { position: absolute; inset: clamp(14px, 2.2vw, 30px); opacity: 0; transition: opacity 1.4s var(--ease); }
+.print:hover .develop, .print:focus-within .develop { opacity: 1; }
+
+/* buttons and links in the wall-vinyl voice */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); background: transparent; color: var(--ink);
+  font: 600 var(--t-small)/1 var(--sans); letter-spacing: .01em; text-decoration: none; cursor: pointer;
+  transition: background .3s var(--ease), color .3s var(--ease);
+}
+.btn:hover { background: var(--ink); color: var(--wall); }
+.btn.solid { background: var(--ink); color: var(--wall); }
+.btn.solid:hover { background: transparent; color: var(--ink); }
+.btn svg { width: 14px; height: 14px; flex: none; transition: transform .4s var(--ease); }
+.btn:hover svg { transform: translateX(3px); }
+
+/* gallery lighting: a soft spotlight that follows the pointer (set --lx/--ly in JS) */
+.light {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(560px 460px at var(--lx, 50%) var(--ly, 30%),
+    rgba(255,255,255,.55) 0%, rgba(255,255,255,.42) 18%, rgba(255,255,255,.26) 36%, rgba(255,255,255,.12) 54%, rgba(255,255,255,.04) 70%, rgba(255,255,255,0) 84%);
+  mix-blend-mode: soft-light; opacity: 1; transition: opacity .6s var(--ease);
+}
+@media (hover: none) { .light { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .light { display: none; }
+}

@@ -16,230 +16,213 @@
 <!-- /gen:meta -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=DM+Mono:wght@400;500&display=swap">
-<script>
-(function(){
-  try {
-    if (localStorage.getItem('dk-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-  } catch(e) {}
-})();
-</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&display=swap">
+<link rel="stylesheet" href="assets/gallery.css">
 <style>
-:root{--bg:#f1ede2;--ink:#14213d;--blue:#2748c9;--ln:rgba(39,72,201,.1);--lm:rgba(39,72,201,.2);--l2:rgba(39,72,201,.5);--hi:#ffd60a;--st:#d7263d;--ease:cubic-bezier(.16,1,.3,1);color-scheme:light}
-:root[data-theme="dark"]{--bg:#0b2a73;--ink:#f3f6ff;--blue:#9db9ff;--ln:rgba(157,185,255,.1);--lm:rgba(157,185,255,.2);--l2:rgba(157,185,255,.55);--st:#ff6b7d;color-scheme:dark}
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);scrollbar-color:var(--l2) var(--bg)}
-body{background:var(--bg);color:var(--ink);font:400 13px/1.55 'DM Mono',ui-monospace,Menlo,monospace;-webkit-font-smoothing:antialiased;min-height:100svh;overflow-x:hidden}
-::selection{background:var(--hi);color:#14213d}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-a{color:inherit}
-
-/* sheet furniture, inherited from the Blueprint */
-.grid{position:fixed;inset:0;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px),linear-gradient(var(--lm) 1px,transparent 1px),linear-gradient(90deg,var(--lm) 1px,transparent 1px);background-size:20px 20px,20px 20px,100px 100px,100px 100px;pointer-events:none}
-.frame{position:fixed;inset:10px;border:1px solid var(--l2);pointer-events:none;z-index:1}
-.zt,.zl{position:fixed;z-index:1;display:flex;font-size:9px;letter-spacing:.1em;color:var(--blue);pointer-events:none}
-.zt{left:10px;right:10px;top:13px}.zt span{flex:1;text-align:center}
-.zl{top:10px;bottom:10px;left:14px;flex-direction:column}.zl span{flex:1;display:flex;align-items:center}
-
-.page{position:relative;z-index:2;max-width:1320px;margin:0 auto;min-height:100svh;padding:26px clamp(26px,4vw,56px) 34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);grid-template-areas:"top top" "head tb" "reg reg" "foot foot";column-gap:clamp(24px,4vw,64px);align-content:start}
+/* Entrance wall: one viewport, two masses (title upper-left, guide lower-right), the rest is wall. */
+html, body { min-height: 100%; }
+body { overflow-x: hidden; }
+.room { position: relative; z-index: 1; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding-block: 0 clamp(20px, 3.6vh, 40px); }
 
 /* top bar */
-.top{grid-area:top;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
-.mark{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--blue)}
-.mark b{display:inline-grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--ink);color:var(--ink);font:800 15px/1 Archivo,sans-serif;font-stretch:75%;letter-spacing:.04em}
-.tools{display:flex;gap:8px}
-.tbtn{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;background:var(--bg);border:1.5px solid var(--ink);color:var(--ink);font:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
-.tbtn:hover{background:var(--ink);color:var(--bg)}
+.top { grid-row: 1; align-items: center; min-height: 64px; }
+.mark { grid-column: 1 / 7; font-weight: 700; font-size: 15px; letter-spacing: .005em; text-decoration: none; }
+.top-r { grid-column: 7 / 13; justify-self: end; display: flex; gap: var(--s4); font-size: var(--t-small); }
+.top-r a { text-decoration: none; color: var(--ink-2); }
+.top-r a:hover { color: var(--ink); text-decoration: underline; }
 
-/* heading band */
-.head{grid-area:head;align-self:end;margin-top:clamp(20px,4vh,48px)}
-h1{font:800 clamp(64px,min(9.4vw,15vh),136px)/.82 Archivo,'Arial Narrow',sans-serif;font-stretch:62%;font-variation-settings:'wdth' 62;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
-h1 span{display:block}
-.lede{margin-top:clamp(14px,2vh,22px);max-width:62ch;font-size:13.5px;line-height:1.65}
-.lede strong{font-weight:500;background:linear-gradient(var(--hi),var(--hi)) no-repeat 0 88%/100% 55%;color:#14213d;padding:0 .12em}
+/* the wall */
+.wall { grid-row: 2; grid-template-rows: auto 1fr; row-gap: var(--s5); padding-block: clamp(32px, 7vh, 96px) 0; }
+.title { grid-column: 1 / 8; grid-row: 1; }
+h1 { margin: 0; font-weight: 600; font-size: clamp(56px, min(8.6vw, 15.5vh), 132px); line-height: .9; letter-spacing: -.045em; }
+h1 span { display: block; }
+.sub { margin: clamp(14px, 2.2vh, 26px) 0 0; max-width: 13em; font-weight: 300; font-size: clamp(30px, min(3.6vw, 6vh), 52px); line-height: 1.06; letter-spacing: -.028em; color: var(--ink-2); text-wrap: balance; }
+.dates { margin: clamp(18px, 2.6vh, 30px) 0 0; }
 
-/* drawing title block */
-.tb{grid-area:tb;align-self:end;border:1.5px solid var(--ink);background:var(--bg);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin-top:28px}
-.tb div{display:grid;grid-template-columns:96px 1fr;border-top:1px solid var(--ink)}
-.tb div:first-child{border-top:0}
-.tb dt{padding:7px 10px;color:var(--blue);border-right:1px solid var(--ink)}
-.tb dd{padding:7px 10px}
-.tb .big dd{font:800 22px/1 Archivo,sans-serif;font-stretch:75%;letter-spacing:.02em}
+.statement { grid-column: 1 / 5; grid-row: 2; align-self: end; margin: 0; text-box: trim-end alphabetic; max-width: 36ch; font-size: var(--t-body); line-height: 1.6; color: var(--ink-2); }
+.statement strong { color: var(--ink); font-weight: 600; }
 
-/* the issue register */
-.reg{grid-area:reg;list-style:none;margin-top:clamp(18px,3vh,32px);border-top:1.5px solid var(--ink)}
-.reg li{position:relative}
-.reg li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);opacity:.55;transform-origin:left}
-.door{position:relative;display:grid;grid-template-columns:160px minmax(0,1.25fr) minmax(0,1fr) 160px;align-items:center;gap:clamp(14px,2.2vw,32px);min-height:clamp(64px,8.2vh,80px);padding:10px 14px 10px 0;color:var(--ink);text-decoration:none;background:linear-gradient(var(--hi),var(--hi)) no-repeat 0 0/0% 100%;transition:background-size .5s var(--ease),color .2s,padding .35s var(--ease)}
-.door:hover,.door:focus-visible{background-size:100% 100%;color:#14213d;padding-left:14px}
-.door:focus-visible{outline-offset:-2px}
-.purpose{justify-self:start;border:1.5px solid currentColor;padding:5px 10px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
-.is-soon .purpose{border-style:dashed}
-.who strong{display:block;font:800 clamp(24px,2.3vw,34px)/.95 Archivo,sans-serif;font-stretch:75%;text-transform:uppercase;letter-spacing:.005em}
-.who em{display:block;margin-top:5px;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
-.door:hover .who em,.door:focus-visible .who em{color:#14213d}
-.what{max-width:46ch;font-size:13px;line-height:1.5}
-.state{justify-self:end;display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
-.is-live .state{min-height:40px;padding:0 14px;background:var(--ink);color:var(--bg)}
-.is-live:hover .state,.is-live:focus-visible .state{background:#14213d;color:#ffd60a}
-.is-soon .state{color:var(--blue);text-decoration:underline dashed 1px;text-underline-offset:5px}
-.door:hover.is-soon .state,.door:focus-visible.is-soon .state{color:#14213d}
-.state svg{width:13px;height:13px;flex:none;transition:transform .35s var(--ease)}
-.door:hover .state svg{transform:translate(2px,-2px)}
-.lastv{display:none;margin-left:10px;vertical-align:middle;padding:2px 7px;border:1px solid var(--blue);color:var(--blue);font-size:9.5px;letter-spacing:.14em}
-.is-last .lastv{display:inline-block}
-.door:hover .lastv,.door:focus-visible .lastv{border-color:#14213d;color:#14213d}
-
-/* the stamp: the one authored moment */
-.stampfx{position:absolute;right:clamp(190px,17vw,230px);top:50%;border:3px solid var(--st);color:var(--st);padding:2px 14px;font:800 26px/1.15 Archivo,sans-serif;font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;opacity:0;transform:translateY(-50%) rotate(-9deg) scale(1.9);pointer-events:none;mix-blend-mode:multiply}
-:root[data-theme="dark"] .stampfx{mix-blend-mode:normal;background:var(--bg)}
-.door.issued .stampfx{animation:thump .3s var(--ease) forwards}
-@keyframes thump{0%{opacity:0;transform:translateY(-50%) rotate(-15deg) scale(1.9)}60%{opacity:1}100%{opacity:1;transform:translateY(-50%) rotate(-9deg) scale(1)}}
-
-.foot{grid-area:foot;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:22px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
-.foot a{color:var(--ink);text-underline-offset:4px}
-.foot a:hover{background:var(--hi);color:#14213d}
-
-@media (prefers-reduced-motion:no-preference){
-  .reg li::after{animation:rule .9s var(--ease) both}
-  .reg li:nth-child(2)::after{animation-delay:.06s}.reg li:nth-child(3)::after{animation-delay:.12s}
-  .reg li:nth-child(4)::after{animation-delay:.18s}.reg li:nth-child(5)::after{animation-delay:.24s}
-  @keyframes rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* audio guide: a mounted panel */
+.guide { grid-column: 8 / 13; grid-row: 1 / 3; align-self: end; position: relative; }
+.guide-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: var(--s2); border-bottom: 1px solid var(--ink); }
+.guide-head h2 { margin: 0; font-size: var(--t-label); letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+.guide-head p { margin: 0; }
+.tours { list-style: none; margin: 0; padding: 0; }
+.tour { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; column-gap: var(--s3); padding: clamp(8px, 1.2vh, 12px) 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.key {
+  display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--ink);
+  background: var(--wall); font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+  box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 4px 8px -3px rgba(0,0,0,.22);
+  transition: transform .12s var(--ease), box-shadow .12s var(--ease), background .3s var(--ease), color .3s var(--ease);
 }
-@media (prefers-reduced-motion:reduce){.door,.state svg{transition:none}}
+.tour:hover .key, .tour:focus-visible .key { background: var(--ink); color: var(--wall); }
+.tour.pressed .key { transform: translateY(1px); box-shadow: none; background: var(--ink); color: var(--wall); }
+.tour:focus-visible { outline-offset: 2px; }
+.tour-name { display: block; font-weight: 600; font-size: 18px; line-height: 1.25; letter-spacing: -.01em; }
+.tour-who { display: block; margin-top: 2px; font-size: var(--t-small); color: var(--ink-3); }
+.tour-go { width: 18px; height: 18px; color: var(--ink-3); transition: transform .45s var(--ease), color .3s; }
+.tour:hover .tour-go, .tour:focus-visible .tour-go { transform: translateX(4px); color: var(--ink); }
+.last { display: none; align-items: center; gap: 6px; margin-left: 10px; font-size: var(--t-label); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); vertical-align: 2px; }
+.is-last .last { display: inline-flex; }
 
-@media (max-width:980px){
-  .door{grid-template-columns:130px minmax(0,1fr) 150px}
-  .what{grid-column:2/3;grid-row:2;margin-top:-4px}
-  .stampfx{right:170px}
+/* the playing tour's wall label, shown above the guide while hovering or pressing */
+.now { position: absolute; left: 0; right: 0; bottom: calc(100% + var(--s3)); min-height: 5.2em; opacity: 0; transform: translateY(6px); transition: opacity .45s var(--ease), transform .6s var(--ease); pointer-events: none; }
+.now.on { opacity: 1; transform: none; }
+.now .label { display: flex; align-items: center; gap: 8px; }
+.now p { margin: 6px 0 0; max-width: 40ch; font-size: var(--t-small); line-height: 1.5; color: var(--ink-2); }
+
+/* floor */
+.floor { grid-row: 3; align-items: baseline; padding-top: clamp(20px, 3.4vh, 36px); }
+.floor-l { grid-column: 1 / 7; display: flex; align-items: center; gap: 10px; }
+.floor-r { grid-column: 7 / 13; justify-self: end; font-size: var(--t-small); }
+.floor-r a { color: var(--ink-2); }
+.floor-r a:hover { color: var(--ink); }
+
+/* lights on: a dim veil lifts once (content stays readable underneath) */
+.veil { position: fixed; inset: 0; z-index: 5; background: #0c0c0c; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .veil { animation: lights 1.15s var(--ease) .1s both; }
+  .js h1 span, .js .sub, .js .dates, .js .statement, .js .guide { animation: rise 1s var(--ease) both; }
+  .js h1 span:nth-child(2) { animation-delay: .08s; }
+  .js .sub { animation-delay: .22s; } .js .dates { animation-delay: .3s; }
+  .js .statement { animation-delay: .42s; } .js .guide { animation-delay: .5s; }
+  @keyframes lights { 0% { opacity: .62; } 35% { opacity: .5; } 42% { opacity: .58; } 100% { opacity: 0; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 }
-@media (max-width:760px){
-  .zt,.zl{display:none}
-  .page{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "head" "reg" "tb" "foot";padding:22px 22px 30px}
-  .tools .tbtn{min-height:34px;padding:0 10px;font-size:10px}
-  .mark span{display:none}
-  h1{font-size:clamp(58px,19vw,96px)}
-  .door{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"w w" "x x" "p s";gap:8px 12px;padding:18px 0}
-  .door:hover,.door:focus-visible{padding-left:10px;padding-right:10px}
-  .purpose{grid-area:p;align-self:center;margin-top:6px}.state{grid-area:s;margin-top:6px}.who{grid-area:w}.what{grid-column:auto;grid-row:auto;grid-area:x;margin:0;max-width:none}
-  .is-live .state{min-height:34px}
-  .stampfx{right:12px;top:40%;font-size:20px}
-  .tb{margin-top:30px}
+
+@media (hover: none) { .guide-head p { display: none; } }
+@media (max-width: 1100px) {
+  .title { grid-column: 1 / 13; }
+  .statement { grid-column: 1 / 7; }
+  .guide { grid-column: 7 / 13; grid-row: 2; }
+}
+@media (max-width: 760px) {
+  .room { grid-template-rows: auto auto auto; }
+  .wall { row-gap: var(--s5); padding-block: var(--s6) var(--s4); }
+  .title, .statement, .guide { grid-column: 1 / 13; grid-row: auto; }
+  h1 { font-size: clamp(56px, 17vw, 96px); }
+  .now { display: none; }
+  .top-r { gap: var(--s3); }
+  .floor-l, .floor-r { grid-column: 1 / 13; justify-self: start; }
+  .floor-r { margin-top: var(--s2); }
 }
 </style>
 </head>
 <body>
-<div class="grid" aria-hidden="true"></div><div class="frame" aria-hidden="true"></div>
-<div class="zt" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
-<div class="zl" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+<div class="light" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
 
-<div class="page">
-  <header class="top">
-    <a class="mark" href="./" aria-label="Devansh Kumar, home"><b>DK</b><span>Devantaris · Portfolio</span></a>
-    <div class="tools">
-      <button id="thm" class="tbtn" type="button">Dark</button>
-      <a class="tbtn" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
-    </div>
+<div class="room">
+  <header class="top grid">
+    <a class="mark" href="./">Devansh Kumar</a>
+    <nav class="top-r" aria-label="Quick links">
+      <a href="resume.pdf" target="_blank" rel="noopener">Catalogue (PDF)</a>
+<!-- gen:contact -->
+      <a href="mailto:work.devanshkumar@gmail.com">Contact</a>
+<!-- /gen:contact -->
+    </nav>
   </header>
 
-  <section class="head">
-    <h1><span>Who's</span><span>visiting?</span></h1>
-    <p class="lede">I'm <strong>Devansh Kumar</strong>, a backend engineer building fraud engines, payment ledgers and legal RAG systems. Tell me why you're here and I'll open the version of this portfolio drawn for you.</p>
-  </section>
+  <main class="wall grid">
+    <div class="title">
+      <h1><span>Devansh</span><span>Kumar</span></h1>
+      <p class="sub">Systems that know their limits</p>
+      <p class="dates label">Solo exhibition · 2024 — ongoing · Greater Noida</p>
+    </div>
 
-  <dl class="tb" aria-label="Drawing title block">
-    <div><dt>Project</dt><dd>Portfolio · Devansh Kumar</dd></div>
-    <div><dt>Drawn by</dt><dd>D. Kumar</dd></div>
-    <div><dt>Sheet</dt><dd>00 · Issue register</dd></div>
-    <!-- gen:status -->
-    <div><dt>Issued</dt><dd>All 5 sets issued</dd></div>
-    <!-- /gen:status -->
-    <div class="big"><dt>Rev</dt><dd>2026.D</dd></div>
-  </dl>
+    <p class="statement">Fraud engines that abstain when the evidence is thin, a payment ledger that never double-charges, legal search that cites its sources. <strong>Pick a tour:</strong> each one hangs the same work for a different visitor.</p>
 
-  <ol class="reg" aria-label="Choose what you're here for">
+    <section class="guide" aria-labelledby="guide-h">
+      <div class="now" id="now" aria-hidden="true"><p class="label"><span class="dot"></span><span id="now-t"></span></p><p id="now-d"></p></div>
+      <div class="guide-head"><h2 id="guide-h">Audio guide</h2><p class="label">Press 1 – 5</p></div>
+      <ol class="tours">
 <!-- gen:doors -->
-    <li><a class="door is-live" href="recruiter/" data-id="recruiter">
-      <span class="purpose">For review</span>
-      <span class="who"><strong>I'm hiring</strong><em>Recruiter · hiring manager<span class="lastv">Your last visit</span></em></span>
-      <span class="what">Resume, experience, shipped systems and how to reach me.</span>
-      <span class="state">Open the set <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
-      <span class="stampfx" aria-hidden="true">Issued</span>
-    </a></li>
-    <li><a class="door is-live" href="engineer/" data-id="engineer">
-      <span class="purpose">For construction</span>
-      <span class="who"><strong>I build software</strong><em>Engineer · developer<span class="lastv">Your last visit</span></em></span>
-      <span class="what">Architecture, trade-offs and the code behind the systems.</span>
-      <span class="state">Open the set <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
-      <span class="stampfx" aria-hidden="true">Issued</span>
-    </a></li>
-    <li><a class="door is-live" href="student/" data-id="student">
-      <span class="purpose">For study</span>
-      <span class="who"><strong>I'm a student</strong><em>Fellow student · junior<span class="lastv">Your last visit</span></em></span>
-      <span class="what">How I learned, what I'd skip, and what actually helped.</span>
-      <span class="state">Open the set <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
-      <span class="stampfx" aria-hidden="true">Issued</span>
-    </a></li>
-    <li><a class="door is-live" href="client/" data-id="client">
-      <span class="purpose">For tender</span>
-      <span class="who"><strong>I need something built</strong><em>Client · freelance<span class="lastv">Your last visit</span></em></span>
-      <span class="what">What I can build for you, how a project runs, how to start.</span>
-      <span class="state">Open the set <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
-      <span class="stampfx" aria-hidden="true">Issued</span>
-    </a></li>
-    <li><a class="door is-live" href="explore/" data-id="explore">
-      <span class="purpose">For information</span>
-      <span class="who"><strong>Just looking around</strong><em>Curious visitor<span class="lastv">Your last visit</span></em></span>
-      <span class="what">A playful, experimental pass over the same work.</span>
-      <span class="state">Open the set <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
-      <span class="stampfx" aria-hidden="true">Issued</span>
-    </a></li>
+        <li><a class="tour" href="recruiter/" data-id="recruiter" data-key="1" data-name="I'm hiring" data-what="Gallery: the full portfolio as a solo show. Resume, experience, shipped systems and how to reach me." aria-keyshortcuts="1">
+          <span class="key" aria-hidden="true">1</span>
+          <span><span class="tour-name">I'm hiring<span class="last">Last visit</span></span><span class="tour-who"><span class="dot" title="Available 2027"></span> Recruiter · hiring manager</span></span>
+          <svg class="tour-go" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a></li>
+        <li><a class="tour" href="engineer/" data-id="engineer" data-key="2" data-name="I build software" data-what="Transit map: systems as metro lines. Architecture, trade-offs and the code behind the systems." aria-keyshortcuts="2">
+          <span class="key" aria-hidden="true">2</span>
+          <span><span class="tour-name">I build software<span class="last">Last visit</span></span><span class="tour-who">Engineer · developer</span></span>
+          <svg class="tour-go" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a></li>
+        <li><a class="tour" href="student/" data-id="student" data-key="3" data-name="I'm a student" data-what="Game overworld: the path, level by level. How I learned, what I'd skip, and what actually helped." aria-keyshortcuts="3">
+          <span class="key" aria-hidden="true">3</span>
+          <span><span class="tour-name">I'm a student<span class="last">Last visit</span></span><span class="tour-who">Fellow student · junior</span></span>
+          <svg class="tour-go" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a></li>
+        <li><a class="tour" href="client/" data-id="client" data-key="4" data-name="I need something built" data-what="Assembly manual: how a build goes. What I can build for you, how a project runs, how to start." aria-keyshortcuts="4">
+          <span class="key" aria-hidden="true">4</span>
+          <span><span class="tour-name">I need something built<span class="last">Last visit</span></span><span class="tour-who">Client · freelance</span></span>
+          <svg class="tour-go" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a></li>
+        <li><a class="tour" href="explore/" data-id="explore" data-key="5" data-name="Just looking around" data-what="Cosmos: projects as worlds in orbit. A playful, experimental pass over the same work." aria-keyshortcuts="5">
+          <span class="key" aria-hidden="true">5</span>
+          <span><span class="tour-name">Just looking around<span class="last">Last visit</span></span><span class="tour-who">Curious visitor</span></span>
+          <svg class="tour-go" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a></li>
 <!-- /gen:doors -->
-  </ol>
+      </ol>
+    </section>
+  </main>
 
-  <footer class="foot">
-    <span>One body of work, drawn for five readers.</span>
+  <footer class="floor grid">
+<!-- gen:status -->
+    <p class="floor-l label"><span class="dot"></span>Now showing · 5 tours, one body of work</p>
+<!-- /gen:status -->
 <!-- gen:skip -->
-    <a href="recruiter/">Skip straight to the full portfolio</a>
+    <p class="floor-r">Previous exhibition: <a href="blueprint/">Blueprint (2026)</a></p>
 <!-- /gen:skip -->
   </footer>
 </div>
 
 <script>
+document.documentElement.classList.add('js');
 (function(){
   var KEY = 'dk-persona';
-  var doors = [].slice.call(document.querySelectorAll('.door'));
+  var tours = [].slice.call(document.querySelectorAll('.tour'));
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var now = document.getElementById('now'), nowT = document.getElementById('now-t'), nowD = document.getElementById('now-d');
 
   try {
     var last = localStorage.getItem(KEY);
-    doors.forEach(function(d){ if (d.dataset.id === last) d.classList.add('is-last'); });
+    tours.forEach(function(t){ if (t.dataset.id === last) t.classList.add('is-last'); });
   } catch(e) {}
 
-  doors.forEach(function(d){
-    d.addEventListener('click', function(e){
-      try { localStorage.setItem(KEY, d.dataset.id); } catch(err) {}
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reduce) return;
-      e.preventDefault();
-      d.classList.add('issued');
-      setTimeout(function(){ location.href = d.href; }, 380);
+  function show(t){ nowT.textContent = 'Tour ' + t.dataset.key + ' · ' + t.dataset.name; nowD.textContent = t.dataset.what; now.classList.add('on'); }
+  function hide(){ now.classList.remove('on'); }
+  function go(t){
+    try { localStorage.setItem(KEY, t.dataset.id); } catch(e) {}
+    if (reduce) { location.href = t.href; return; }
+    show(t); t.classList.add('pressed');
+    setTimeout(function(){ location.href = t.href; }, 340);
+  }
+  tours.forEach(function(t){
+    t.addEventListener('mouseenter', function(){ show(t); });
+    t.addEventListener('focus', function(){ show(t); });
+    t.addEventListener('mouseleave', hide);
+    t.addEventListener('blur', hide);
+    t.addEventListener('click', function(e){
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { try { localStorage.setItem(KEY, t.dataset.id); } catch(err) {} return; }
+      e.preventDefault(); go(t);
     });
   });
-  addEventListener('pageshow', function(){ doors.forEach(function(d){ d.classList.remove('issued'); }); });
-
-  var thm = document.getElementById('thm');
-  function sync(){
-    var dark = document.documentElement.dataset.theme === 'dark';
-    thm.textContent = dark ? 'Light' : 'Dark';
-    thm.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  }
-  thm.addEventListener('click', function(){
-    var r = document.documentElement, dark = r.dataset.theme === 'dark';
-    if (dark) r.removeAttribute('data-theme'); else r.dataset.theme = 'dark';
-    try { localStorage.setItem('dk-theme', dark ? 'light' : 'dark'); } catch(e) {}
-    sync();
+  addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
+    var t = tours.filter(function(x){ return x.dataset.key === e.key; })[0];
+    if (t) { e.preventDefault(); t.focus(); go(t); }
   });
-  sync();
+  addEventListener('pageshow', function(){ tours.forEach(function(t){ t.classList.remove('pressed'); }); hide(); });
+
+  // gallery lighting: the pointer is a soft spotlight on the wall
+  var light = document.querySelector('.light');
+  if (light && !reduce && matchMedia('(hover: hover)').matches) {
+    var x = innerWidth * .3, y = innerHeight * .3, tx = x, ty = y, raf = 0;
+    function tick(){ x += (tx - x) * .12; y += (ty - y) * .12; light.style.setProperty('--lx', x.toFixed(1) + 'px'); light.style.setProperty('--ly', y.toFixed(1) + 'px'); raf = (Math.abs(tx - x) + Math.abs(ty - y) > .5) ? requestAnimationFrame(tick) : 0; }
+    addEventListener('pointermove', function(e){ tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+    tick();
+  }
 })();
 </script>
 </body>

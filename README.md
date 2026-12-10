@@ -14,18 +14,18 @@
 
 ## 🚪 Visitor Gateway (`/`)
 
-`devansh.qzz.io` opens on a chooser, an engineering-drawing "issue register" asking **who's visiting?** Each row is one view of the same portfolio:
+`devansh.qzz.io` opens on an exhibition entrance: the title wall and an audio-guide keypad (press 1–5) with five tours. Each tour is one view of the same portfolio:
 
 | Door | Path | Status |
 |---|---|---|
-| I'm hiring: recruiter / hiring manager | `/recruiter/` | **Live**: the Blueprint portfolio below |
+| I'm hiring: recruiter / hiring manager | `/recruiter/` | **Live**: Gallery. The full portfolio as a solo exhibition (silver-print portrait, projects as monochrome canvases with wall labels) |
 | I build software: engineer / developer | `/engineer/` | **Live**: transit map. Each system is a metro line, requests ride as trains, and "signal failure" replays LedgerSwitch's PSP failover |
 | I'm a student: fellow student / junior | `/student/` | **Live**: pixel-art game overworld. Walk the path level by level, open loot chests of resources |
 | I need something built: client / freelance | `/client/` | **Live**: flat-pack assembly manual. Parts list, animated build steps, brief form → email |
 | Just looking around: curious visitor | `/explore/` | **Live**: three.js cosmos. Projects as planets, click to warp |
 
 - Doors and copy live in `data/personas.json`. `npm run gateway` (also part of `npm run build`) regenerates `public/gateway.html`, plus an "in drafting" page from `scripts/templates/soon.html` for any persona whose `status` is `soon`.
-- Views are hand-built static pages in `public/<id>/` (vanilla JS; GSAP from cdnjs on the client view, three.js from jsdelivr on the cosmos). Each view's design brief is in `.planning/surfaces/<id>.md`. The persona with `"design": "blueprint"` gets the Blueprint mirrored to `public/<id>/index.html` by `build-blueprint.mjs`.
+- Views are hand-built static pages in `public/<id>/` (vanilla JS; GSAP from cdnjs on the client view, three.js from jsdelivr on the cosmos). Each view's design brief is in `.planning/surfaces/<id>.md`. The Gallery recruiter page is generated from `data/*.json` by `scripts/build-gallery.mjs`; `build-blueprint.mjs` mirrors the archived Blueprint to `public/blueprint/index.html`.
 - Returning visitors see their last pick marked (`localStorage` key `dk-persona`). Picking a row stamps it "ISSUED" before navigating.
 - Design rules for all of these pages: [DESIGN.md](DESIGN.md).
 
@@ -198,7 +198,9 @@ portfolio-devansh/
 ├── public/
 │   ├── gateway.html                 # Visitor chooser served at "/"
 │   ├── blueprint.html               # DEVANTARIS Blueprint v2 single-page engine
-│   ├── recruiter/index.html         # Blueprint mirror served at /recruiter/
+│   ├── recruiter/                   # Gallery portfolio (generated regions, build-gallery.mjs)
+│   ├── blueprint/index.html         # Archived Blueprint mirror served at /blueprint/
+│   ├── assets/gallery.css           # Shared Gallery-world tokens and components
 │   ├── engineer|student|client|explore/index.html  # "In drafting" pages (generated)
 │   ├── data/
 │   │   ├── codechef.json            # Cached CodeChef rating & contest stats
@@ -263,7 +265,7 @@ This executes:
 ## 🌐 Deployment & Routing
 
 The portfolio is deployed statically with clean URL rewrites:
-- `/` serves the visitor gateway (`public/gateway.html`); `/recruiter/` serves the Blueprint; `/blueprint`, `/landing`, `/universe` and `/stderr` redirect to `/`.
+- `/` serves the exhibition entrance (`public/gateway.html`); `/recruiter/` serves the Gallery portfolio; `/blueprint/` keeps the previous Blueprint design as an archive; `/landing`, `/universe` and `/stderr` redirect to `/`.
 - Configured via [vercel.json](vercel.json) with permanent 301 redirects and asset rewrite rules.
 - Compatible with GitHub Pages sub-path deployments through `scripts/fix-basepath.mjs`.
 

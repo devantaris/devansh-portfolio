@@ -1,350 +1,397 @@
 ---
-name: Devantaris Blueprint
-description: A backend engineer's portfolio issued as a set of engineering drawings on gridded blueprint paper.
+name: Devansh Kumar — Gallery
+description: A backend engineer's portfolio hung as a solo exhibition on a bright gallery wall.
 colors:
-  paper: "#f1ede2"
-  ink: "#14213d"
-  drafting-blue: "#2748c9"
-  highlighter: "#ffd60a"
-  stamp-red: "#d7263d"
-  grid-minor: "rgba(39,72,201,.1)"
-  grid-major: "rgba(39,72,201,.2)"
-  rule: "rgba(39,72,201,.5)"
-  iso-top: "#fbf9f2"
-  iso-left: "#d9dff5"
-  iso-right: "#aebbe8"
-  night-paper: "#0b2a73"
-  night-ink: "#f3f6ff"
-  night-blue: "#9db9ff"
-  night-stamp: "#ff6b7d"
-  night-grid-minor: "rgba(157,185,255,.1)"
-  night-grid-major: "rgba(157,185,255,.2)"
-  night-rule: "rgba(157,185,255,.55)"
-  night-iso-top: "#3a5fc9"
-  night-iso-left: "#2849a6"
-  night-iso-right: "#1a3680"
+  dot: "#d81e1e"
+  ink: "#121212"
+  ink-2: "#474745"
+  ink-3: "#6b6b68"
+  wall: "#f7f7f5"
+  wall-2: "#efefec"
+  line: "rgba(18, 18, 18, .14)"
+  line-2: "rgba(18, 18, 18, .28)"
+  print-mat: "#ffffff"
+  paint: "#f4f2ec"
+  c-navy: "#1d2742"
+  c-oxblood: "#5a1515"
+  c-forest: "#123d2c"
+  c-charcoal: "#353533"
+  c-indigo: "#2b2250"
+  c-black: "#161616"
 typography:
   display:
-    fontFamily: "Archivo, 'Arial Narrow', Impact, sans-serif"
-    fontSize: "clamp(66px, min(20vw, 31vh), 310px)"
-    fontWeight: 800
-    lineHeight: 0.8
-    letterSpacing: "-0.005em"
-    fontVariation: "'wdth' 62"
-  headline:
-    fontFamily: "Archivo, 'Arial Narrow', Impact, sans-serif"
-    fontSize: "clamp(52px, 10.5vw, 160px)"
-    fontWeight: 800
-    lineHeight: 0.84
-    fontVariation: "'wdth' 62"
-  title:
-    fontFamily: "Archivo, 'Arial Narrow', Impact, sans-serif"
-    fontSize: "clamp(28px, 4.2vw, 56px)"
-    fontWeight: 800
-    lineHeight: 0.88
-    fontVariation: "'wdth' 62"
-  title-row:
-    fontFamily: "Archivo, 'Arial Narrow', sans-serif"
-    fontSize: "clamp(24px, 2.3vw, 34px)"
-    fontWeight: 800
-    lineHeight: 0.95
-    letterSpacing: "0.005em"
-    fontVariation: "'wdth' 75"
-  figure:
-    fontFamily: "Archivo, 'Arial Narrow', Impact, sans-serif"
-    fontSize: "40px"
-    fontWeight: 800
+    fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "clamp(56px, min(8.6vw, 15.5vh), 132px)"
+    fontWeight: 600
+    lineHeight: 0.9
+    letterSpacing: "-0.045em"
+  display-opening:
+    fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "clamp(48px, 6.7vw, 96px)"
+    fontWeight: 500
+    lineHeight: 0.9
+    letterSpacing: "-0.04em"
+  subtitle:
+    fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "clamp(30px, min(3.6vw, 6vh), 52px)"
+    fontWeight: 300
+    lineHeight: 1.06
+    letterSpacing: "-0.028em"
+  numeral:
+    fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "clamp(56px, 7vw, 96px)"
+    fontWeight: 300
     lineHeight: 1
-    fontVariation: "'wdth' 75"
-  stamp:
-    fontFamily: "Archivo, Impact, sans-serif"
-    fontSize: "22px"
-    fontWeight: 800
-    lineHeight: 1.2
-    letterSpacing: "0.1em"
-    fontVariation: "'wdth' 75"
+    letterSpacing: "-0.045em"
+    fontFeature: "'tnum' 1"
+  headline:
+    fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "clamp(36px, 4.4vw, 60px)"
+    fontWeight: 500
+    lineHeight: 1.04
+    letterSpacing: "-0.03em"
+  canvas-figure:
+    fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "15cqi"
+    fontWeight: 500
+    lineHeight: 0.95
+    letterSpacing: "-0.03em"
+    fontFeature: "'tnum' 1"
+  lede:
+    fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "20px"
+    fontWeight: 400
+    lineHeight: 1.45
+  title:
+    fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "16px"
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: "-0.005em"
+  title-tour:
+    fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "18px"
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: "-0.01em"
   body:
-    fontFamily: "'DM Mono', ui-monospace, Menlo, monospace"
-    fontSize: "13px"
+    fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.6
+    fontFeature: "'ss01'"
+  small:
+    fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.5
-  lede:
-    fontFamily: "'DM Mono', ui-monospace, Menlo, monospace"
-    fontSize: "13.5px"
-    fontWeight: 400
-    lineHeight: 1.65
   label:
-    fontFamily: "'DM Mono', ui-monospace, Menlo, monospace"
-    fontSize: "11px"
-    fontWeight: 400
-    letterSpacing: "0.16em"
-  label-sm:
-    fontFamily: "'DM Mono', ui-monospace, Menlo, monospace"
-    fontSize: "10.5px"
+    fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "12px"
     fontWeight: 500
-    letterSpacing: "0.14em"
-  ruler:
-    fontFamily: "'DM Mono', ui-monospace, Menlo, monospace"
-    fontSize: "9px"
-    fontWeight: 400
-    letterSpacing: "0.1em"
+    lineHeight: 1.4
+    letterSpacing: "0.08em"
 rounded:
   square: "0px"
+  dot: "50%"
 spacing:
-  frame-inset: "10px"
-  grid-minor: "20px"
-  grid-major: "100px"
-  page-gutter: "clamp(26px, 4vw, 56px)"
-  sheet-gutter: "clamp(26px, 5vw, 72px)"
-  sheet-block: "clamp(80px, 14vh, 150px)"
-  gap-xs: "6px"
-  gap-sm: "8px"
-  gap-md: "10px"
-  gap-lg: "14px"
-  card-pad: "20px"
+  margin: "clamp(24px, 5.6vw, 104px)"
+  gutter: "clamp(16px, 2vw, 28px)"
+  s1: "8px"
+  s2: "16px"
+  s3: "24px"
+  s4: "32px"
+  s5: "48px"
+  s6: "72px"
+  s7: "112px"
+  s8: "168px"
+  bar-h: "64px"
+  mat: "clamp(14px, 2.2vw, 30px)"
 components:
-  button-top:
-    backgroundColor: "{colors.paper}"
+  button:
     textColor: "{colors.ink}"
-    typography: "{typography.label}"
+    typography: "{typography.small}"
     rounded: "{rounded.square}"
-    padding: "0 16px"
-    height: "38px"
-  button-top-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-  button-action:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.square}"
-    padding: "0 18px"
+    padding: "0 20px"
     height: "44px"
-  button-action-hover:
-    backgroundColor: "{colors.highlighter}"
-    textColor: "{colors.ink}"
+  button-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.wall}"
   button-solid:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    typography: "{typography.label}"
+    textColor: "{colors.wall}"
+    typography: "{typography.small}"
     rounded: "{rounded.square}"
-    padding: "0 18px"
+    padding: "0 20px"
     height: "44px"
   button-solid-hover:
-    backgroundColor: "{colors.highlighter}"
     textColor: "{colors.ink}"
-  chip-purpose:
+  wall-label:
     textColor: "{colors.ink}"
-    typography: "{typography.label-sm}"
+    typography: "{typography.small}"
+    width: "34ch"
+  canvas:
+    backgroundColor: "{colors.c-black}"
+    textColor: "{colors.paint}"
+    typography: "{typography.canvas-figure}"
     rounded: "{rounded.square}"
-    padding: "5px 10px"
-  chip-tag:
-    textColor: "{colors.ink}"
-    typography: "{typography.label-sm}"
+  print:
+    backgroundColor: "{colors.print-mat}"
     rounded: "{rounded.square}"
-    padding: "2px 8px"
-  pill-issued:
-    backgroundColor: "{colors.highlighter}"
-    textColor: "{colors.ink}"
-    typography: "{typography.label-sm}"
-    padding: "5px 12px"
-  pill-under-review:
-    textColor: "{colors.stamp-red}"
-    typography: "{typography.label-sm}"
-    padding: "5px 12px"
-  title-block:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.label-sm}"
-    rounded: "{rounded.square}"
-  title-block-label:
-    textColor: "{colors.drafting-blue}"
-    width: "96px"
-    padding: "7px 10px"
-  stamp:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.stamp-red}"
-    typography: "{typography.stamp}"
-    rounded: "{rounded.square}"
-    padding: "3px 14px"
-  register-row:
-    textColor: "{colors.ink}"
-    height: "clamp(64px, 8.2vh, 80px)"
-    padding: "10px 14px 10px 0"
-  register-row-hover:
-    backgroundColor: "{colors.highlighter}"
-    textColor: "{colors.ink}"
-  figure-card:
-    backgroundColor: "{colors.paper}"
+    padding: "{spacing.mat}"
+  red-dot:
+    backgroundColor: "{colors.dot}"
+    rounded: "{rounded.dot}"
+    size: "0.62em"
+  keypad-key:
+    backgroundColor: "{colors.wall}"
     textColor: "{colors.ink}"
     rounded: "{rounded.square}"
-    padding: "{spacing.card-pad}"
-  top-bar:
-    textColor: "{colors.drafting-blue}"
+    size: "48px"
+  keypad-key-active:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.wall}"
+  tour-row:
+    textColor: "{colors.ink}"
+    typography: "{typography.title-tour}"
+    padding: "clamp(8px, 1.2vh, 12px) 0"
+  floor-plan-room:
+    textColor: "{colors.ink-3}"
     typography: "{typography.label}"
-  monogram:
+    rounded: "{rounded.square}"
+    height: "16px"
+  floor-plan-room-current:
     textColor: "{colors.ink}"
-    size: "34px"
+  floor-plan-dot:
+    backgroundColor: "{colors.dot}"
+    rounded: "{rounded.dot}"
+    size: "7px"
+  top-bar:
+    backgroundColor: "{colors.wall}"
+    textColor: "{colors.ink}"
+    typography: "{typography.small}"
+    height: "{spacing.bar-h}"
 ---
 
-# Design System: Devantaris Blueprint
+# Design System: Devansh Kumar — Gallery
 
 ## Overview
 
-**Creative North Star: "The Issued Drawing Set"**
+**Creative North Star: "The Solo Exhibition"**
 
-Every page is a sheet from one engineer's drawing set. It is laid on warm blueprint paper under a two-weight blue grid, boxed by an inset border frame with 1–6 / A–F zone rulers. Pages are numbered as sheets ("Sheet 02 / 06", "Sheet 00 · Issue register") and signed with a title block and a revision code (Rev 2026.D). Each element is something you would find on a real drawing: dimension lines, figure numbers, isometric blocks drawn in construction lines, rubber stamps, revision rows and a register of issued sets. The voice is precise and a little dry. Pages use a monospaced drafting hand for data and a very condensed, heavy uppercase face for anything said out loud.
+The site is a one-person show in a white-walled gallery. The landing page is the entrance wall: the name set large, a short statement, and an audio-guide keypad for choosing a tour. The recruiter portfolio is the show itself, walked room by room: an opening wall with a matted portrait, Room I (works), Room II (chronology), Room III (writings and certificates), Room IV (materials) and an exit with the catalogue and contact. Each project hangs as a monochrome canvas with one real number painted on it, and a museum wall label beside it carries the facts. Photographs are matted silver prints that take on colour when you hover over them or focus them.
 
-Three inks do all the work. Navy ink rules the structure. Drafting blue labels and annotates. Highlighter yellow and stamp red are spot inks that mark what matters: a highlighter swipe on the key word, a red stamp when something is verified or issued. The paper stays flat and the corners stay square. Hierarchy comes from ruling weight (1.5px ink against 1px blue hairlines) and the huge jump in scale between condensed display type and 9–13px mono text.
+The room does nearly all the work. The wall is a cool off-white, the lettering is near-black vinyl in a single grotesk, set small and exact, and there is a lot of empty wall. Only hung works sit off the wall: canvases and prints cast a soft gallery shadow, lit from the upper left. Everything else is flat. Text, lists and chrome are lettered straight onto the wall, and blocks are grouped by the 12-column grid, a single 1px rule and space, never by boxes. The one colour outside the paintings is the red "sold" dot. It marks availability and where you are in the floor plan.
 
-A night theme turns the same sheet into a cyanotype: deep blueprint blue paper with pale ink. It is toggled from the top bar and kept in `localStorage` under `dk-theme`. Highlighter yellow does not change between themes.
+Motion makes the room feel physical. The lights come up when the page loads, a soft spotlight follows the pointer, canvases settle on their wire, wall-label lines fade up one at a time, prints develop, and in Room I the wall slides past while the visitor stays still. All of it is extra: with reduced motion the page is the same readable document.
+
+The four persona views each have their own world and are not governed by this file: /engineer/ (transit map), /student/ (game overworld), /client/ (assembly manual) and /explore/ (cosmos). Each is documented in `.planning/surfaces/<id>.md`. The earlier Blueprint world is archived at /blueprint/ and recorded at the end of this file.
 
 **Key Characteristics:**
-- Gridded paper, an inset frame and zone rulers on every surface, fixed behind the content.
-- Archivo at 800 weight, 62–75% width, uppercase, for display and titles. DM Mono for everything else.
-- Uppercase, widely tracked (0.08–0.22em) mono labels in drafting blue.
-- Square corners and 1.5px ink rulings. Depth comes from line weight, not elevation.
-- Highlighter band and rubber stamp as the only spot accents.
-- Motion that draws the sheet: rules extend, strokes draw in, the highlighter sweeps, the stamp thumps.
+- A bright, cool gallery wall (#f7f7f5) with near-black lettering and a lot of empty space.
+- One typeface, Hanken Grotesk, from 300 to 700 weight. Hierarchy comes from size and weight, never from a second family.
+- A strict 12-column grid with fluid margins. Nested grids reuse the same gutter, so every line falls on a page column.
+- Projects as 4:3 monochrome canvases, each with one real figure painted in off-white.
+- Matted silver prints that develop to colour on hover and focus.
+- The red dot is the only accent.
+- Only works cast shadows. Nothing is a card.
 
 ## Colors
 
-A three-ink drafting palette (navy, drafting blue, paper) with two spot inks, mirrored by a cyanotype night theme.
+A colourless room: wall white, vinyl black and two greys, with six deep canvas grounds and one red dot.
 
 ### Primary
-- **Drafting Ink Navy** (#14213d): All text, 1.5px structural rulings, button borders, solid button fills, isometric block outlines. Also the fixed text color on highlighter yellow in both themes.
-- **Drafting Blue** (#2748c9): Annotation color. Labels, sheet numbers, the top bar, ruler numerals, title-block field names, dimension lines, focus outlines and construction strokes.
-
-### Secondary
-- **Highlighter Yellow** (#ffd60a): The swipe behind a key word (`mark`, the hero surname, the gateway lede name), the hover fill of action buttons and register rows, text selection, the "Published" status pill, pen tips in drawings. Identical in both themes.
-
-### Tertiary
-- **Stamp Red** (#d7263d): Reserved for rubber stamps ("Verified", "Issued", "In drafting"), the dashed "Under review" pill, the modal close hover and error states. Night value: **Faded Stamp Pink** (#ff6b7d).
+- **Sold-Dot Red** (#d81e1e): The only accent, and it only ever appears as a dot. It marks availability ("Available 2027") on the opening wall and at the exit, the "Now showing" status and now-playing tour on the landing page, the "Last visit" marker on a tour, and the visitor's position in the floor plan.
 
 ### Neutral
-- **Blueprint Paper** (#f1ede2): Page background and the fill behind every component that has to mask the grid (cards, title blocks, buttons, stamps, dimension labels).
-- **Grid Minor / Grid Major** (drafting blue at 10% and 20% alpha): The 20px and 100px grid lines.
-- **Rule Blue** (drafting blue at 50% alpha): The inset frame, inner hairlines in title blocks, card headers, tag borders, list dividers and the scroll-progress rail.
-- **Iso Top / Iso Left / Iso Right** (#fbf9f2 / #d9dff5 / #aebbe8): The three face shades of isometric blocks in the hero drawing and the drafting plate.
-- **Night set:** Cyanotype Blue paper (#0b2a73), Night Ink (#f3f6ff), Night Blue (#9db9ff), night grid and rule alphas built on #9db9ff, night iso faces (#3a5fc9 / #2849a6 / #1a3680).
+- **Vinyl Black** (#121212): All headings, wall-label titles and values, button borders and solid fills, the 1px ink rule that opens a list or a guide, text selection and focus outlines.
+- **Graphite** (#474745): Secondary reading text: statements, the subtitle, wall-label year, meta and body, list venues, room numbers ("Room I —").
+- **Label Grey** (#6b6b68): Metadata keys, the small uppercase label voice, tour audiences, floor-plan room numbers. At 5.2:1 on the wall it is the lightest colour text may take.
+- **Gallery White** (#f7f7f5): The wall: page background, top bar, keypad keys, the theme colour.
+- **Shadowed Wall** (#efefec): The hover fill of a floor-plan room.
+- **Hairline / Rule** (ink at 14% and 28% alpha): Hairlines are list dividers, the scrolled bar edge and the walk progress line. Rules are year dividers, floor-plan room walls and the scrollbar.
+- **Print Mat** (#ffffff): The mat around every photograph.
+
+### Canvas Grounds
+One ground per work, used only as the field of a canvas: **Navy** (#1d2742), **Oxblood** (#5a1515), **Forest** (#123d2c), **Charcoal** (#353533), **Indigo** (#2b2250), **Black** (#161616, the default). The figure on each is **Canvas Paint** (#f4f2ec), a warm off-white. These colours never leave the canvas.
 
 ### Named Rules
-**The Fixed Ink On Yellow Rule.** Text that sits on highlighter yellow is always navy #14213d, hard-coded, never `var(--ink)`. The night theme turns ink pale, and pale text on yellow would disappear.
+**The Sold Dot Rule.** Red is a dot and only a dot: a .62em circle beside text, or the 7px marker in the floor plan. Red text, red fills, red borders and red links do not exist. It always means "available", "now" or "you are here".
 
-**The Spot Ink Rule.** Yellow and red are marks, not surfaces. Yellow appears as a swipe or as a hover or active fill. Red appears only as a stamp or a warning. Neither is ever a section background.
+**The Lightest Grey Rule.** No text is lighter than Label Grey (#6b6b68). Hierarchy uses the three inks (black, graphite, label grey) and stops there.
 
-**The Heatmap Exception.** The GitHub contribution heatmap uses GitHub's green scale (#9be9a8 to #216e39 in light, #0e4429 to #39d353 in night). It is a borrowed data convention, scoped to that one chart, and is not part of the palette.
+**The Grounds Stay On Canvas Rule.** The six canvas colours are paint, not palette. They never colour a section, a button or a word.
 
 ## Typography
 
-**Display Font:** Archivo, variable width axis 62–125 and weights 700–900 loaded (with 'Arial Narrow', Impact, sans-serif)
-**Body Font:** DM Mono 400/500 (with ui-monospace, Menlo, monospace)
-**Label/Mono Font:** DM Mono, the same face set uppercase and tracked
+**Display Font:** Hanken Grotesk, variable 300–700 (with 'Helvetica Neue', Arial, sans-serif)
+**Body Font:** Hanken Grotesk, with stylistic set `ss01` on the body
+**Label/Mono Font:** none. Labels are Hanken Grotesk at 12px, uppercase and tracked.
 
-**Character:** Poster-condensed, heavy uppercase lettering against a typewriter-like drafting hand. Headlines read like the title on a drawing sheet. Data reads like the notes in its margin.
+**Character:** Gallery vinyl: one neutral grotesk cut tight at large sizes (negative tracking down to -0.045em) and set small, plain and exact for labels and facts. Weight carries tone. Light 300 is for the subtitle, the room numbers and the year numerals. Bold 700 is for wall-label titles and the mark.
 
 ### Hierarchy
-- **Display** (800, wdth 62, clamp(66px, min(20vw, 31vh), 310px), line-height 0.8): The hero name only. The gateway question uses the same face at clamp(64px, min(9.4vw, 15vh), 136px)/0.82, and drafting sheets use clamp(48px, 6.6vw, 96px)/0.86.
-- **Headline** (800, wdth 62, clamp(52px, 10.5vw, 160px), line-height 0.84): Sheet titles. Usually one highlighted word, max-width 11em.
-- **Title** (800, wdth 62–75, clamp(28px, 4.2vw, 56px), line-height 0.88): Figure-card titles, timeline entries, revision rows (wdth 72). Register-row names use **Title Row** (wdth 75, clamp(24px, 2.3vw, 34px)/0.95).
-- **Figure** (800, wdth 75, 40px, line-height 1): Big numbers in metric strips. Larger stat numerals scale to clamp(46px, 6vw, 84px).
-- **Stamp** (800, wdth 75, 22–26px, tracking 0.1–0.14em, uppercase): Rubber-stamp lettering only.
-- **Body** (400, 13px, line-height 1.5–1.65): Paragraphs in cards and rows, max-width around 46ch in register rows.
-- **Lede** (400, 13.5px, line-height 1.65, max 60–62ch): The single intro paragraph under a gateway or drafting heading.
-- **Label** (400–500, 10.5–11px, tracking 0.12–0.16em, uppercase): Top bar, buttons, sheet numbers, title-block fields, captions, chips.
-- **Ruler** (9px, tracking 0.1em): Zone numerals and letters along the frame.
+- **Display** (600, clamp(56px, min(8.6vw, 15.5vh), 132px), line-height 0.9, -0.045em): The exhibition title on the entrance wall, set on two lines. The viewport-height cap keeps the entrance wall to one screen.
+- **Display Opening** (500, clamp(48px, 6.7vw, 96px), line-height 0.9, -0.04em): The name on the recruiter opening wall, trimmed to cap height so it aligns with the top of the print.
+- **Subtitle** (300, clamp(30px, min(3.6vw, 6vh), 52px), line-height 1.06): The line under the exhibition title, in graphite, max 13em, balanced.
+- **Numeral** (300, clamp(56px, 7vw, 96px), line-height 1, tabular): The year numerals in the chronology, sticky beside the roles.
+- **Headline** (500, clamp(36px, 4.4vw, 60px), line-height 1.04, -0.03em): Room titles. The room number before the name is set in 300 graphite ("Room II —").
+- **Canvas Figure** (500, 15% of the canvas width, line-height 0.95, -0.03em, tabular): The one figure painted on a canvas.
+- **Lede** (400, 20px, line-height 1.45, max 42ch): The single statement on the opening wall.
+- **Title** (700, 16px, line-height 1.3): Wall-label titles, chronology roles and list heads ("Writings", "Also in the collection").
+- **Tour title** (600, 18px, line-height 1.25): Tour names on the audio guide.
+- **Body** (400, 16px, line-height 1.6, max 36–62ch): Statements, entries and the exit status. Materials values run at 18px, max 70ch.
+- **Small** (400, 14px, line-height 1.5): Wall-label text, venues, dates, top-bar links and button lettering (600).
+- **Label** (500, 12px, 0.08em, uppercase, label grey): The label voice: exhibition dates, "Now showing", "Press 1 – 5", floor-plan rooms (11px, 600, 0.06em).
 
 ### Named Rules
-**The Two Hands Rule.** Archivo is only ever 800 weight, condensed (wdth 62–75) and uppercase. DM Mono carries every other word. No third family, and no sentence-case Archivo.
+**The Single Typeface Rule.** Hanken Grotesk is the only family. No monospace, no serif, no display face. Tabular figures handle numbers.
 
-**The Tracked Label Rule.** Anything uppercase and set in mono is tracked at least 0.08em. Field names and annotations are drafting blue; values stay navy ink.
+**The Small And Exact Rule.** Facts are set small (14–16px) and plain, like a wall label. Size is saved for a few things: the title, the room names, the year numerals and the figure on each canvas.
 
 ## Layout
 
-Every surface sits on fixed sheet furniture: the grid (20px minor and 100px major cells), a 1px rule-blue frame inset 10px from the viewport, and zone rulers (1–6 across the top, A–F down the left, 9px drafting blue). Content stacks above these at z-index 2 and higher.
+Every block sits on one **12-column grid**, with fluid side margins of clamp(24px, 5.6vw, 104px) and a gutter of clamp(16px, 2vw, 28px). Nested grids (the 9-column vitrine and collection lists, the 8-column chronology entry) repeat the same gutter, so their lines fall on the page's columns. Spacing follows an 8-point scale (8 / 16 / 24 / 32 / 48 / 72 / 112 / 168px). Rooms are separated by 168px of wall, and sections within a room by 72–112px.
 
-- **Page padding:** 26px top, gutter clamp(26px, 4vw, 56px). Long-scroll sheets use clamp(80px, 14vh, 150px) vertical and clamp(26px, 5vw, 72px) horizontal padding.
-- **Max width:** gateway and drafting pages cap at 1320px. The Blueprint hero is full-bleed at 100svh (min 600px).
-- **Structure:** A top bar spans the full width (mark left, tools right). Below it is a two-column band with a heading on the left and a title block or drawing plate on the right (gateway columns: 1fr and 280–360px). Full-width ruled lists (the register, revision rows, the planned-for table) follow.
-- **Figures:** Cards flow in an auto-fit grid, minmax(min(100%, 310px), 1fr), gap clamp(18px, 3vw, 36px).
-- **Rhythm:** Small gaps of 6 / 8 / 10 / 14px between controls. Sections are separated by large clamp()-based vertical space, not by boxes.
-- **Breakpoints:** 760px is the shared mobile break. Grids collapse to one column, the zone rulers and decorative seal and rail hide, buttons shrink to 34px tall and 10px text, and the register row folds into purpose and state on one line with name and description below. Page-specific breaks are at 980px (gateway register), 860px (drafting sheet), 540px (modal form), 440px and 400px (top-bar compaction).
+- **Entrance wall (landing):** one 100svh viewport in three rows: the top bar, the wall and the floor line. The title takes columns 1–7 at the top left. The statement takes columns 1–4, sitting on the bottom of the wall. The audio guide takes columns 8–12 and is aligned to the bottom. The rest stays empty.
+- **Opening wall (recruiter):** the portrait print takes columns 1–5 (1–4 on wide screens). The name and statement take columns 7–12 at the print's top edge, and the facts and actions sit at its bottom edge. A fixed 64px top bar holds the mark (columns 1–3), the floor plan (columns 7–9) and the links (columns 9–12).
+- **Works:** the canvas takes columns 1–6 and the wall label 8–11, aligned to the bottom. In the horizontal walk, the canvas is 5 columns wide, capped by viewport height at a 4:3 ratio. The label is 3 columns, and works are 2 columns plus 3 gutters apart.
+- **Ruled lists** (also in the collection, writings, certificates, materials): a 3-column head on the left and a 9-column list on the right.
+- **Chronology:** the year numeral takes columns 1–4 and stays sticky, with entries in columns 5–12. A print takes entry columns 6–8.
+- **Breakpoints:** the landing page restacks at 1100px and goes to one column at 760px. The recruiter page shortens bar labels at 1279px, switches to one reading column with the floor plan as a fixed 60px rail along the bottom at 1023px, and gives the prints full width at 599px. The horizontal walk runs only at ≥1024px wide and between 620px and 1600px tall, with motion allowed.
 
 ## Elevation & Depth
 
-The system is flat paper. Depth is drawn, not lit: 1.5px navy rulings for structure, 1px rule-blue hairlines for subdivisions, dashed strokes for anything provisional or in construction, and isometric blocks shaded with the three iso tones. Elements that sit over the grid take a paper fill so they read as being drawn on the sheet, not floating above it.
+The wall is flat. Only hung works leave it: canvases and matted prints cast one soft, offset gallery shadow that falls right and down, as if lit from the upper left. While a canvas is still settling on its wire it hangs a little lower and tilted, with a lighter shadow. Chrome gets only hairline edges: the top bar shows a 1px rule once the page scrolls, and the mobile floor-plan rail has a 1px rule on its top edge. Light on the wall comes from the spotlight, a soft-light radial gradient that follows the pointer, not from elevation.
+
+### Shadow Vocabulary
+- **Hung work** (`0 1px 1px rgba(0,0,0,.06), 6px 14px 28px -10px rgba(0,0,0,.32), 18px 38px 60px -30px rgba(0,0,0,.28)`): Every canvas and every print, at rest.
+- **Hanging** (`0 1px 1px rgba(0,0,0,.05), 10px 26px 40px -14px rgba(0,0,0,.26)`): A canvas before it settles. It eases to the hung-work shadow.
+- **Bar edge** (`0 1px 0 var(--line)`): The fixed top bar after the first 8px of scroll. The mobile floor-plan rail uses the same value upward.
 
 ### Named Rules
-**The Drawn Depth Rule.** Hierarchy comes from line weight (1.5px ink over 1px blue) and the paper fill that masks the grid. New surfaces add no shadows.
+**The Only Works Cast Shadows Rule.** A shadow means "this hangs on the wall". Canvases and prints have one. Labels, lists, buttons and chrome never do.
 
-**The Dashed Means Pending Rule.** A dashed border or underline marks something not yet final: drafting-state purpose chips, "In drafting" states, the "Under review" pill, hidden isometric faces and construction lines. Solid means issued.
+**The No Card Rule.** Nothing on the wall is boxed. Grouping comes from the grid, a 1px rule and empty wall. A bordered or shaded container around content breaks the room.
 
 ## Shapes
 
-Every corner is square (0px). The only rounded or angled forms are drawn ones: the rotating circular seal, the 15px diamond timeline nodes (rotated 45 degrees, turning 225 degrees and filling yellow when active), the isometric blocks, and stamps tilted at -8 to -9 degrees. Borders come in three weights: 1px hairlines, 1.5px rulings and controls, and 3px stamps. Dimension lines are 1px drafting blue with 13px end ticks, and their label sits on a paper knockout.
+Every corner is square (0px). The only circles are the red dots. Lines are 1px: Vinyl Black for the rule that opens a list, a guide or a heading, a 14% hairline between rows, and a 28% rule for year dividers and floor-plan rooms. Canvases are 4:3. Each one has a faint woven texture and a soft highlight towards the top left. Photographs are cropped to their print and sit inside a white mat.
 
 ## Components
 
+### Wall Label
+The museum label that sits beside every work, and the system's voice for facts.
+- **Structure:** title (Title, 700, 16px), year line (graphite), a definition list ("Medium", "Dimensions") with a 7.5em key column (6.6em beside a canvas), keys in label grey and values with tabular numbers, a short text in graphite, then links in 600 with an underline that thickens to 2px on hover.
+- **Measure:** 14px, line-height 1.5, max 34ch. The opening-wall facts reuse the same list at 16px with a 7em key column.
+- **Motion:** the lines fade up 7px, one after another (0.7s, 75ms apart, after a 120ms delay) once 20% of the label is in view.
+
+### Canvas
+One work, one figure. A 4:3 square-cornered field in one canvas ground with the figure painted in Canvas Paint. A small uppercase unit can sit under the figure (11–13px, 0.12em, 78% opacity). It casts the hung-work shadow and carries a woven texture and highlight. It is decorative (`aria-hidden`), and the figure appears again in the label's "Dimensions" line. A canvas arrives hanging: lifted 12–14px and rotated -0.7° or 0.6° (alternating), then it settles over 1.25s on the hang ease, which overshoots slightly.
+
+### Print with Develop
+A matted silver-gelatin photograph. A white mat (clamp(14px, 2.2vw, 30px), or 10–18px for the smaller award print) holds the black-and-white image. A colour copy is stacked exactly over it at 0 opacity and develops in over 1.4s on hover or `:focus-within`. Prints take keyboard focus (`tabindex="0"`, outline offset 6px), so keyboard and touch visitors can develop them too. Each print has a wall label under it.
+
+### Red Dot
+A .62em circle in Sold-Dot Red, set inline just above the baseline before the words it qualifies ("Available 2027", "Now showing", "Last visit"). In the floor plan it is a 7px marker that walks through the rooms.
+
 ### Buttons
-Rectangular, ink-ruled and uppercase, like the label tabs on a drawing.
-- **Shape:** square corners (0px), 1.5px navy border.
-- **Top-bar button:** paper fill, 38px tall, 0 16px padding, 11px label at 0.16em tracking. Hover inverts to an ink fill with paper text (0.2s).
-- **Action button:** paper fill, 44–46px tall, 0 18px padding, 11.5–12px label at 0.12–0.14em tracking. Hover fills highlighter yellow, and the text and border turn fixed navy.
-- **Solid button:** navy fill with paper text, used for the first or primary action (the first hero nav link, Contact, modal submit, "Open the full portfolio"). On the Blueprint its hover goes to highlighter yellow.
-- **Trailing arrow:** a 13px inline SVG northeast arrow (stroke 1.7) that nudges translate(2px, -2px) on hover over 0.35s with the settle ease.
-- **Focus:** 2px drafting-blue outline, 3px offset.
+Wall vinyl. A plain rectangle with a 1px rule and no ornament.
+- **Shape:** square (0px), 1px Vinyl Black border, at least 44px tall, 0 20px padding, Small type at 600 with 0.01em tracking.
+- **Outline (default):** transparent, ink text. On hover it fills ink and the text turns wall white (0.3s, standard ease).
+- **Solid (primary):** ink fill with wall-white text, for the first action on a wall ("Walk the works", "Download the catalogue"). On hover it inverts to outline.
+- **Trailing icon:** 14px inline SVG, stroke 1.4. It nudges 3px forward on hover (0.4s), or 2px down for a download or scroll-down arrow.
+- **Focus:** 2px ink outline, 4px offset (global).
 
-### Chips
-- **Purpose chip:** transparent, 1.5px currentColor border, 5px 10px padding, 10.5px label at 0.16em tracking, no wrapping. Solid for an issued set, dashed for one still in drafting.
-- **Tag chip:** 1px rule-blue border, 2px 8px padding, 10.5px mono, sentence case. Tags wrap with a 6px gap.
-- **Status pill:** 1.5px border, 5px 12px padding. "Published" is a highlighter fill with a navy border. "Under review" is a dashed stamp-red border with red text.
+### Keypad Tour Row (audio guide)
+The landing page's chooser, styled as a gallery audio-guide keypad.
+- **Panel:** a head with "Audio guide" (12px, 600, uppercase) and "Press 1 – 5" in the label voice, over a 1px ink rule. Five ruled rows follow, separated by hairlines.
+- **Row:** a three-column grid (48px key, text, arrow) with a 24px gap. The tour name is Tour title type, the audience is Small in label grey, and the arrow is an 18px stroke arrow that moves 4px forward and darkens on hover or focus (0.45s).
+- **Key:** a 48px square with a 1px ink border, a wall-white face and a 22px numeral (500, tabular). At rest it stands 2px proud of its base. Hover and focus fill it with ink. Pressing it sinks it flush (0.12s), and the page navigates 340ms later. The number keys 1–5 press the matching key from anywhere on the page. With reduced motion, navigation is immediate.
+- **Now playing:** on hover or focus, the chosen tour's wall label (red dot, "Tour n · name", one line of description) slides up above the panel (0.45s fade, 0.6s rise). It is hidden at 760px and below.
+- **Last visit:** the previous choice, stored in `localStorage` under `dk-persona`, carries a dot and a "Last visit" label.
 
-### Cards / Containers
-- **Figure card:** square, paper fill, 1.5px ink border, 20px padding, 14px internal gap. The header strip is "Fig. 0n" in blue on the left with a subject on the right, ruled with a 1px rule-blue line. It holds a title-scale heading, body text, a small drawn diagram, tags, and an action button at the bottom.
-- **Ruled lists** stand in for boxes elsewhere. Revision rows (76px number column, title, status pill) and the planned-for table both use 1px rule-blue dividers under a 1.5px ink top rule.
+### Floor-Plan Minimap
+The recruiter page's navigation: the show drawn as a plan.
+- **Rooms:** five boxes in a row (Works, Chronology, Writings, Materials, Exit). Each is 16px tall with a 1px rule border, and neighbours share walls (-1px overlap). Widths are weighted by the size of each room (2.6 / 1.5 / 1.5 / 1.1 / 1.15). Gaps in the end walls mark the entrance and the exit.
+- **Labels:** room numerals under each box (11px, 600, 0.06em, uppercase, label grey), with the full room name for screen readers.
+- **States:** hover darkens the label and fills the box with Shadowed Wall. The current room (`aria-current="location"`) has an ink label and a label-grey border.
+- **Dot:** the 7px red dot moves through the plan in proportion to scroll position, including through the horizontal walk.
+- **Mobile (≤1023px):** a fixed 60px rail along the bottom with a hairline top edge, max 420px wide, safe-area aware.
 
-### Inputs / Fields
-- **Style:** paper fill, 1.5px rule-blue border, square, 9px 12px padding, 12px mono. The label above is 10px uppercase drafting blue at 0.14em tracking.
-- **Focus:** the border turns navy ink. (The current build also adds a blue offset shadow; see Elevation.)
+### Horizontal Walk
+Room I on a desktop: the visitor stays put while the wall slides past. The section is as tall as the viewport plus the track's overflow. Inside it, a sticky frame of 100svh holds the room title, the track and a 1px progress line that fills with ink from the left. The track's position is eased towards the scroll position (factor 0.16 per frame) while pinned, and snaps into place otherwise. Focusing a link on a work that is out of view moves straight to it. Works are revealed by their position on the wall, not by intersection. On narrow screens, short screens and with reduced motion, the room is a vertical hang with 72–112px between works.
 
-### Navigation
-- **Top bar:** a flex row, 11px uppercase at 0.16em tracking in drafting blue, with bold or emphasized parts in navy. On the left is the mark: a 34px square monogram box ("DK", Archivo 800 at 15px, 1.5px ink border) on gateway and drafting pages, or the spinning wireframe cube and "Sheet 01 / Devantaris" on the Blueprint. On the right are the theme toggle, Resume, and on the Blueprint also Views and Contact.
-- **Footer links:** uppercase mono at 72% opacity. On hover they go to full opacity and a 1px drafting-blue underline draws in from the left (0.3s).
-- **Scroll rail (Blueprint):** a 140px vertical hairline on the right edge that fills with ink as the page scrolls, labeled "0n / 06" in vertical text.
+### Spotlight
+A fixed, pointer-following radial light (560 × 460px, white from 55% down to 0, `mix-blend-mode: soft-light`). On the landing page it sits behind the content and follows the pointer with easing. On the recruiter page it sits above the works and below the chrome (z 20), and fades in to 0.9 on the first pointer move. It is absent on touch devices and with reduced motion.
 
-### Title Block (signature)
-A drawing title block holds the page's metadata. It has a 1.5px ink frame on a paper fill, with uppercase 10.5px rows. Each row has a fixed 96–98px field-name column in drafting blue, separated by a vertical hairline, and a value column in ink. Typical fields are Role, Focus, Stack, Status on the Blueprint, and Project, Drawn by, Sheet, Issued, Rev on the gateway. A "big" row can set its value in Archivo 800 at 22px (the Rev code). On mobile it drops rows after the fourth.
+### Top Bar
+The mark ("Devansh Kumar", 700, 14–15px) on the left and plain text links on the right (Small): Catalogue (PDF), Contact, and on the recruiter page All views. Links underline on hover. On the recruiter page the bar is fixed at 64px on a wall-white background and gains the bar-edge hairline when the page scrolls. Below 1024px it scrolls away with the page.
 
-### Stamp (signature)
-A rubber stamp: a 3px stamp-red border with red Archivo 800 lettering at 22–26px, wide tracking, uppercase, rotated -9 degrees (-8 degrees on the drafting plate). It takes a paper fill so it knocks out whatever is beneath it. On light paper in the gateway it uses multiply blending instead, so it reads as ink. It lands with a **thump**: from scale 1.8–1.9 at -15 degrees to scale 1 at its resting tilt, in 0.30–0.32s on the settle ease, reaching full opacity at 60%. The Blueprint hero version falls harder (scale 3.4, -32 degrees, 0.32s power4.in) and shakes the page 6px five times. A stamp marks a completed state ("Verified", "Issued", "In drafting"). It is never decoration.
-
-### Issue Register Row (signature)
-A full-width row in a ruled list (1.5px ink top rule, then an ink hairline at 55% opacity under each row). It has four columns: a 160px purpose chip, the name in Title Row type with a blue mono role line under it, a description (max 46ch), and a 160px state column. The row is clamp(64px, 8.2vh, 80px) tall. On hover or focus a highlighter band sweeps left to right across the whole row (background-size 0% to 100%, 0.5s settle ease), the text turns fixed navy, and the row indents 14px. A live state is a solid ink tab, 40px tall. A drafting state is blue text with a dashed underline. A small "Your last visit" tag marks the returning visitor's previous choice. Choosing a row stamps it "Issued" and navigates about 380ms later. With reduced motion it navigates immediately.
-
-### Dimension Line
-A 1px drafting-blue line with 13px end ticks. Its uppercase 10.5px label sits on a paper knockout, for example "06 sheets · 1 engineer · rev 2026.D" above the hero name. It extends from the left (scaleX, 1.1s) when the hero is drawn.
-
-### Drafting Plate
-An SVG drawing of the sheet partway through: an inner border and title block drawn with stroke-dashoffset, a dashed construction outline, a partly shaded isometric block, a yellow pen nib, a "— TBD —" dimension, and an "In drafting" stamp. Lines draw in order (0.15s, 0.45s, 0.75s, 1.05s, 1.35s delays, 1.1s each). The faces fade in at 1.5s and the stamp thumps at 1.9s.
+### Lights On
+On first load a near-black veil lifts off the page in about a second, with a brief flicker as the banks of lights come on. Content stays readable underneath. The recruiter page plays it once per session.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put every surface on the sheet furniture: the 20px and 100px grid, the 1px frame inset 10px, and the 1–6 / A–F zone rulers (hidden below 760px).
-- **Do** number surfaces as sheets in a set ("Sheet 0n / 06", "Sheet 00 · Issue register") and sign them with the current revision (Rev 2026.D).
-- **Do** set display and title text in Archivo 800, condensed to wdth 62–75, uppercase, with line-height between 0.8 and 0.95.
-- **Do** highlight at most one key word per heading with the highlighter band (yellow linear-gradient at 0 88%, sized 100% × 55–62%) and fixed navy #14213d text.
-- **Do** give anything that sits over the grid a paper fill so it masks the grid lines.
-- **Do** use dashed lines for provisional or in-drafting states and solid lines for issued ones.
-- **Do** honor both themes through the shared custom properties (--bg, --ink, --blue, --ln, --lm, --l2, --hi, --st) and read and write `dk-theme` in `localStorage` before first paint.
-- **Do** wrap entrance and draw-in animations in `prefers-reduced-motion: no-preference`, and navigate without the stamp when motion is reduced.
-- **Do** draw arrows and pictograms as inline SVG strokes (13px, stroke 1.7, currentColor).
+- **Do** place every block on the 12-column grid with the shared margin (clamp(24px, 5.6vw, 104px)) and gutter (clamp(16px, 2vw, 28px)), and make nested grids reuse the gutter so their lines fall on page columns.
+- **Do** space on the 8-point scale (8 / 16 / 24 / 32 / 48 / 72 / 112 / 168px), and give rooms 168px of empty wall between them.
+- **Do** present a project as a canvas plus a wall label: one real figure on the canvas, and the facts (title, year, Medium, Dimensions, short text, links) on the label.
+- **Do** present photographs as matted silver prints that develop to colour on hover and focus, and make them focusable.
+- **Do** keep the red dot for availability, the current or now-playing item, and the visitor's position.
+- **Do** use Vinyl Black for the 1px rule that opens a list and 14% hairlines between rows.
+- **Do** use the standard ease (cubic-bezier(.2, .7, .1, 1)) for state changes, and the hang ease (cubic-bezier(.34, 1.36, .5, 1)) only for canvases settling.
+- **Do** make every piece of motion optional: the page must read completely with `prefers-reduced-motion: reduce` and without JavaScript.
 
 ### Don't:
-- **Don't** round corners. Every box, button, chip and field is square (0px).
-- **Don't** add drop or offset shadows on new surfaces. Depth is drawn with rulings and dashes.
-- **Don't** put the theme ink (`var(--ink)`) on highlighter yellow. Use #14213d.
-- **Don't** use yellow or red as a section or card background. They are spot inks for swipes, hovers, stamps and warnings.
-- **Don't** stamp anything that has not reached a state. The stamp is reserved for Verified, Issued or In drafting.
-- **Don't** introduce a third typeface or set Archivo in lowercase or a light weight.
-- **Don't** add a heading label that is not a real sheet number or purpose code above a headline.
+- **Don't** put content in cards, panels or bordered boxes. Group with the grid, a 1px rule and space.
+- **Don't** give anything but a canvas or a print a shadow.
+- **Don't** use red as text, a fill, a border or a link colour, and don't add a second accent.
+- **Don't** introduce a second typeface. Hanken Grotesk carries display, body and labels.
+- **Don't** set text lighter than Label Grey (#6b6b68).
+- **Don't** round corners. The only circles are the dots.
+- **Don't** use the canvas grounds outside a canvas.
+
+## Archived system: Blueprint (served at /blueprint/)
+
+The previous world, kept as a "previous exhibition" and served from `public/blueprint.html` at /blueprint/. It is frozen. New surfaces must not draw from it. The Blueprint gateway (issue register) and drafting pages are retired along with their components (Issue Register Row, purpose chips, Drafting Plate).
+
+**North Star: "The Issued Drawing Set."** Each section is a sheet from an engineer's drawing set on warm blueprint paper under a blue grid of 20px and 100px squares. The sheet has a 1px rule-blue frame inset 10px from the viewport, zone rulers (1–6 across the top, A–F down the side) and a title block with a revision code. Navy ink rules the structure and drafting blue annotates. Highlighter yellow and stamp red are spot inks: a swipe behind a key word, and a rubber stamp for a verified state. A night theme turns the sheet into a cyanotype. It is stored in `localStorage` under `dk-theme`.
+
+### Tokens
+```yaml
+colors:            # light / night, via --bg --ink --blue --ln --lm --l2 --hi --st
+  paper: "#f1ede2"           # night-paper: "#0b2a73"
+  ink: "#14213d"             # night-ink:   "#f3f6ff"
+  drafting-blue: "#2748c9"   # night-blue:  "#9db9ff"
+  highlighter: "#ffd60a"     # same in both themes; text on it is always #14213d
+  stamp-red: "#d7263d"       # night-stamp: "#ff6b7d"
+  grid-minor: "rgba(39,72,201,.1)"   # night: rgba(157,185,255,.1)
+  grid-major: "rgba(39,72,201,.2)"   # night: rgba(157,185,255,.2)
+  rule: "rgba(39,72,201,.5)"         # night: rgba(157,185,255,.55)
+  iso-top: "#fbf9f2"   # night: "#3a5fc9"
+  iso-left: "#d9dff5"  # night: "#2849a6"
+  iso-right: "#aebbe8" # night: "#1a3680"
+typography:
+  display:  { fontFamily: "Archivo, 'Arial Narrow', Impact, sans-serif", fontSize: "clamp(66px, min(20vw, 31vh), 310px)", fontWeight: 800, lineHeight: 0.8, fontVariation: "'wdth' 62" }
+  headline: { fontFamily: "Archivo", fontSize: "clamp(52px, 10.5vw, 160px)", fontWeight: 800, lineHeight: 0.84, fontVariation: "'wdth' 62" }
+  title:    { fontFamily: "Archivo", fontSize: "clamp(28px, 4.2vw, 56px)", fontWeight: 800, lineHeight: 0.88, fontVariation: "'wdth' 62" }
+  figure:   { fontFamily: "Archivo", fontSize: "40px", fontWeight: 800, lineHeight: 1, fontVariation: "'wdth' 75" }
+  stamp:    { fontFamily: "Archivo, Impact, sans-serif", fontSize: "22px", fontWeight: 800, letterSpacing: "0.1em", fontVariation: "'wdth' 75" }
+  body:     { fontFamily: "'DM Mono', ui-monospace, Menlo, monospace", fontSize: "13px", fontWeight: 400, lineHeight: 1.5 }
+  label:    { fontFamily: "'DM Mono'", fontSize: "11px", fontWeight: 400, letterSpacing: "0.16em" }   # label-sm 10.5px/500/0.14em
+  ruler:    { fontFamily: "'DM Mono'", fontSize: "9px", letterSpacing: "0.1em" }
+rounded: { square: "0px" }
+spacing: { frame-inset: "10px", grid-minor: "20px", grid-major: "100px", page-gutter: "clamp(26px, 4vw, 56px)", sheet-gutter: "clamp(26px, 5vw, 72px)", sheet-block: "clamp(80px, 14vh, 150px)", card-pad: "20px", gaps: "6 / 8 / 10 / 14px" }
+```
+
+### Components still served
+- **Buttons:** square, 1.5px navy border, uppercase mono label. The top-bar button (38px) inverts to ink on hover. The action button (44–46px) fills highlighter yellow with fixed navy text. The solid button is filled navy. Focus is a 2px drafting-blue outline at a 3px offset.
+- **Figure card:** square, paper fill, 1.5px ink border, 20px padding. A "Fig. 0n" header strip sits over a 1px rule-blue line.
+- **Title block:** a 1.5px ink frame on paper with 10.5px uppercase rows. The 98px field-name column is drafting blue, separated by 1px rule-blue hairlines.
+- **Stamp:** a 3px stamp-red border, Archivo 800 at 22px, rotated -9°, on a paper knockout. It thumps in from scale 3.4 at -32° (320ms, power4.in) and shakes the page 6px five times.
+- **Tags and status pills:** tags have a 1px rule-blue border and 2px 8px padding. "Published" is a highlighter fill with a navy border. "Under review" has a dashed stamp-red border.
+- **Dimension line, scroll rail, contact modal, timeline and GitHub heatmap.** The heatmap borrows GitHub's green scale for that one chart only.
+
+### Rules it kept
+Square corners only. Depth is drawn with line weight (1.5px ink over 1px blue) rather than with shadows. Dashed lines mean pending and solid lines mean issued. Yellow and red are spot inks, never backgrounds. Archivo is set only at 800, condensed and uppercase, and DM Mono carries every other word. Text on highlighter yellow is always #14213d. The shared mobile breakpoint is 760px, with compaction at 540, 440 and 400px.

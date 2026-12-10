@@ -37,16 +37,6 @@
       "source": "/stderr/:path*",
       "destination": "/",
       "permanent": true
-    },
-    {
-      "source": "/blueprint",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/blueprint/:path*",
-      "destination": "/",
-      "permanent": true
     }
   ]
 }

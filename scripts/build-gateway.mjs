@@ -28,10 +28,8 @@ const esc = (v) =>
   String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pad = (i) => String(i).padStart(2, '0');
 const site = profile.siteUrl.replace(/\/$/, '');
-const arrow =
-  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5.5 3.5h7v7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
 
-const live = personas.find((p) => p.design === 'blueprint') ?? personas.find((p) => p.status === 'live');
+const live = personas.find((p) => p.id === 'recruiter') ?? personas.find((p) => p.status === 'live');
 if (!live) throw new Error('build-gateway: no persona has status "live"');
 const href = (p) => `${p.id}/`;
 
@@ -50,26 +48,26 @@ const meta = [
   '',
 ].join('\n');
 
+const goArrow =
+  '<svg class="tour-go" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 const doors = personas
-  .map((p) => {
-    const isLive = p.status === 'live';
-    const state = isLive ? `Open the set ${arrow}` : 'In drafting';
+  .map((p, i) => {
+    const key = String(i + 1);
+    const href = `${p.id}/`;
     return [
-      `    <li><a class="door ${isLive ? 'is-live' : 'is-soon'}" href="${esc(href(p))}" data-id="${esc(p.id)}">`,
-      `      <span class="purpose">${esc(p.purpose)}</span>`,
-      `      <span class="who"><strong>${esc(p.label)}</strong><em>${esc(p.who)}<span class="lastv">Your last visit</span></em></span>`,
-      `      <span class="what">${esc(p.what)}</span>`,
-      `      <span class="state">${state}</span>`,
-      `      <span class="stampfx" aria-hidden="true">Issued</span>`,
-      `    </a></li>`,
+      `        <li><a class="tour" href="${esc(href)}" data-id="${esc(p.id)}" data-key="${key}" data-name="${esc(p.label)}" data-what="${esc(`${p.world ?? ''}. ${p.what}`)}" aria-keyshortcuts="${key}">`,
+      `          <span class="key" aria-hidden="true">${key}</span>`,
+      `          <span><span class="tour-name">${esc(p.label)}<span class="last">Last visit</span></span><span class="tour-who">${p.id === 'recruiter' ? '<span class="dot" title="Available 2027"></span> ' : ''}${esc(p.who)}</span></span>`,
+      `          ${goArrow}`,
+      `        </a></li>`,
     ].join('\n');
   })
   .join('\n') + '\n';
 
 const liveCount = personas.filter((p) => p.status === 'live').length;
-const drafting = personas.length - liveCount;
-const status = `    <div><dt>Issued</dt><dd>${drafting ? `${liveCount} of ${personas.length} sets · ${drafting} in drafting` : `All ${personas.length} sets issued`}</dd></div>\n`;
-const skip = `    <a href="${esc(href(live))}">Skip straight to the full portfolio</a>\n`;
+const status = `    <p class="floor-l label"><span class="dot"></span>Now showing · ${liveCount} tour${liveCount === 1 ? '' : 's'}, one body of work</p>\n`;
+const skip = `    <p class="floor-r">Previous exhibition: <a href="blueprint/">Blueprint (2026)</a></p>\n`;
+const contact = `      <a href="mailto:${esc(profile.email)}">Contact</a>\n`;
 
 const replaceRegion = (html, name, body) => {
   const re = new RegExp(`(<!-- gen:${name} -->\\n)[\\s\\S]*?([ \\t]*<!-- /gen:${name} -->)`);
@@ -80,7 +78,7 @@ const replaceRegion = (html, name, body) => {
 const outputs = new Map();
 const gatewayPath = join(root, 'public', 'gateway.html');
 let gateway = readFileSync(gatewayPath, 'utf8');
-for (const [name, body] of Object.entries({ meta, status, doors, skip })) gateway = replaceRegion(gateway, name, body);
+for (const [name, body] of Object.entries({ meta, status, doors, skip, contact })) gateway = replaceRegion(gateway, name, body);
 outputs.set(gatewayPath, gateway);
 
 // ── "in drafting" pages ──────────────────────────────────────────────────────

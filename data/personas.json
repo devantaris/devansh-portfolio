@@ -6,7 +6,8 @@
     "who": "Recruiter · hiring manager",
     "what": "Resume, experience, shipped systems and how to reach me.",
     "status": "live",
-    "design": "blueprint"
+    "design": "gallery",
+    "world": "Gallery: the full portfolio as a solo show"
   },
   {
     "id": "engineer",
@@ -23,7 +24,8 @@
       "Guided code walkthroughs linked straight into the repositories",
       "Notes on the stack and tooling I reach for, and why"
     ],
-    "design": "engineer"
+    "design": "engineer",
+    "world": "Transit map: systems as metro lines"
   },
   {
     "id": "student",
@@ -40,7 +42,8 @@
       "The DSA, systems and ML resources I actually used",
       "Answers to the questions juniors ask me most"
     ],
-    "design": "student"
+    "design": "student",
+    "world": "Game overworld: the path, level by level"
   },
   {
     "id": "client",
@@ -57,7 +60,8 @@
       "Past work written up as short case studies",
       "A short brief form to get a project started"
     ],
-    "design": "client"
+    "design": "client",
+    "world": "Assembly manual: how a build goes"
   },
   {
     "id": "explore",
@@ -73,6 +77,7 @@
       "Experiments in motion and generative drawing",
       "The story behind the blueprint design of this site"
     ],
-    "design": "explore"
+    "design": "explore",
+    "world": "Cosmos: projects as worlds in orbit"
   }
 ]

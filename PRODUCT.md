@@ -6,8 +6,9 @@ Personal portfolio of **Devansh Kumar**: B.Tech CSE at Bennett University (2028)
 
 | Route | Surface | Mode |
 |---|---|---|
-| `/` | **Visitor gateway**: "Who's visiting?" issue register with five doors | Persuade |
-| `/recruiter/` | **Blueprint**: the full portfolio (work, code activity, research, path, contact) | Experience |
+| `/` | **Exhibition entrance**: title wall + audio-guide keypad with five tours (Gallery world) | Persuade |
+| `/recruiter/` | **Gallery**: the full portfolio as a solo exhibition (works, chronology, writings, materials, catalogue) | Experience |
+| `/blueprint/` | **Blueprint** (archived previous design, linked as "Previous exhibition") | Experience |
 | `/engineer/` | **Transit map**: systems as metro lines, requests as trains, a LedgerSwitch failover replay | Experience |
 | `/student/` | **Game overworld**: the path from school to shipped systems as playable levels | Experience |
 | `/client/` | **Assembly manual**: services as parts, process as build steps, brief form | Persuade |
@@ -16,7 +17,7 @@ Personal portfolio of **Devansh Kumar**: B.Tech CSE at Bennett University (2028)
 
 ## Audiences
 
-1. **Recruiter / hiring manager**: needs proof of shipped work, experience, resume and contact, fast (the Blueprint).
+1. **Recruiter / hiring manager**: needs proof of shipped work, experience, resume and contact, fast (the Gallery).
 2. **Engineer / developer**: wants architecture, trade-offs and code (transit map).
 3. **Fellow student / junior**: wants the path, resources and lessons (overworld).
 4. **Client (freelance)**: wants scope, process and a way to start a project (assembly manual).
@@ -29,4 +30,4 @@ Personal portfolio of **Devansh Kumar**: B.Tech CSE at Bennett University (2028)
 - Content truth: `data/*.json` (profile, projects, experience, publications, certifications, skills, personas). The HTML is generated from it (`npm run blueprint`, `npm run gateway`).
 - Claims must be verifiable from the resume site, repos or publications; team projects are credited as such.
 - Static output only. Hosts: Vercel at devansh.qzz.io (root) and GitHub Pages at `devantaris.github.io/devansh-portfolio/` (sub-path), so in-site links stay relative.
-- Visual system: see `DESIGN.md` (the Blueprint engineering-drawing world).
+- Visual system: the Gallery world (landing + recruiter) uses `public/assets/gallery.css`; its contract is `.planning/surfaces/gallery.md`. `DESIGN.md` documents the design systems. Each other view has its own world (see `.planning/surfaces/`).
