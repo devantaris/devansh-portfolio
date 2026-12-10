@@ -14,7 +14,9 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_BASE_PATH: basePath,
     NEXT_PUBLIC_SITE_URL: isGithubPages
       ? 'https://devantaris.github.io/devansh-portfolio'
-      : 'http://localhost:3000',
+      : process.env.NODE_ENV === 'production'
+        ? 'https://devansh.qzz.io'
+        : 'http://localhost:3000',
   },
   images: {
     // Static export requires unoptimized images (no Next.js image server)

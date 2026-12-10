@@ -1,15 +1,15 @@
 {
   "name": "Devansh Kumar",
-  "role": "Software Engineer. Builder.",
+  "role": "Backend Engineer. Applied ML.",
   "title": "Devansh Kumar",
-  "description": "Architecting systems that think. From ML-driven fraud models and real-time P2P learning platforms to immersive custom graphics wrappers.",
-  "tagline": "B.Tech CSE at Bennett University (CGPA 8.75) with production systems experience. First-author researcher on staged uncertainty-aware fraud decisioning (284K+ transactions, 100% DECLINE precision). IEEE Student Branch Chairperson leading 100+ engineers.",
-  "heroMeta": "Python · FastAPI · PostgreSQL · Docker · Next.js",
-  "heroStatus": "Open to Opportunities",
+  "description": "Backend engineer and applied-ML researcher. Fraud decision engines, payment ledgers, legal RAG and secure data pipelines — built with Python, Java, FastAPI, Spring Boot and PostgreSQL.",
+  "tagline": "B.Tech CSE at Bennett University (CGPA 8.75) building backend, distributed-systems and applied ML/LLM software. Co-author of an IEEE InterSys 2026 paper; first author of a fraud-decisioning paper under review at IEEE Access. Former IEEE Student Branch Chairperson.",
+  "heroMeta": "Python · Java · FastAPI · Spring Boot · PostgreSQL · Redis",
+  "heroStatus": "Open to SWE Roles & Internships · 2027",
   "portraitCardMeta": "BENNETT UNIV // CGPA 8.75",
   "email": "work.devanshkumar@gmail.com",
   "phone": "+91 7007484933",
-  "siteUrl": "https://devantaris.github.io/devansh-portfolio",
+  "siteUrl": "https://devansh.qzz.io",
   "resumeSite": "https://devantaris.github.io",
   "resumePdf": "/resume.pdf",
   "socials": {
@@ -25,8 +25,8 @@
       "Architecting",
       "structural bounds."
     ],
-    "shortBio": "B.Tech Computer Science student at Bennett University (CGPA 8.75/10.0). Architecting high-throughput backend services, cryptographic pipelines, and uncertainty-aware ML frameworks.",
-    "longBio": "I design computational tools for complex operations. As former Chairperson of the IEEE Student Branch at Bennett University (Sep 2025 – Aug 2026), I led a 100+ member vertical structure to construct software products, secure sponsorships (₹1.48L+), and spearhead international events like the Global AI Summit 2.0 (3,000–4,000+ attendees) and Triverse 3.0. First-author of a research manuscript on staged uncertainty-aware fraud decisioning targeting IEEE TDSC.",
+    "shortBio": "B.Tech Computer Science student at Bennett University (CGPA 8.75/10.0) specialising in backend engineering, distributed systems and applied ML/LLM pipelines: fraud decisioning, payment ledgers, legal RAG and cryptographic pipelines.",
+    "longBio": "I design software that knows its limits. My fraud engine MARI abstains when evidence is thin (paper under review at IEEE Access); LedgerSwitch routes payments across PSPs without ever double-charging; LegalIQ grounds every legal answer in a cited source. I co-authored an IEEE InterSys 2026 paper on pose-estimation gait analysis and a published book, Simply Universe. As Chairperson of the IEEE Student Branch at Bennett University (Sep 2025 – Aug 2026) I led 100+ members, secured ₹1.48L+ in sponsorships, and organised Global AI Summit 2.0 (3,000–4,000+ attendees) and Triverse 3.0.",
     "values": [
       {
         "title": "SYSTEMS OVER PREDICTIONS",
@@ -46,62 +46,63 @@
       }
     ],
     "productionNodes": [
-      "Risk Engines",
-      "Desktop Micro-wrappers",
-      "Credit Economies",
-      "Secure Auth Matrices",
-      "FastAPI REST Architectures",
-      "60fps Mobile Clients",
-      "Calibrated ML Booststraps"
+      "Fraud Decision Engines",
+      "Payment Switches & Ledgers",
+      "Legal RAG Systems",
+      "Reward-Aligned LLMs",
+      "Cryptographic Pipelines",
+      "FastAPI & Spring Boot Services",
+      "Cross-Platform Mobile Apps"
     ]
   },
   "githubStats": {
+    "note": "Repository counts and language shares by primary language of public repos, Dec 2026.",
     "totals": [
       {
         "label": "PUBLIC REPOSITORIES",
-        "value": "18"
+        "value": "28"
       },
       {
         "label": "ANNUAL CONTRIBUTIONS",
-        "value": "370+"
+        "value": "850+"
       },
       {
         "label": "YEARS ACTIVE",
         "value": "2+"
       },
       {
-        "label": "RESEARCH CITATIONS",
-        "value": "15+"
+        "label": "PUBLICATIONS",
+        "value": "2"
       }
     ],
     "languages": [
       {
-        "name": "TYPESCRIPT",
-        "pct": 39
-      },
-      {
-        "name": "C++",
-        "pct": 17
-      },
-      {
         "name": "PYTHON",
-        "pct": 11
+        "pct": 33
+      },
+      {
+        "name": "TYPESCRIPT",
+        "pct": 22
       },
       {
         "name": "DART",
         "pct": 11
       },
       {
-        "name": "HTML",
+        "name": "C++",
         "pct": 11
       },
       {
-        "name": "JAVASCRIPT",
-        "pct": 6
+        "name": "JAVA",
+        "pct": 8
       },
       {
-        "name": "JAVA",
-        "pct": 5
+        "name": "JAVASCRIPT",
+        "pct": 8
+      },
+      {
+        "name": "HTML",
+        "pct": 7
       }
     ]
   },
@@ -112,11 +113,11 @@
     },
     {
       "label": "Focus",
-      "value": "High-Throughput APIs · Distributed Systems"
+      "value": "Distributed Systems · Fintech · LLM / RAG"
     },
     {
       "label": "Stack",
-      "value": "Python · FastAPI · PostgreSQL · Docker · Redis"
+      "value": "Python · Java · FastAPI · Spring Boot · PostgreSQL · Redis"
     },
     {
       "label": "Education",
@@ -124,7 +125,7 @@
     },
     {
       "label": "Built",
-      "value": "Fraud Engines · AI Platforms · Secure APIs"
+      "value": "Fraud Engines · Payment Ledgers · Legal RAG · Secure Pipelines"
     },
     {
       "label": "Leadership",
@@ -132,7 +133,7 @@
     },
     {
       "label": "Status",
-      "value": "Open to Software Roles & Internships · 2026"
+      "value": "Open to SWE Roles & Internships · 2027"
     }
   ],
   "contactLinks": [
