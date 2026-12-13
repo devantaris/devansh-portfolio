@@ -179,7 +179,7 @@ components:
 
 **Creative North Star: "The Solo Exhibition"**
 
-The site is a one-person show in a white-walled gallery. The landing page is the entrance wall: the name set large, a short statement, and an audio-guide keypad for choosing a tour. The recruiter portfolio is the show itself, walked room by room: an opening wall with a matted portrait, Room I (works), Room II (chronology), Room III (writings and certificates), Room IV (materials) and an exit with the catalogue and contact. Each project hangs as a monochrome canvas with one real number painted on it, and a museum wall label beside it carries the facts. Photographs are matted silver prints that take on colour when you hover over them or focus them.
+The site uses the bright off-white gallery aesthetic for the landing page (`/`) and recruiter view (`/recruiter/`). The landing page presents the name, SDE & Applied ML positioning, and a 5-view keypad (`Choose a view`). The recruiter portfolio is structured as six clearly segmented sections separated by full-width rules and alternating wall tones (`#f7f7f5` and `#efefec`): Overview (portrait + bio + facts + quick links), `01` Selected Work (horizontal walk + More Projects), `02` Experience (timeline + consolidated IEEE photo strip), `03` Papers & Publications, `04` Certifications, `05` Technical Stack, and `06` Contact. Each flagship project hangs as a monochrome canvas with one real metric painted on it beside a crisp facts label. Photographs are matted silver prints that develop to colour on hover or focus.
 
 The room does nearly all the work. The wall is a cool off-white, the lettering is near-black vinyl in a single grotesk, set small and exact, and there is a lot of empty wall. Only hung works sit off the wall: canvases and prints cast a soft gallery shadow, lit from the upper left. Everything else is flat. Text, lists and chrome are lettered straight onto the wall, and blocks are grouped by the 12-column grid, a single 1px rule and space, never by boxes. The one colour outside the paintings is the red "sold" dot. It marks availability and where you are in the floor plan.
 
@@ -208,7 +208,7 @@ A colourless room: wall white, vinyl black and two greys, with six deep canvas g
 - **Graphite** (#474745): Secondary reading text: statements, the subtitle, wall-label year, meta and body, list venues, room numbers ("Room I —").
 - **Label Grey** (#6b6b68): Metadata keys, the small uppercase label voice, tour audiences, floor-plan room numbers. At 5.2:1 on the wall it is the lightest colour text may take.
 - **Gallery White** (#f7f7f5): The wall: page background, top bar, keypad keys, the theme colour.
-- **Shadowed Wall** (#efefec): The hover fill of a floor-plan room.
+- **Shadowed Wall** (#efefec): Alternating section background for `02` Experience, `04` Certifications, and `06` Contact (and subtle surface shift).
 - **Hairline / Rule** (ink at 14% and 28% alpha): Hairlines are list dividers, the scrolled bar edge and the walk progress line. Rules are year dividers, floor-plan room walls and the scrollbar.
 - **Print Mat** (#ffffff): The mat around every photograph.
 
@@ -251,10 +251,10 @@ One ground per work, used only as the field of a canvas: **Navy** (#1d2742), **O
 
 ## Layout
 
-Every block sits on one **12-column grid**, with fluid side margins of clamp(24px, 5.6vw, 104px) and a gutter of clamp(16px, 2vw, 28px). Nested grids (the 9-column vitrine and collection lists, the 8-column chronology entry) repeat the same gutter, so their lines fall on the page's columns. Spacing follows an 8-point scale (8 / 16 / 24 / 32 / 48 / 72 / 112 / 168px). Rooms are separated by 168px of wall, and sections within a room by 72–112px.
+Every block sits on one **12-column grid**, with fluid side margins of clamp(24px, 5.6vw, 104px) and a gutter of clamp(16px, 2vw, 28px). Nested grids repeat the same gutter, so their lines fall on the page's columns. Spacing follows an 8-point scale (8 / 16 / 24 / 32 / 48 / 72 / 112 / 168px). Sections on the recruiter view are separated by a full-width 1px rule (`--line-2`), alternating `#f7f7f5` / `#efefec` grounds, and 72px vertical padding (`--s6`), with 112px (`--s7`) on larger breaks.
 
 - **Entrance wall (landing):** one 100svh viewport in three rows: the top bar, the wall and the floor line. The title takes columns 1–7 at the top left. The statement takes columns 1–4, sitting on the bottom of the wall. The audio guide takes columns 8–12 and is aligned to the bottom. The rest stays empty.
-- **Opening wall (recruiter):** the portrait print takes columns 1–5 (1–4 on wide screens). The name and statement take columns 7–12 at the print's top edge, and the facts and actions sit at its bottom edge. A fixed 64px top bar holds the mark (columns 1–3), the floor plan (columns 7–9) and the links (columns 9–12).
+- **Overview (recruiter):** the portrait print takes columns 1–4. The name and statement take columns 6–12 at the print's top edge, and the facts, actions and quick profile links sit at its bottom edge. A fixed 64px top bar holds the mark (columns 1–3), section links (`Work`, `Experience`, `Papers`, `Certs`, `Stack`, `Contact` in columns 4–8) and site links (columns 9–12).
 - **Works:** the canvas takes columns 1–6 and the wall label 8–11, aligned to the bottom. In the horizontal walk, the canvas is 5 columns wide, capped by viewport height at a 4:3 ratio. The label is 3 columns, and works are 2 columns plus 3 gutters apart.
 - **Ruled lists** (also in the collection, writings, certificates, materials): a 3-column head on the left and a 9-column list on the right.
 - **Chronology:** the year numeral takes columns 1–4 and stays sticky, with entries in columns 5–12. A print takes entry columns 6–8.
