@@ -20,17 +20,17 @@ colors:
   c-black: "#161616"
 typography:
   display:
-    fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
+    fontFamily: "'DS Quilter', 'Bodoni Moda', Georgia, serif"
     fontSize: "clamp(56px, min(8.6vw, 15.5vh), 132px)"
     fontWeight: 600
-    lineHeight: 0.9
-    letterSpacing: "-0.045em"
+    lineHeight: 0.96
+    letterSpacing: "-0.025em"
   display-opening:
-    fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
-    fontSize: "clamp(48px, 6.7vw, 96px)"
-    fontWeight: 500
-    lineHeight: 0.9
-    letterSpacing: "-0.04em"
+    fontFamily: "'DS Quilter', 'Bodoni Moda', Georgia, serif"
+    fontSize: "clamp(48px, 6.4vw, 92px)"
+    fontWeight: 600
+    lineHeight: 0.96
+    letterSpacing: "-0.025em"
   subtitle:
     fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
     fontSize: "clamp(30px, min(3.6vw, 6vh), 52px)"
@@ -38,18 +38,18 @@ typography:
     lineHeight: 1.06
     letterSpacing: "-0.028em"
   numeral:
-    fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
-    fontSize: "clamp(56px, 7vw, 96px)"
-    fontWeight: 300
+    fontFamily: "'DS Quilter', 'Bodoni Moda', Georgia, serif"
+    fontSize: "clamp(48px, 5.6vw, 76px)"
+    fontWeight: 500
     lineHeight: 1
-    letterSpacing: "-0.045em"
+    letterSpacing: "-0.02em"
     fontFeature: "'tnum' 1"
   headline:
-    fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
+    fontFamily: "'DS Quilter', 'Bodoni Moda', Georgia, serif"
     fontSize: "clamp(36px, 4.4vw, 60px)"
-    fontWeight: 500
+    fontWeight: 600
     lineHeight: 1.04
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.02em"
   canvas-figure:
     fontFamily: "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif"
     fontSize: "15cqi"

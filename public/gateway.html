@@ -14,10 +14,7 @@
 <meta property="og:image" content="https://devansh.qzz.io/images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /gen:meta -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&display=swap">
-<link rel="stylesheet" href="assets/gallery.css">
+<link rel="stylesheet" href="assets/gallery.css?v=dsq2">
 <style>
 /* Entrance wall: one viewport, two masses (title upper-left, guide lower-right), the rest is wall. */
 html, body { min-height: 100%; }
@@ -28,13 +25,13 @@ body { overflow-x: hidden; }
 .top { grid-row: 1; align-items: center; min-height: 64px; }
 .mark { grid-column: 1 / 7; font-weight: 700; font-size: 15px; letter-spacing: .005em; text-decoration: none; }
 .top-r { grid-column: 7 / 13; justify-self: end; display: flex; gap: var(--s4); font-size: var(--t-small); }
-.top-r a { text-decoration: none; color: var(--ink-2); }
+.top-r a { text-decoration: none; color: var(--ink-2); white-space: nowrap; }
 .top-r a:hover { color: var(--ink); text-decoration: underline; }
 
 /* the wall */
 .wall { grid-row: 2; grid-template-rows: auto 1fr; row-gap: var(--s5); padding-block: clamp(32px, 7vh, 96px) 0; }
 .title { grid-column: 1 / 8; grid-row: 1; }
-h1 { margin: 0; font-weight: 600; font-size: clamp(56px, min(8.6vw, 15.5vh), 132px); line-height: .9; letter-spacing: -.045em; }
+h1 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(56px, min(8.6vw, 15.5vh), 132px); line-height: .96; letter-spacing: -.025em; }
 h1 span { display: block; }
 .sub { margin: clamp(14px, 2.2vh, 26px) 0 0; max-width: 13em; font-weight: 300; font-size: clamp(30px, min(3.6vw, 6vh), 52px); line-height: 1.06; letter-spacing: -.028em; color: var(--ink-2); text-wrap: balance; }
 .dates { margin: clamp(18px, 2.6vh, 30px) 0 0; }
@@ -102,7 +99,8 @@ h1 span { display: block; }
   .title, .statement, .guide { grid-column: 1 / 13; grid-row: auto; }
   h1 { font-size: clamp(56px, 17vw, 96px); }
   .now { display: none; }
-  .top-r { gap: var(--s3); }
+  .mark { grid-column: 1 / 6; font-size: 14px; }
+  .top-r { grid-column: 6 / 13; gap: 14px; font-size: 13px; }
   .floor-l, .floor-r { grid-column: 1 / 13; justify-self: start; }
   .floor-r { margin-top: var(--s2); }
 }

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "public/recruiter/index.html"
+        ],
+        "createdAt": "2026-12-13T20:29:12.840Z",
+        "reason": "Darkroom silver-print develops to colour over 1.4s on hover or focus-within"
+      }
+    ]
+  }
+}

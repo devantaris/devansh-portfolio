@@ -1,67 +1,379 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T00:00:00Z",
+  "generatedAt": "2026-12-13T21:18:11.572Z",
   "title": "Design System: Devansh Kumar — Gallery",
   "extensions": {
     "colorMeta": {
-      "dot": { "role": "primary", "displayName": "Sold-Dot Red", "canonical": "#d81e1e", "tonalRamp": ["oklch(15% 0.054 27.8)", "oklch(25% 0.108 27.8)", "oklch(35% 0.180 27.8)", "oklch(45% 0.217 27.8)", "oklch(58% 0.217 27.8)", "oklch(70% 0.217 27.8)", "oklch(82% 0.130 27.8)", "oklch(95% 0.054 27.8)"] },
-      "ink": { "role": "neutral", "displayName": "Vinyl Black", "canonical": "#121212", "tonalRamp": ["oklch(15% 0.001 89.9)", "oklch(25% 0.002 89.9)", "oklch(35% 0.003 89.9)", "oklch(45% 0.004 89.9)", "oklch(58% 0.004 89.9)", "oklch(70% 0.004 89.9)", "oklch(82% 0.002 89.9)", "oklch(95% 0.001 89.9)"] },
-      "ink-2": { "role": "neutral", "displayName": "Graphite", "canonical": "#474745", "tonalRamp": ["oklch(15% 0.001 106.5)", "oklch(25% 0.002 106.5)", "oklch(35% 0.003 106.5)", "oklch(45% 0.004 106.5)", "oklch(58% 0.004 106.5)", "oklch(70% 0.004 106.5)", "oklch(82% 0.002 106.5)", "oklch(95% 0.001 106.5)"] },
-      "ink-3": { "role": "neutral", "displayName": "Label Grey (lightest text, 5.2:1 on wall)", "canonical": "#6b6b68", "tonalRamp": ["oklch(15% 0.001 106.6)", "oklch(25% 0.002 106.6)", "oklch(35% 0.004 106.6)", "oklch(45% 0.005 106.6)", "oklch(58% 0.005 106.6)", "oklch(70% 0.005 106.6)", "oklch(82% 0.003 106.6)", "oklch(95% 0.001 106.6)"] },
-      "wall": { "role": "neutral", "displayName": "Gallery White", "canonical": "#f7f7f5", "tonalRamp": ["oklch(15% 0.001 106.4)", "oklch(25% 0.002 106.4)", "oklch(35% 0.003 106.4)", "oklch(45% 0.004 106.4)", "oklch(58% 0.004 106.4)", "oklch(70% 0.004 106.4)", "oklch(82% 0.002 106.4)", "oklch(95% 0.001 106.4)"] },
-      "wall-2": { "role": "neutral", "displayName": "Shadowed Wall", "canonical": "#efefec", "tonalRamp": ["oklch(15% 0.001 106.5)", "oklch(25% 0.002 106.5)", "oklch(35% 0.003 106.5)", "oklch(45% 0.004 106.5)", "oklch(58% 0.004 106.5)", "oklch(70% 0.004 106.5)", "oklch(82% 0.002 106.5)", "oklch(95% 0.001 106.5)"] },
-      "line": { "role": "neutral", "displayName": "Hairline (ink 14%)", "canonical": "rgba(18, 18, 18, .14)" },
-      "line-2": { "role": "neutral", "displayName": "Rule (ink 28%)", "canonical": "rgba(18, 18, 18, .28)" },
-      "print-mat": { "role": "neutral", "displayName": "Print Mat", "canonical": "#ffffff" },
-      "paint": { "role": "neutral", "displayName": "Canvas Paint", "canonical": "#f4f2ec", "tonalRamp": ["oklch(15% 0.002 91.5)", "oklch(25% 0.004 91.5)", "oklch(35% 0.007 91.5)", "oklch(45% 0.008 91.5)", "oklch(58% 0.008 91.5)", "oklch(70% 0.008 91.5)", "oklch(82% 0.005 91.5)", "oklch(95% 0.002 91.5)"] },
-      "c-navy": { "role": "tertiary", "displayName": "Canvas Ground: Navy", "canonical": "#1d2742", "tonalRamp": ["oklch(15% 0.013 267.6)", "oklch(25% 0.026 267.6)", "oklch(35% 0.043 267.6)", "oklch(45% 0.052 267.6)", "oklch(58% 0.052 267.6)", "oklch(70% 0.052 267.6)", "oklch(82% 0.031 267.6)", "oklch(95% 0.013 267.6)"] },
-      "c-oxblood": { "role": "tertiary", "displayName": "Canvas Ground: Oxblood", "canonical": "#5a1515", "tonalRamp": ["oklch(15% 0.025 25.1)", "oklch(25% 0.050 25.1)", "oklch(35% 0.083 25.1)", "oklch(45% 0.101 25.1)", "oklch(58% 0.101 25.1)", "oklch(70% 0.101 25.1)", "oklch(82% 0.060 25.1)", "oklch(95% 0.025 25.1)"] },
-      "c-forest": { "role": "tertiary", "displayName": "Canvas Ground: Forest", "canonical": "#123d2c", "tonalRamp": ["oklch(15% 0.014 163.8)", "oklch(25% 0.028 163.8)", "oklch(35% 0.047 163.8)", "oklch(45% 0.057 163.8)", "oklch(58% 0.057 163.8)", "oklch(70% 0.057 163.8)", "oklch(82% 0.034 163.8)", "oklch(95% 0.014 163.8)"] },
-      "c-charcoal": { "role": "tertiary", "displayName": "Canvas Ground: Charcoal", "canonical": "#353533", "tonalRamp": ["oklch(15% 0.001 106.6)", "oklch(25% 0.002 106.6)", "oklch(35% 0.003 106.6)", "oklch(45% 0.004 106.6)", "oklch(58% 0.004 106.6)", "oklch(70% 0.004 106.6)", "oklch(82% 0.002 106.6)", "oklch(95% 0.001 106.6)"] },
-      "c-indigo": { "role": "tertiary", "displayName": "Canvas Ground: Indigo", "canonical": "#2b2250", "tonalRamp": ["oklch(15% 0.020 289.3)", "oklch(25% 0.041 289.3)", "oklch(35% 0.067 289.3)", "oklch(45% 0.081 289.3)", "oklch(58% 0.081 289.3)", "oklch(70% 0.081 289.3)", "oklch(82% 0.049 289.3)", "oklch(95% 0.020 289.3)"] },
-      "c-black": { "role": "tertiary", "displayName": "Canvas Ground: Black (default)", "canonical": "#161616", "tonalRamp": ["oklch(15% 0.001 89.9)", "oklch(25% 0.002 89.9)", "oklch(35% 0.003 89.9)", "oklch(45% 0.004 89.9)", "oklch(58% 0.004 89.9)", "oklch(70% 0.004 89.9)", "oklch(82% 0.002 89.9)", "oklch(95% 0.001 89.9)"] }
+      "dot": {
+        "role": "primary",
+        "displayName": "Sold-Dot Red",
+        "canonical": "#d81e1e",
+        "tonalRamp": [
+          "oklch(15% 0.054 27.8)",
+          "oklch(25% 0.108 27.8)",
+          "oklch(35% 0.180 27.8)",
+          "oklch(45% 0.217 27.8)",
+          "oklch(58% 0.217 27.8)",
+          "oklch(70% 0.217 27.8)",
+          "oklch(82% 0.130 27.8)",
+          "oklch(95% 0.054 27.8)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Vinyl Black",
+        "canonical": "#121212",
+        "tonalRamp": [
+          "oklch(15% 0.001 89.9)",
+          "oklch(25% 0.002 89.9)",
+          "oklch(35% 0.003 89.9)",
+          "oklch(45% 0.004 89.9)",
+          "oklch(58% 0.004 89.9)",
+          "oklch(70% 0.004 89.9)",
+          "oklch(82% 0.002 89.9)",
+          "oklch(95% 0.001 89.9)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#474745",
+        "tonalRamp": [
+          "oklch(15% 0.001 106.5)",
+          "oklch(25% 0.002 106.5)",
+          "oklch(35% 0.003 106.5)",
+          "oklch(45% 0.004 106.5)",
+          "oklch(58% 0.004 106.5)",
+          "oklch(70% 0.004 106.5)",
+          "oklch(82% 0.002 106.5)",
+          "oklch(95% 0.001 106.5)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Label Grey (lightest text, 5.2:1 on wall)",
+        "canonical": "#6b6b68",
+        "tonalRamp": [
+          "oklch(15% 0.001 106.6)",
+          "oklch(25% 0.002 106.6)",
+          "oklch(35% 0.004 106.6)",
+          "oklch(45% 0.005 106.6)",
+          "oklch(58% 0.005 106.6)",
+          "oklch(70% 0.005 106.6)",
+          "oklch(82% 0.003 106.6)",
+          "oklch(95% 0.001 106.6)"
+        ]
+      },
+      "wall": {
+        "role": "neutral",
+        "displayName": "Gallery White",
+        "canonical": "#f7f7f5",
+        "tonalRamp": [
+          "oklch(15% 0.001 106.4)",
+          "oklch(25% 0.002 106.4)",
+          "oklch(35% 0.003 106.4)",
+          "oklch(45% 0.004 106.4)",
+          "oklch(58% 0.004 106.4)",
+          "oklch(70% 0.004 106.4)",
+          "oklch(82% 0.002 106.4)",
+          "oklch(95% 0.001 106.4)"
+        ]
+      },
+      "wall-2": {
+        "role": "neutral",
+        "displayName": "Shadowed Wall",
+        "canonical": "#efefec",
+        "tonalRamp": [
+          "oklch(15% 0.001 106.5)",
+          "oklch(25% 0.002 106.5)",
+          "oklch(35% 0.003 106.5)",
+          "oklch(45% 0.004 106.5)",
+          "oklch(58% 0.004 106.5)",
+          "oklch(70% 0.004 106.5)",
+          "oklch(82% 0.002 106.5)",
+          "oklch(95% 0.001 106.5)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline (ink 14%)",
+        "canonical": "rgba(18, 18, 18, .14)"
+      },
+      "line-2": {
+        "role": "neutral",
+        "displayName": "Rule (ink 28%)",
+        "canonical": "rgba(18, 18, 18, .28)"
+      },
+      "print-mat": {
+        "role": "neutral",
+        "displayName": "Print Mat",
+        "canonical": "#ffffff"
+      },
+      "paint": {
+        "role": "neutral",
+        "displayName": "Canvas Paint",
+        "canonical": "#f4f2ec",
+        "tonalRamp": [
+          "oklch(15% 0.002 91.5)",
+          "oklch(25% 0.004 91.5)",
+          "oklch(35% 0.007 91.5)",
+          "oklch(45% 0.008 91.5)",
+          "oklch(58% 0.008 91.5)",
+          "oklch(70% 0.008 91.5)",
+          "oklch(82% 0.005 91.5)",
+          "oklch(95% 0.002 91.5)"
+        ]
+      },
+      "c-navy": {
+        "role": "tertiary",
+        "displayName": "Canvas Ground: Navy",
+        "canonical": "#1d2742",
+        "tonalRamp": [
+          "oklch(15% 0.013 267.6)",
+          "oklch(25% 0.026 267.6)",
+          "oklch(35% 0.043 267.6)",
+          "oklch(45% 0.052 267.6)",
+          "oklch(58% 0.052 267.6)",
+          "oklch(70% 0.052 267.6)",
+          "oklch(82% 0.031 267.6)",
+          "oklch(95% 0.013 267.6)"
+        ]
+      },
+      "c-oxblood": {
+        "role": "tertiary",
+        "displayName": "Canvas Ground: Oxblood",
+        "canonical": "#5a1515",
+        "tonalRamp": [
+          "oklch(15% 0.025 25.1)",
+          "oklch(25% 0.050 25.1)",
+          "oklch(35% 0.083 25.1)",
+          "oklch(45% 0.101 25.1)",
+          "oklch(58% 0.101 25.1)",
+          "oklch(70% 0.101 25.1)",
+          "oklch(82% 0.060 25.1)",
+          "oklch(95% 0.025 25.1)"
+        ]
+      },
+      "c-forest": {
+        "role": "tertiary",
+        "displayName": "Canvas Ground: Forest",
+        "canonical": "#123d2c",
+        "tonalRamp": [
+          "oklch(15% 0.014 163.8)",
+          "oklch(25% 0.028 163.8)",
+          "oklch(35% 0.047 163.8)",
+          "oklch(45% 0.057 163.8)",
+          "oklch(58% 0.057 163.8)",
+          "oklch(70% 0.057 163.8)",
+          "oklch(82% 0.034 163.8)",
+          "oklch(95% 0.014 163.8)"
+        ]
+      },
+      "c-charcoal": {
+        "role": "tertiary",
+        "displayName": "Canvas Ground: Charcoal",
+        "canonical": "#353533",
+        "tonalRamp": [
+          "oklch(15% 0.001 106.6)",
+          "oklch(25% 0.002 106.6)",
+          "oklch(35% 0.003 106.6)",
+          "oklch(45% 0.004 106.6)",
+          "oklch(58% 0.004 106.6)",
+          "oklch(70% 0.004 106.6)",
+          "oklch(82% 0.002 106.6)",
+          "oklch(95% 0.001 106.6)"
+        ]
+      },
+      "c-indigo": {
+        "role": "tertiary",
+        "displayName": "Canvas Ground: Indigo",
+        "canonical": "#2b2250",
+        "tonalRamp": [
+          "oklch(15% 0.020 289.3)",
+          "oklch(25% 0.041 289.3)",
+          "oklch(35% 0.067 289.3)",
+          "oklch(45% 0.081 289.3)",
+          "oklch(58% 0.081 289.3)",
+          "oklch(70% 0.081 289.3)",
+          "oklch(82% 0.049 289.3)",
+          "oklch(95% 0.020 289.3)"
+        ]
+      },
+      "c-black": {
+        "role": "tertiary",
+        "displayName": "Canvas Ground: Black (default)",
+        "canonical": "#161616",
+        "tonalRamp": [
+          "oklch(15% 0.001 89.9)",
+          "oklch(25% 0.002 89.9)",
+          "oklch(35% 0.003 89.9)",
+          "oklch(45% 0.004 89.9)",
+          "oklch(58% 0.004 89.9)",
+          "oklch(70% 0.004 89.9)",
+          "oklch(82% 0.002 89.9)",
+          "oklch(95% 0.001 89.9)"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "The exhibition title on the entrance wall (landing), two lines, capped by viewport height." },
-      "display-opening": { "displayName": "Display Opening", "purpose": "The name on the recruiter opening wall, trimmed to cap height so it aligns with the print's top edge." },
-      "subtitle": { "displayName": "Subtitle", "purpose": "The light line under the exhibition title, graphite, max 13em." },
-      "numeral": { "displayName": "Numeral", "purpose": "Sticky year numerals in the chronology." },
-      "headline": { "displayName": "Room Headline", "purpose": "Room titles; the room number before the name is set in 300 graphite." },
-      "canvas-figure": { "displayName": "Canvas Figure", "purpose": "The one real figure painted on a canvas, 15% of canvas width." },
-      "lede": { "displayName": "Lede", "purpose": "The single statement on the opening wall, max 42ch." },
-      "title": { "displayName": "Title", "purpose": "Wall-label titles, chronology roles, list heads." },
-      "title-tour": { "displayName": "Tour Title", "purpose": "Tour names on the audio-guide keypad." },
-      "body": { "displayName": "Body", "purpose": "Statements, entries, the exit status; ss01 on." },
-      "small": { "displayName": "Small", "purpose": "Wall-label text, venues, dates, top-bar links, button lettering (at 600)." },
-      "label": { "displayName": "Label", "purpose": "Uppercase label voice in label grey: dates, 'Now showing', 'Press 1 – 5', floor-plan rooms." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "The exhibition title on the entrance wall (landing), two lines, capped by viewport height."
+      },
+      "display-opening": {
+        "displayName": "Display Opening",
+        "purpose": "The name on the recruiter opening wall, trimmed to cap height so it aligns with the print's top edge."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "The light line under the exhibition title, graphite, max 13em."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Sticky year numerals in the chronology."
+      },
+      "headline": {
+        "displayName": "Room Headline",
+        "purpose": "Room titles; the room number before the name is set in 300 graphite."
+      },
+      "canvas-figure": {
+        "displayName": "Canvas Figure",
+        "purpose": "The one real figure painted on a canvas, 15% of canvas width."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The single statement on the opening wall, max 42ch."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Wall-label titles, chronology roles, list heads."
+      },
+      "title-tour": {
+        "displayName": "Tour Title",
+        "purpose": "Tour names on the audio-guide keypad."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Statements, entries, the exit status; ss01 on."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Wall-label text, venues, dates, top-bar links, button lettering (at 600)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase label voice in label grey: dates, 'Now showing', 'Press 1 – 5', floor-plan rooms."
+      }
     },
     "shadows": [
-      { "name": "shadow-work", "value": "0 1px 1px rgba(0,0,0,.06), 6px 14px 28px -10px rgba(0,0,0,.32), 18px 38px 60px -30px rgba(0,0,0,.28)", "purpose": "Every canvas and print at rest: soft, offset down-right, light from the upper left." },
-      { "name": "shadow-hanging", "value": "0 1px 1px rgba(0,0,0,.05), 10px 26px 40px -14px rgba(0,0,0,.26)", "purpose": "A canvas before it settles on its wire; eases to shadow-work." },
-      { "name": "bar-edge", "value": "0 1px 0 rgba(18, 18, 18, .14)", "purpose": "Fixed top bar after 8px of scroll; the mobile floor-plan rail uses the same hairline upward." }
+      {
+        "name": "shadow-work",
+        "value": "0 1px 1px rgba(0,0,0,.06), 6px 14px 28px -10px rgba(0,0,0,.32), 18px 38px 60px -30px rgba(0,0,0,.28)",
+        "purpose": "Every canvas and print at rest: soft, offset down-right, light from the upper left."
+      },
+      {
+        "name": "shadow-hanging",
+        "value": "0 1px 1px rgba(0,0,0,.05), 10px 26px 40px -14px rgba(0,0,0,.26)",
+        "purpose": "A canvas before it settles on its wire; eases to shadow-work."
+      },
+      {
+        "name": "bar-edge",
+        "value": "0 1px 0 rgba(18, 18, 18, .14)",
+        "purpose": "Fixed top bar after 8px of scroll; the mobile floor-plan rail uses the same hairline upward."
+      }
     ],
     "motion": [
-      { "name": "ease", "value": "cubic-bezier(.2, .7, .1, 1)", "purpose": "Standard ease for every state change, reveal and develop." },
-      { "name": "ease-hang", "value": "cubic-bezier(.34, 1.36, .5, 1)", "purpose": "Canvases settling on their wire only (1.25s)." },
-      { "name": "state-change", "value": "300ms ease", "purpose": "Button fill and colour swaps, floor-plan room hover." },
-      { "name": "icon-nudge", "value": "400ms ease; translateX(3px) or translateY(2px) for down arrows", "purpose": "Trailing button and link icons on hover. Tour arrows move 4px over 450ms." },
-      { "name": "develop", "value": "opacity 0 -> 1, 1.4s ease", "purpose": "Silver print developing to colour on hover or focus-within." },
-      { "name": "hang", "value": "translateY(-12/-14px) rotate(-.7deg/.6deg) -> none, 1.25s ease-hang", "purpose": "Canvas arriving in view (threshold 0.3)." },
-      { "name": "label-lines", "value": "opacity 0, translateY(7px) -> none; 0.7s ease; delay i * 75ms + 120ms", "purpose": "Wall-label lines fading up one by one (threshold 0.2)." },
-      { "name": "key-press", "value": "translateY(-2px) -> 0 and box-shadow 0 2px 0 ink -> none, 120ms ease; navigate after 340ms", "purpose": "Audio-guide key depressing before the tour opens." },
-      { "name": "now-playing", "value": "opacity .45s, translateY(6px) -> 0 .6s ease", "purpose": "The chosen tour's wall label sliding in above the keypad." },
-      { "name": "entrance-rise", "value": "opacity 0, translateY(14px) -> none; 1s ease; stagger 0 / .08 / .22 / .3 / .42 / .5s", "purpose": "Landing title, subtitle, dates, statement and guide coming onto the wall." },
-      { "name": "lights-on", "value": "landing: #0c0c0c veil .62 -> 0, 1.15s ease, every load; recruiter: #0d0d0c veil .46 -> 0, 1050ms cubic-bezier(.3, .6, .2, 1), once per session", "purpose": "The gallery lights coming up, with a flicker as the banks warm." },
-      { "name": "walk-lerp", "value": "x += (target - x) * 0.16 per frame while pinned; snap otherwise", "purpose": "Room I horizontal walk easing toward scroll position." },
-      { "name": "spotlight", "value": "radial-gradient 560px 460px, white 55% -> 0, mix-blend-mode soft-light; landing lerp 0.12, recruiter direct with fade to .9 (600ms)", "purpose": "Pointer-following gallery light; off on touch and reduced motion." }
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.2, .7, .1, 1)",
+        "purpose": "Standard ease for every state change, reveal and develop."
+      },
+      {
+        "name": "ease-hang",
+        "value": "cubic-bezier(.34, 1.36, .5, 1)",
+        "purpose": "Canvases settling on their wire only (1.25s)."
+      },
+      {
+        "name": "state-change",
+        "value": "300ms ease",
+        "purpose": "Button fill and colour swaps, floor-plan room hover."
+      },
+      {
+        "name": "icon-nudge",
+        "value": "400ms ease; translateX(3px) or translateY(2px) for down arrows",
+        "purpose": "Trailing button and link icons on hover. Tour arrows move 4px over 450ms."
+      },
+      {
+        "name": "develop",
+        "value": "opacity 0 -> 1, 1.4s ease",
+        "purpose": "Silver print developing to colour on hover or focus-within."
+      },
+      {
+        "name": "hang",
+        "value": "translateY(-12/-14px) rotate(-.7deg/.6deg) -> none, 1.25s ease-hang",
+        "purpose": "Canvas arriving in view (threshold 0.3)."
+      },
+      {
+        "name": "label-lines",
+        "value": "opacity 0, translateY(7px) -> none; 0.7s ease; delay i * 75ms + 120ms",
+        "purpose": "Wall-label lines fading up one by one (threshold 0.2)."
+      },
+      {
+        "name": "key-press",
+        "value": "translateY(-2px) -> 0 and box-shadow 0 2px 0 ink -> none, 120ms ease; navigate after 340ms",
+        "purpose": "Audio-guide key depressing before the tour opens."
+      },
+      {
+        "name": "now-playing",
+        "value": "opacity .45s, translateY(6px) -> 0 .6s ease",
+        "purpose": "The chosen tour's wall label sliding in above the keypad."
+      },
+      {
+        "name": "entrance-rise",
+        "value": "opacity 0, translateY(14px) -> none; 1s ease; stagger 0 / .08 / .22 / .3 / .42 / .5s",
+        "purpose": "Landing title, subtitle, dates, statement and guide coming onto the wall."
+      },
+      {
+        "name": "lights-on",
+        "value": "landing: #0c0c0c veil .62 -> 0, 1.15s ease, every load; recruiter: #0d0d0c veil .46 -> 0, 1050ms cubic-bezier(.3, .6, .2, 1), once per session",
+        "purpose": "The gallery lights coming up, with a flicker as the banks warm."
+      },
+      {
+        "name": "walk-lerp",
+        "value": "x += (target - x) * 0.16 per frame while pinned; snap otherwise",
+        "purpose": "Room I horizontal walk easing toward scroll position."
+      },
+      {
+        "name": "spotlight",
+        "value": "radial-gradient 560px 460px, white 55% -> 0, mix-blend-mode soft-light; landing lerp 0.12, recruiter direct with fade to .9 (600ms)",
+        "purpose": "Pointer-following gallery light; off on touch and reduced motion."
+      }
     ],
     "breakpoints": [
-      { "name": "landing-restack", "value": "1100px" },
-      { "name": "landing-single", "value": "760px" },
-      { "name": "recruiter-bar-short", "value": "1279px" },
-      { "name": "recruiter-reading-column", "value": "1023px" },
-      { "name": "recruiter-phone", "value": "599px" },
-      { "name": "walk-enabled", "value": "min-width 1024px and 620px <= height <= 1600px, motion allowed" }
+      {
+        "name": "landing-restack",
+        "value": "1100px"
+      },
+      {
+        "name": "landing-single",
+        "value": "760px"
+      },
+      {
+        "name": "recruiter-bar-short",
+        "value": "1279px"
+      },
+      {
+        "name": "recruiter-reading-column",
+        "value": "1023px"
+      },
+      {
+        "name": "recruiter-phone",
+        "value": "599px"
+      },
+      {
+        "name": "walk-enabled",
+        "value": "min-width 1024px and 620px <= height <= 1600px, motion allowed"
+      }
     ]
   },
   "components": [
@@ -143,7 +455,7 @@
     "overview": "The site uses the bright off-white gallery aesthetic for the landing page (/) and recruiter view (/recruiter/). The landing page presents the name, SDE & Applied ML positioning, and a 5-view keypad (Choose a view). The recruiter portfolio is structured as six clearly segmented sections separated by full-width 1px rules and alternating wall tones (#f7f7f5 and #efefec): Overview (portrait + bio + facts + quick links), 01 Selected Work (horizontal walk + More Projects), 02 Experience (timeline + consolidated IEEE photo strip), 03 Papers & Publications, 04 Certifications, 05 Technical Stack, and 06 Contact. Each flagship project hangs as a monochrome canvas with one real metric painted on it beside a crisp facts label. Photographs are matted silver prints that develop to colour on hover or focus.\n\nMotion remains optional and progressive: lights-on veil, pointer spotlight, weighted canvas settle, line-by-line label reveal, silver print develop, and desktop horizontal scroll walk in Selected Work.",
     "keyCharacteristics": [
       "A bright, cool gallery wall (#f7f7f5) with near-black lettering and a lot of empty space.",
-      "One typeface, Hanken Grotesk, from 300 to 700 weight. Hierarchy comes from size and weight, never from a second family.",
+      "Two coordinated voices: 'DS Quilter' (over Bodoni Moda WOFF2) for hero, room titles, and year numerals, paired with Hanken Grotesk (300–700) for UI, facts, and metrics.",
       "A strict 12-column grid with fluid margins. Nested grids reuse the same gutter, so every line falls on a page column.",
       "Projects as 4:3 monochrome canvases, each with one real figure painted in off-white.",
       "Matted silver prints that develop to colour on hover and focus.",
@@ -151,13 +463,41 @@
       "Only works cast shadows. Nothing is a card."
     ],
     "rules": [
-      { "name": "The Sold Dot Rule", "body": "Red is a dot and only a dot: a .62em circle beside text, or the 7px marker in the floor plan. Red text, red fills, red borders and red links do not exist. It always means \"available\", \"now\" or \"you are here\".", "section": "colors" },
-      { "name": "The Lightest Grey Rule", "body": "No text is lighter than Label Grey (#6b6b68). Hierarchy uses the three inks (black, graphite, label grey) and stops there.", "section": "colors" },
-      { "name": "The Grounds Stay On Canvas Rule", "body": "The six canvas colours are paint, not palette. They never colour a section, a button or a word.", "section": "colors" },
-      { "name": "The Single Typeface Rule", "body": "Hanken Grotesk is the only family. No monospace, no serif, no display face. Tabular figures handle numbers.", "section": "typography" },
-      { "name": "The Small And Exact Rule", "body": "Facts are set small (14–16px) and plain, like a wall label. Size is saved for a few things: the title, the room names, the year numerals and the figure on each canvas.", "section": "typography" },
-      { "name": "The Only Works Cast Shadows Rule", "body": "A shadow means \"this hangs on the wall\". Canvases and prints have one. Labels, lists, buttons and chrome never do.", "section": "elevation" },
-      { "name": "The No Card Rule", "body": "Nothing on the wall is boxed. Grouping comes from the grid, a 1px rule and empty wall. A bordered or shaded container around content breaks the room.", "section": "elevation" }
+      {
+        "name": "The Sold Dot Rule",
+        "body": "Red is a dot and only a dot: a .62em circle beside text, or the 7px marker in the floor plan. Red text, red fills, red borders and red links do not exist. It always means \"available\", \"now\" or \"you are here\".",
+        "section": "colors"
+      },
+      {
+        "name": "The Lightest Grey Rule",
+        "body": "No text is lighter than Label Grey (#6b6b68). Hierarchy uses the three inks (black, graphite, label grey) and stops there.",
+        "section": "colors"
+      },
+      {
+        "name": "The Grounds Stay On Canvas Rule",
+        "body": "The six canvas colours are paint, not palette. They never colour a section, a button or a word.",
+        "section": "colors"
+      },
+      {
+        "name": "The Display Serif + Grotesque Rule",
+        "body": "DS Quilter (backed by self-hosted Bodoni Moda) carries hero names, room titles, and chronology years; Hanken Grotesk handles all UI, tabular metrics, and reading prose.",
+        "section": "typography"
+      },
+      {
+        "name": "The Small And Exact Rule",
+        "body": "Facts are set small (14–16px) and plain, like a wall label. Size is saved for a few things: the title, the room names, the year numerals and the figure on each canvas.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Works Cast Shadows Rule",
+        "body": "A shadow means \"this hangs on the wall\". Canvases and prints have one. Labels, lists, buttons and chrome never do.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No Card Rule",
+        "body": "Nothing on the wall is boxed. Grouping comes from the grid, a 1px rule and empty wall. A bordered or shaded container around content breaks the room.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "**Do** place every block on the 12-column grid with the shared margin (clamp(24px, 5.6vw, 104px)) and gutter (clamp(16px, 2vw, 28px)), and make nested grids reuse the gutter so their lines fall on page columns.",
@@ -187,40 +527,149 @@
       "note": "Previous world, frozen. New surfaces must not draw from it. The Blueprint gateway (issue register) and drafting pages are retired with their components (Issue Register Row, purpose chips, Drafting Plate).",
       "tokens": {
         "colors": {
-          "paper": "#f1ede2", "ink": "#14213d", "drafting-blue": "#2748c9", "highlighter": "#ffd60a", "stamp-red": "#d7263d",
-          "grid-minor": "rgba(39,72,201,.1)", "grid-major": "rgba(39,72,201,.2)", "rule": "rgba(39,72,201,.5)",
-          "iso-top": "#fbf9f2", "iso-left": "#d9dff5", "iso-right": "#aebbe8",
-          "night-paper": "#0b2a73", "night-ink": "#f3f6ff", "night-blue": "#9db9ff", "night-stamp": "#ff6b7d",
-          "night-grid-minor": "rgba(157,185,255,.1)", "night-grid-major": "rgba(157,185,255,.2)", "night-rule": "rgba(157,185,255,.55)",
-          "night-iso-top": "#3a5fc9", "night-iso-left": "#2849a6", "night-iso-right": "#1a3680"
+          "paper": "#f1ede2",
+          "ink": "#14213d",
+          "drafting-blue": "#2748c9",
+          "highlighter": "#ffd60a",
+          "stamp-red": "#d7263d",
+          "grid-minor": "rgba(39,72,201,.1)",
+          "grid-major": "rgba(39,72,201,.2)",
+          "rule": "rgba(39,72,201,.5)",
+          "iso-top": "#fbf9f2",
+          "iso-left": "#d9dff5",
+          "iso-right": "#aebbe8",
+          "night-paper": "#0b2a73",
+          "night-ink": "#f3f6ff",
+          "night-blue": "#9db9ff",
+          "night-stamp": "#ff6b7d",
+          "night-grid-minor": "rgba(157,185,255,.1)",
+          "night-grid-major": "rgba(157,185,255,.2)",
+          "night-rule": "rgba(157,185,255,.55)",
+          "night-iso-top": "#3a5fc9",
+          "night-iso-left": "#2849a6",
+          "night-iso-right": "#1a3680"
         },
         "typography": {
-          "display": { "fontFamily": "Archivo, 'Arial Narrow', Impact, sans-serif", "fontSize": "clamp(66px, min(20vw, 31vh), 310px)", "fontWeight": 800, "lineHeight": 0.8, "letterSpacing": "-0.005em", "fontVariation": "'wdth' 62" },
-          "headline": { "fontFamily": "Archivo, 'Arial Narrow', Impact, sans-serif", "fontSize": "clamp(52px, 10.5vw, 160px)", "fontWeight": 800, "lineHeight": 0.84, "fontVariation": "'wdth' 62" },
-          "title": { "fontFamily": "Archivo, 'Arial Narrow', Impact, sans-serif", "fontSize": "clamp(28px, 4.2vw, 56px)", "fontWeight": 800, "lineHeight": 0.88, "fontVariation": "'wdth' 62" },
-          "figure": { "fontFamily": "Archivo, 'Arial Narrow', Impact, sans-serif", "fontSize": "40px", "fontWeight": 800, "lineHeight": 1, "fontVariation": "'wdth' 75" },
-          "stamp": { "fontFamily": "Archivo, Impact, sans-serif", "fontSize": "22px", "fontWeight": 800, "lineHeight": 1.2, "letterSpacing": "0.1em", "fontVariation": "'wdth' 75" },
-          "body": { "fontFamily": "'DM Mono', ui-monospace, Menlo, monospace", "fontSize": "13px", "fontWeight": 400, "lineHeight": 1.5 },
-          "label": { "fontFamily": "'DM Mono', ui-monospace, Menlo, monospace", "fontSize": "11px", "fontWeight": 400, "letterSpacing": "0.16em" },
-          "label-sm": { "fontFamily": "'DM Mono', ui-monospace, Menlo, monospace", "fontSize": "10.5px", "fontWeight": 500, "letterSpacing": "0.14em" },
-          "ruler": { "fontFamily": "'DM Mono', ui-monospace, Menlo, monospace", "fontSize": "9px", "fontWeight": 400, "letterSpacing": "0.1em" }
+          "display": {
+            "fontFamily": "Archivo, 'Arial Narrow', Impact, sans-serif",
+            "fontSize": "clamp(66px, min(20vw, 31vh), 310px)",
+            "fontWeight": 800,
+            "lineHeight": 0.8,
+            "letterSpacing": "-0.005em",
+            "fontVariation": "'wdth' 62"
+          },
+          "headline": {
+            "fontFamily": "Archivo, 'Arial Narrow', Impact, sans-serif",
+            "fontSize": "clamp(52px, 10.5vw, 160px)",
+            "fontWeight": 800,
+            "lineHeight": 0.84,
+            "fontVariation": "'wdth' 62"
+          },
+          "title": {
+            "fontFamily": "Archivo, 'Arial Narrow', Impact, sans-serif",
+            "fontSize": "clamp(28px, 4.2vw, 56px)",
+            "fontWeight": 800,
+            "lineHeight": 0.88,
+            "fontVariation": "'wdth' 62"
+          },
+          "figure": {
+            "fontFamily": "Archivo, 'Arial Narrow', Impact, sans-serif",
+            "fontSize": "40px",
+            "fontWeight": 800,
+            "lineHeight": 1,
+            "fontVariation": "'wdth' 75"
+          },
+          "stamp": {
+            "fontFamily": "Archivo, Impact, sans-serif",
+            "fontSize": "22px",
+            "fontWeight": 800,
+            "lineHeight": 1.2,
+            "letterSpacing": "0.1em",
+            "fontVariation": "'wdth' 75"
+          },
+          "body": {
+            "fontFamily": "'DM Mono', ui-monospace, Menlo, monospace",
+            "fontSize": "13px",
+            "fontWeight": 400,
+            "lineHeight": 1.5
+          },
+          "label": {
+            "fontFamily": "'DM Mono', ui-monospace, Menlo, monospace",
+            "fontSize": "11px",
+            "fontWeight": 400,
+            "letterSpacing": "0.16em"
+          },
+          "label-sm": {
+            "fontFamily": "'DM Mono', ui-monospace, Menlo, monospace",
+            "fontSize": "10.5px",
+            "fontWeight": 500,
+            "letterSpacing": "0.14em"
+          },
+          "ruler": {
+            "fontFamily": "'DM Mono', ui-monospace, Menlo, monospace",
+            "fontSize": "9px",
+            "fontWeight": 400,
+            "letterSpacing": "0.1em"
+          }
         },
-        "rounded": { "square": "0px" },
-        "spacing": { "frame-inset": "10px", "grid-minor": "20px", "grid-major": "100px", "page-gutter": "clamp(26px, 4vw, 56px)", "sheet-gutter": "clamp(26px, 5vw, 72px)", "sheet-block": "clamp(80px, 14vh, 150px)", "gap-xs": "6px", "gap-sm": "8px", "gap-md": "10px", "gap-lg": "14px", "card-pad": "20px" }
+        "rounded": {
+          "square": "0px"
+        },
+        "spacing": {
+          "frame-inset": "10px",
+          "grid-minor": "20px",
+          "grid-major": "100px",
+          "page-gutter": "clamp(26px, 4vw, 56px)",
+          "sheet-gutter": "clamp(26px, 5vw, 72px)",
+          "sheet-block": "clamp(80px, 14vh, 150px)",
+          "gap-xs": "6px",
+          "gap-sm": "8px",
+          "gap-md": "10px",
+          "gap-lg": "14px",
+          "card-pad": "20px"
+        }
       },
       "extensions": {
         "shadows": [],
         "motion": [
-          { "name": "ease-settle", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "Highlighter sweep, arrow nudge, rule and line draw." },
-          { "name": "stamp-hero", "value": "320ms power4.in; scale 3.4 -> 1, rotate -32deg -> -9deg; then page shake x 6px x5", "purpose": "The 'Verified' stamp at the end of the hero drawing (GSAP)." },
-          { "name": "highlighter-sweep", "value": "background-size 0% -> 100%; 0.5s ease-settle on hover, 0.7-0.8s power3.inOut on reveal", "purpose": "Yellow band behind a key word." },
-          { "name": "headline-reveal", "value": "clip-path inset(0 100% 0 0) -> inset(0); x -40px -> 0; 1.2s expo.out, stagger .16s", "purpose": "Hero and sheet headlines wiping on." }
+          {
+            "name": "ease-settle",
+            "value": "cubic-bezier(.16,1,.3,1)",
+            "purpose": "Highlighter sweep, arrow nudge, rule and line draw."
+          },
+          {
+            "name": "stamp-hero",
+            "value": "320ms power4.in; scale 3.4 -> 1, rotate -32deg -> -9deg; then page shake x 6px x5",
+            "purpose": "The 'Verified' stamp at the end of the hero drawing (GSAP)."
+          },
+          {
+            "name": "highlighter-sweep",
+            "value": "background-size 0% -> 100%; 0.5s ease-settle on hover, 0.7-0.8s power3.inOut on reveal",
+            "purpose": "Yellow band behind a key word."
+          },
+          {
+            "name": "headline-reveal",
+            "value": "clip-path inset(0 100% 0 0) -> inset(0); x -40px -> 0; 1.2s expo.out, stagger .16s",
+            "purpose": "Hero and sheet headlines wiping on."
+          }
         ],
         "breakpoints": [
-          { "name": "mobile", "value": "760px" },
-          { "name": "form-stack", "value": "540px" },
-          { "name": "topbar-compact", "value": "440px" },
-          { "name": "topbar-min", "value": "400px" }
+          {
+            "name": "mobile",
+            "value": "760px"
+          },
+          {
+            "name": "form-stack",
+            "value": "540px"
+          },
+          {
+            "name": "topbar-compact",
+            "value": "440px"
+          },
+          {
+            "name": "topbar-min",
+            "value": "400px"
+          }
         ]
       },
       "components": [
@@ -249,12 +698,36 @@
       "narrative": {
         "northStar": "The Issued Drawing Set",
         "rules": [
-          { "name": "The Fixed Ink On Yellow Rule", "body": "Text on highlighter yellow is always #14213d, never var(--ink).", "section": "colors" },
-          { "name": "The Spot Ink Rule", "body": "Yellow and red are marks (swipe, hover fill, stamp, warning), never backgrounds.", "section": "colors" },
-          { "name": "The Heatmap Exception", "body": "The GitHub heatmap borrows GitHub's green scale for that one chart only.", "section": "colors" },
-          { "name": "The Two Hands Rule", "body": "Archivo only at 800, condensed (wdth 62–75), uppercase; DM Mono carries every other word.", "section": "typography" },
-          { "name": "The Drawn Depth Rule", "body": "Hierarchy from line weight (1.5px ink over 1px blue) and paper fill, not shadows.", "section": "elevation" },
-          { "name": "The Dashed Means Pending Rule", "body": "Dashed marks something not yet final; solid means issued.", "section": "elevation" }
+          {
+            "name": "The Fixed Ink On Yellow Rule",
+            "body": "Text on highlighter yellow is always #14213d, never var(--ink).",
+            "section": "colors"
+          },
+          {
+            "name": "The Spot Ink Rule",
+            "body": "Yellow and red are marks (swipe, hover fill, stamp, warning), never backgrounds.",
+            "section": "colors"
+          },
+          {
+            "name": "The Heatmap Exception",
+            "body": "The GitHub heatmap borrows GitHub's green scale for that one chart only.",
+            "section": "colors"
+          },
+          {
+            "name": "The Two Hands Rule",
+            "body": "Archivo only at 800, condensed (wdth 62–75), uppercase; DM Mono carries every other word.",
+            "section": "typography"
+          },
+          {
+            "name": "The Drawn Depth Rule",
+            "body": "Hierarchy from line weight (1.5px ink over 1px blue) and paper fill, not shadows.",
+            "section": "elevation"
+          },
+          {
+            "name": "The Dashed Means Pending Rule",
+            "body": "Dashed marks something not yet final; solid means issued.",
+            "section": "elevation"
+          }
         ]
       }
     }

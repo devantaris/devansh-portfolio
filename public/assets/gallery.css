@@ -1,6 +1,47 @@
 /* Gallery world — shared tokens and components for the landing page (/) and the
    recruiter portfolio (/recruiter/). Page-specific layout lives in each page. */
 
+/* Uses local DS Quilter if installed; drop a licensed ds-quilter.woff2 into public/assets/fonts/ and add url("fonts/ds-quilter.woff2") format("woff2") to serve it over the web. */
+@font-face {
+  font-family: "DS Quilter";
+  src: local("DS Quilter");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bodoni Moda";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/bodoni-moda-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Bodoni Moda";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/bodoni-moda-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/hanken-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/hanken-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   /* the room */
   --wall: #f7f7f5;
@@ -23,6 +64,7 @@
   --c-black: #161616;
 
   /* type */
+  --serif: 'DS Quilter', 'Bodoni Moda', Georgia, serif;
   --sans: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --t-label: 12px;
   --t-small: 14px;
@@ -86,6 +128,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 /* monochrome canvas (a work): flat paint, light falloff only, no fake texture */
 .canvas {
   position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3;
+  padding: var(--s4);
   background: var(--c, var(--c-black)); color: var(--paint); box-shadow: var(--shadow-work);
   isolation: isolate; overflow: hidden;
 }
@@ -101,7 +144,13 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 /* matted silver print that develops to colour */
 .print { position: relative; background: #fff; padding: clamp(14px, 2.2vw, 30px); box-shadow: var(--shadow-work); }
 .print picture, .print img { display: block; width: 100%; }
-.print .develop { position: absolute; inset: clamp(14px, 2.2vw, 30px); opacity: 0; transition: opacity 1.4s var(--ease); }
+.print .develop {
+  position: absolute; inset: clamp(14px, 2.2vw, 30px);
+  width: calc(100% - 2 * clamp(14px, 2.2vw, 30px));
+  height: calc(100% - 2 * clamp(14px, 2.2vw, 30px));
+  object-fit: cover; opacity: 0; pointer-events: none; will-change: opacity;
+  transition: opacity 0.85s cubic-bezier(.4, 0, .2, 1);
+}
 .print:hover .develop, .print:focus-within .develop { opacity: 1; }
 
 /* buttons and links in the wall-vinyl voice */
@@ -135,7 +184,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 
 /* a print hung without a mat (face-mounted); .develop crossfades to the other frame */
 .print.bare { padding: 0; background: transparent; }
-.print.bare .develop { inset: 0; }
+.print.bare .develop { inset: 0; width: 100%; height: 100%; }
 
 /* label set under or beside a print: title, then one plain line each */
 .print-label > * { display: block; }
@@ -143,7 +192,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 
 /* installation view: a small framed screenshot linking to the live piece */
 .shot { display: inline-block; width: 100%; max-width: 200px; text-decoration: none; color: var(--ink-2); }
-.shot img { width: 100%; padding: 5px; background: #fff; box-shadow: 0 1px 1px rgba(0,0,0,.06), 3px 6px 14px -6px rgba(0,0,0,.3); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.shot img { width: 100%; padding: 5px; background: #fff; box-shadow: 0 1px 1px rgba(0,0,0,.06), 3px 6px 14px -6px rgba(0,0,0,.3); transition: box-shadow .5s cubic-bezier(.4, 0, .2, 1); }
 .shot > span { display: block; margin-top: 8px; font-size: var(--t-label); line-height: 1.4; letter-spacing: .02em; }
-.shot:hover img { transform: translateY(-2px); box-shadow: 0 1px 1px rgba(0,0,0,.06), 5px 12px 22px -8px rgba(0,0,0,.34); }
+.shot:hover img { box-shadow: 0 1px 1px rgba(0,0,0,.06), 5px 12px 22px -8px rgba(0,0,0,.34); }
 .shot:hover > span { color: var(--ink); text-decoration: underline; }
