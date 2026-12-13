@@ -34,13 +34,13 @@ if (!live) throw new Error('build-gateway: no persona has status "live"');
 const href = (p) => `${p.id}/`;
 
 // ── gateway.html ─────────────────────────────────────────────────────────────
-const description = `Devansh Kumar — backend engineer and applied-ML builder. Pick why you're visiting and open the version of the portfolio made for you.`;
+const description = `Devansh Kumar: SDE and Applied ML builder focused on fintech backends, RAG systems, fullstack systems, apps and production ML.`;
 const meta = [
-  `<title>Devansh Kumar — Portfolio</title>`,
+  `<title>Devansh Kumar · Portfolio</title>`,
   `<meta name="description" content="${esc(description)}">`,
   `<link rel="canonical" href="${esc(site)}/">`,
   `<meta property="og:type" content="website">`,
-  `<meta property="og:title" content="Devansh Kumar — Portfolio">`,
+  `<meta property="og:title" content="Devansh Kumar · Portfolio">`,
   `<meta property="og:description" content="${esc(description)}">`,
   `<meta property="og:url" content="${esc(site)}/">`,
   `<meta property="og:image" content="${esc(site)}/images/og-image.jpg">`,
@@ -65,8 +65,8 @@ const doors = personas
   .join('\n') + '\n';
 
 const liveCount = personas.filter((p) => p.status === 'live').length;
-const status = `    <p class="floor-l label"><span class="dot"></span>Now showing · ${liveCount} tour${liveCount === 1 ? '' : 's'}, one body of work</p>\n`;
-const skip = `    <p class="floor-r">Previous exhibition: <a href="blueprint/">Blueprint (2026)</a></p>\n`;
+const status = `    <p class="floor-l label"><span class="dot"></span>${liveCount} view${liveCount === 1 ? '' : 's'} · one body of work</p>\n`;
+const skip = `    <p class="floor-r">Previous version: <a href="blueprint/">Blueprint (2026)</a></p>\n`;
 const contact = `      <a href="mailto:${esc(profile.email)}">Contact</a>\n`;
 
 const replaceRegion = (html, name, body) => {

@@ -1,7 +1,7 @@
 [
   {
     "id": "mari",
-    "name": "MARI — Staged Fraud Engine",
+    "name": "MARI: Staged Fraud Engine",
     "tagline": "Risk × uncertainty routing engine for card fraud: 0.9851 ROC-AUC on 284,807 transactions, zero false auto-blocks.",
     "tech": [
       "Python",
@@ -70,7 +70,7 @@
   },
   {
     "id": "ledgerswitch",
-    "name": "LedgerSwitch — Payment Switch & Ledger",
+    "name": "LedgerSwitch: Payment Switch & Ledger",
     "tagline": "Multi-PSP payment switch on a double-entry ledger that never loses or double-charges money.",
     "tech": [
       "Java 21",
@@ -142,7 +142,7 @@
   },
   {
     "id": "legaliq",
-    "name": "LegalIQ — Legal Document Intelligence",
+    "name": "LegalIQ: Legal Document Intelligence",
     "tagline": "Sovereign multi-tenant legal RAG engine with hybrid retrieval and citation-grounded answers.",
     "tech": [
       "Python 3.12",
@@ -212,7 +212,7 @@
   },
   {
     "id": "vivek",
-    "name": "Vivek — Explainable Hate-Speech Detection",
+    "name": "Vivek: Explainable Hate-Speech Detection",
     "tagline": "Reward-aligned, explainable hate-speech detection that works on Romanized Hinglish.",
     "tech": [
       "Python",
@@ -279,7 +279,7 @@
   },
   {
     "id": "cryptoflow",
-    "name": "CryptoFlow — Medical Data Pipeline",
+    "name": "CryptoFlow: Medical Data Pipeline",
     "tagline": "6-stage cryptographic pipeline for multimodal medical bundles with cross-modal HMAC binding.",
     "tech": [
       "Python",
@@ -346,7 +346,7 @@
   },
   {
     "id": "satyalabel",
-    "name": "SatyaLabel — Compliance Scanner",
+    "name": "SatyaLabel: Compliance Scanner",
     "tagline": "Legal Metrology label compliance scanner with dual-engine OCR and an explainable rule engine (SIH 2026).",
     "tech": [
       "Flutter",
@@ -414,7 +414,7 @@
   },
   {
     "id": "edusupervision",
-    "name": "EduSupervision — AI Platform",
+    "name": "EduSupervision: AI Platform",
     "tagline": "Institutional platform for teacher training & evaluation with Gemini-powered scoring and semantic search.",
     "tech": [
       "Next.js 14",
@@ -446,7 +446,7 @@
   },
   {
     "id": "grindos",
-    "name": "GrindOS — DSA Prep Tracker",
+    "name": "GrindOS: DSA Prep Tracker",
     "tagline": "Placement-prep tracker with spaced repetition, a retro \"OS\" shell and a modern dashboard.",
     "tech": [
       "React 19",
@@ -475,7 +475,7 @@
   },
   {
     "id": "deadlinewatch",
-    "name": "DeadlineWatch — Inbox Deadline Agent",
+    "name": "DeadlineWatch: Inbox Deadline Agent",
     "tagline": "Local agent that pulls actionable deadlines out of Gmail with an LLM and alerts on Telegram.",
     "tech": [
       "Python",
@@ -498,7 +498,7 @@
   },
   {
     "id": "skillsync",
-    "name": "SkillSync — Peer Skill Economy",
+    "name": "SkillSync: Peer Skill Economy",
     "tagline": "Peer-to-peer course marketplace where users earn credits by teaching and spend them to learn.",
     "tech": [
       "React 19",
@@ -524,7 +524,7 @@
   },
   {
     "id": "biome",
-    "name": "Biome — Focus Forest",
+    "name": "Biome: Focus Forest",
     "tagline": "Gamified focus timer where deep work grows a world: PWA + Electron desktop app.",
     "tech": [
       "TypeScript",
@@ -550,7 +550,7 @@
   },
   {
     "id": "portfolio",
-    "name": "Blueprint — the previous exhibition",
+    "name": "Blueprint: Previous Portfolio",
     "tagline": "The previous exhibition: an engineering-drawing portfolio with live coding telemetry, archived at /blueprint/.",
     "tech": [
       "HTML",

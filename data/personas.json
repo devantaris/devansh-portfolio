@@ -12,8 +12,8 @@
   {
     "id": "engineer",
     "purpose": "For construction",
-    "label": "I build software",
-    "who": "Engineer · developer",
+    "label": "Project Arsenal",
+    "who": "Engineer · deep dives, trade-offs & code",
     "what": "Architecture, trade-offs and the code behind the systems.",
     "status": "live",
     "soonHeading": "The engineer set is still on the drafting table.",
@@ -66,8 +66,8 @@
   {
     "id": "explore",
     "purpose": "For information",
-    "label": "Just looking around",
-    "who": "Curious visitor",
+    "label": "Interactive Cosmos",
+    "who": "3D exploration of all projects",
     "what": "A playful, experimental pass over the same work.",
     "status": "live",
     "soonHeading": "The exploring set is still on the drafting table.",

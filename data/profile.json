@@ -1,11 +1,11 @@
 {
   "name": "Devansh Kumar",
-  "role": "Backend Engineer. Applied ML.",
+  "role": "SDE · Applied ML",
   "title": "Devansh Kumar",
-  "description": "Backend engineer and applied-ML researcher. Fraud decision engines, payment ledgers, legal RAG and secure data pipelines — built with Python, Java, FastAPI, Spring Boot and PostgreSQL.",
-  "tagline": "B.Tech CSE at Bennett University (CGPA 8.75) building backend, distributed-systems and applied ML/LLM software. Co-author of an IEEE InterSys 2026 paper; first author of a fraud-decisioning paper under review at IEEE Access. Former IEEE Student Branch Chairperson.",
+  "description": "SDE & Applied ML engineer building distributed payment systems, fraud decision engines, fullstack applications, and citation-grounded RAG pipelines.",
+  "tagline": "B.Tech CSE at Bennett University (CGPA 8.75) building backend, distributed-systems, fullstack, and applied ML/LLM software. IEEE published co-author; former IEEE Student Branch Chair.",
   "heroMeta": "Python · Java · FastAPI · Spring Boot · PostgreSQL · Redis",
-  "heroStatus": "Open to SWE Roles & Internships · 2027",
+  "heroStatus": "Open to SWE & ML Roles · 2027",
   "portraitCardMeta": "BENNETT UNIV // CGPA 8.75",
   "email": "work.devanshkumar@gmail.com",
   "phone": "+91 7007484933",
@@ -27,7 +27,7 @@
       "structural bounds."
     ],
     "shortBio": "B.Tech Computer Science student at Bennett University (CGPA 8.75/10.0) specialising in backend engineering, distributed systems and applied ML/LLM pipelines: fraud decisioning, payment ledgers, legal RAG and cryptographic pipelines.",
-    "longBio": "I design software that knows its limits. My fraud engine MARI abstains when evidence is thin (paper under review at IEEE Access); LedgerSwitch routes payments across PSPs without ever double-charging; LegalIQ grounds every legal answer in a cited source. I co-authored an IEEE InterSys 2026 paper on pose-estimation gait analysis and a published book, Simply Universe. As Chairperson of the IEEE Student Branch at Bennett University (Sep 2025 – Aug 2026) I led 100+ members, secured ₹1.48L+ in sponsorships, and organised Global AI Summit 2.0 (3,000–4,000+ attendees) and Triverse 3.0.",
+    "longBio": "SDE & Applied ML engineer building distributed payment systems, fraud decision engines, fullstack applications, and citation-grounded RAG pipelines. IEEE published co-author; former IEEE Student Branch Chair.",
     "values": [
       {
         "title": "SYSTEMS OVER PREDICTIONS",
@@ -110,7 +110,7 @@
   "hero": [
     {
       "label": "Role",
-      "value": "Backend Engineer · Applied ML"
+      "value": "SDE · Applied ML"
     },
     {
       "label": "Focus",
@@ -134,7 +134,7 @@
     },
     {
       "label": "Status",
-      "value": "Open to SWE Roles & Internships · 2027"
+      "value": "Open to SWE & ML Roles · 2027"
     }
   ],
   "contactLinks": [

@@ -27,7 +27,7 @@
       "Led a 100+ member branch across technical tracks, software divisions, and flagship initiatives.",
       "Secured ₹1.48L+ in sponsorships through structured partnership outreach.",
       "Organised Global AI Summit 2.0 (3,000–4,000+ attendees) and Triverse 3.0 (600+ participants).",
-      "Led branch to 3rd place — IEEE UP Section Best Emerging Student Branch Award 2025."
+      "Led branch to 3rd place, IEEE UP Section Best Emerging Student Branch Award 2025."
     ],
     "blueprint": {
       "order": 2,
@@ -73,20 +73,20 @@
   },
   {
     "id": "education",
-    "role": "B.Tech — Computer Science & Engineering (CGPA 8.75)",
+    "role": "B.Tech, Computer Science & Engineering (CGPA 8.75)",
     "company": "BENNETT UNIVERSITY",
-    "location": "Greater Noida, Uttar Pradesh",
+    "location": "India",
     "date": "AUG 2024 – AUG 2028",
     "points": [
       "B.Tech CSE with 8.75 / 10.0 CGPA; focused on systems design, algorithms, and applied machine learning.",
       "Core Coursework: Data Structures & Algorithms, OOP, Database Management Systems, Operating Systems, Computer Networks, Software Engineering.",
-      "Secondary School: Sunbeam School Varuna, Varanasi — Grade 10: 95% | Grade 12: 89% (Physics, Chemistry & Math)."
+      "Secondary School: Sunbeam School Varuna, Varanasi (Grade 10: 95% | Grade 12: 89% PCM)."
     ],
     "blueprint": {
       "order": 5,
-      "date": "2024 — 2028",
+      "date": "2024 – 2028",
       "title": "B.Tech CSE · Bennett University",
-      "summary": "CGPA 8.75 / 10.0. Core: DSA, OOP, DBMS, Operating Systems, Computer Networks, Software Engineering. Sunbeam School Varuna — Grade 10: 95%, Grade 12: 89% (PCM)."
+      "summary": "CGPA 8.75 / 10.0. Core: DSA, OOP, DBMS, Operating Systems, Computer Networks, Software Engineering. Sunbeam School Varuna (Grade 10: 95%, Grade 12: 89% PCM)."
     }
   }
 ]
