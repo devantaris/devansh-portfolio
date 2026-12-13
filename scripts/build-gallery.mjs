@@ -31,7 +31,7 @@ const PAGE = join(root, 'public', 'recruiter', 'index.html');
 const SITE = profile.siteUrl.replace(/\/$/, '');
 const PAGE_URL = `${SITE}/recruiter/`;
 // Not in profile.json: the city the owner works from.
-const LOCATION = 'Greater Noida, India';
+const LOCATION = 'India';
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 const esc = (v) =>
@@ -84,14 +84,14 @@ const shotHtml = (p, sizesAttr) => {
 };
 
 // ── <head>: SEO, Open Graph, structured data ─────────────────────────────────
-const pageTitle = `${profile.name} — Backend Engineer · Applied ML`;
+const pageTitle = `${profile.name} · SDE · Applied ML`;
 const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.name,
   url: PAGE_URL,
   email: `mailto:${profile.email}`,
-  jobTitle: 'Backend Engineer',
+  jobTitle: 'SDE · Applied ML',
   description: profile.description,
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Bennett University' },
   sameAs: [s.github, s.linkedin, s.orcid, s.scholar, s.leetcode, s.codechef].filter(Boolean),
@@ -121,7 +121,7 @@ const cgpa = (heroVal('Education').match(/CGPA\s*([\d.]+)/) ?? [])[1] ?? '';
 const gradYear = (edu?.date.match(/(\d{4})\s*$/) ?? [])[1] ?? '';
 const opening = `<div class="ow-head">
   <h1 class="ow-name">${esc(profile.name.split(' ')[0])}<br>${esc(profile.name.split(' ').slice(1).join(' '))}</h1>
-  <p class="ow-statement">${esc(firstSentence(profile.about.longBio))}</p>
+  <p class="ow-statement">${esc(profile.about.longBio)}</p>
 </div>
 <div class="ow-facts">
   <dl class="wl wl-meta ow-dl">
@@ -131,16 +131,21 @@ const opening = `<div class="ow-head">
     <div><dt>Based in</dt><dd>${esc(LOCATION)}</dd></div>
   </dl>
   <p class="ow-actions">
-    <a class="btn solid" href="#room-1">Walk the works ${DOWN}</a>
-    <a class="btn" href="../resume.pdf">Catalogue (PDF)</a>
+    <a class="btn solid" href="#work">Selected Work ${DOWN}</a>
+    <a class="btn" href="../resume.pdf">Resume (PDF)</a>
+  </p>
+  <p class="ow-quick">
+    <a ${ext(s.github)}>GitHub ${ARROW}</a>
+    <a ${ext(s.linkedin)}>LinkedIn ${ARROW}</a>
+    <a href="${esc(mail)}">Email ${ARROW}</a>
   </p>
 </div>`;
 
-// ── Room I: the six works ────────────────────────────────────────────────────
+// ── Selected Work ────────────────────────────────────────────────────────────
 // Featured works are the projects whose gallery object carries a painted figure;
 // a gallery object with only { shot } just adds an installation view.
-const shortName = (n) => String(n).split(' — ')[0];
-const subName = (n) => String(n).split(' — ')[1] ?? '';
+const shortName = (n) => String(n).split(/\s*[—:]\s*/)[0];
+const subName = (n) => String(n).split(/\s*[—:]\s*/)[1] ?? '';
 const works = projects
   .filter((p) => p.gallery?.figure)
   .sort((a, b) => (a.gallery.order ?? 99) - (b.gallery.order ?? 99));
@@ -157,11 +162,11 @@ const workHtml = works
     <span class="canvas-fig">${esc(g.figure)}<span class="canvas-unit">${esc(g.unit)}</span></span>
   </div>
   <div class="wl">
-    <h3 class="wl-title">${esc(p.name)}</h3>
+    <h3 class="wl-title">${esc(shortName(p.name))}${subName(p.name) ? ` <span class="wl-sub">${esc(subName(p.name))}</span>` : ''}</h3>
     <p class="wl-year">${esc(g.year)}${g.credit ? ` · ${esc(g.credit)}` : ''}</p>
     <dl class="wl-meta">
-      <div><dt>Medium</dt><dd>${esc(g.medium)}</dd></div>
-      <div><dt>Dimensions</dt><dd>${esc(g.figure)} ${esc(g.unit)}</dd></div>
+      <div><dt>Stack</dt><dd>${esc(g.medium)}</dd></div>
+      <div><dt>Metric</dt><dd>${esc(g.figure)} ${esc(g.unit)}</dd></div>
     </dl>
     <p class="wl-text">${esc(g.text)}</p>
     <p class="wl-links">${links.join(' ')}</p>${g.shot ? `\n    ${shotHtml(p, '200px')}` : ''}
@@ -193,14 +198,12 @@ const entries = experience
   .sort((a, b) => b.start.year - a.start.year || b.start.month - a.start.month);
 const years = [...new Set(entries.map((e) => e.start.year))];
 const chron = exhibition.chronology ?? {};
-const besideHtml = chron.beside
-  ? `\n      <div class="entry-print">\n${indent(printHtml(chron.beside, 'award', '(min-width: 1024px) 22vw, 70vw'), 8)}\n        ${printLabel(chron.beside)}\n      </div>`
-  : '';
-const wallHtml = (chron.wall ?? []).length
-  ? `\n      <div class="entry-wall">\n${chron.wall
+const stripPhotos = [chron.beside, ...(chron.wall ?? [])].filter(Boolean);
+const stripHtml = stripPhotos.length
+  ? `\n      <div class="entry-strip">\n${stripPhotos
       .map(
-        (ph, i) =>
-          `        <div class="hang hang-${i ? 'narrow' : 'wide'}">\n${indent(printHtml(ph, '', i ? '(min-width: 1024px) 22vw, 70vw' : '(min-width: 1024px) 38vw, 92vw'), 10)}\n          ${printLabel(ph)}\n        </div>`,
+        (ph) =>
+          `        <div class="hang">\n${indent(printHtml(ph, 'award', '(min-width: 1024px) 24vw, 88vw'), 10)}\n          ${printLabel(ph)}\n        </div>`,
       )
       .join('\n')}\n      </div>`
   : '';
@@ -217,7 +220,7 @@ const entryHtml = (e) => {
             ? `\n        <ul class="entry-more">${rest.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`
             : ''
         }
-      </div>${hung ? besideHtml + wallHtml : ''}
+      </div>${hung ? stripHtml : ''}
     </li>`;
 };
 const chronology = years
@@ -231,24 +234,14 @@ const chronology = years
   )
   .join('\n');
 
-// ── Intermission and the closing print ──────────────────────────────────────
-const inter = exhibition.intermission;
-const intermissionBlock = inter
-  ? `<div class="int-work">\n${indent(printHtml(inter, 'bare', '(min-width: 1024px) 62vw, 92vw'), 2)}\n</div>\n${printLabel(inter, 'int-label')}`
-  : '';
-const closing = exhibition.exit;
-const closingHtml = closing
-  ? `\n<div class="closing">\n${indent(printHtml(closing, 'closing-print', '(min-width: 1024px) 46vw, 92vw'), 2)}\n  ${printLabel(closing, 'closing-label')}\n</div>`
-  : '';
-
-// ── Room III: writings & certificates ────────────────────────────────────────
+// ── Papers & Certifications (separate sections) ──────────────────────────────
 const pubs = publications.slice().sort((a, b) => (a.blueprint?.order ?? 99) - (b.blueprint?.order ?? 99));
 const pubLink = (p) => {
   if (!p.link) return '';
   const doi = p.link.match(/doi\.org\/(.+)$/);
   return doi
     ? `<a ${ext(p.link)}>View DOI<span class="sr"> ${esc(doi[1])}</span></a>`
-    : `<a ${ext(p.link)}>Framework demo<span class="sr"> for ${esc(unquote(p.title))}</span></a>`;
+    : `<a ${ext(p.link)}>Live demo<span class="sr"> for ${esc(unquote(p.title))}</span></a>`;
 };
 const writings = pubs
   .map((p) => {
@@ -272,15 +265,13 @@ const certs = certifications
 </li>`,
   )
   .join('\n');
-const writingsBlock = `<div class="vitrine">
-  <h3 class="v-head" id="writings">Writings</h3>
-  <ol class="v-list" aria-labelledby="writings">
+const papersBlock = `<div class="vitrine">
+  <ol class="v-list v-full" aria-label="Papers and publications">
 ${indent(writings, 4)}
   </ol>
-</div>
-<div class="vitrine">
-  <h3 class="v-head" id="certificates">Certificates</h3>
-  <ol class="v-list" aria-labelledby="certificates">
+</div>`;
+const certificatesBlock = `<div class="vitrine">
+  <ol class="v-list v-full" aria-label="Certifications">
 ${indent(certs, 4)}
   </ol>
 </div>`;
@@ -318,11 +309,11 @@ const exitLinks = [
 const exitBlock = `<div class="exit-main">
   <p class="exit-status"><span class="dot" aria-hidden="true"></span> ${esc(availability)}</p>
   <p class="exit-mail"><a href="${esc(mail)}">${esc(profile.email)}</a></p>
-  <p class="exit-actions"><a class="btn solid" href="../resume.pdf" download>Download the catalogue (PDF) ${DOWN}</a></p>
+  <p class="exit-actions"><a class="btn solid" href="../resume.pdf" download>Download Resume (PDF) ${DOWN}</a></p>
 </div>
-<ul class="exit-links" aria-label="Elsewhere">
+<ul class="exit-links" aria-label="Profiles">
 ${exitLinks.map(([l, u]) => `  <li><a ${ext(u)}>${esc(l)} ${ARROW}</a></li>`).join('\n')}
-</ul>${closingHtml}`;
+</ul>`;
 
 // ── apply ────────────────────────────────────────────────────────────────────
 const regions = {
@@ -332,8 +323,8 @@ const regions = {
   works: worksBlock,
   also: alsoBlock,
   chronology,
-  intermission: intermissionBlock,
-  writings: writingsBlock,
+  papers: papersBlock,
+  certificates: certificatesBlock,
   materials,
   exit: exitBlock,
 };
