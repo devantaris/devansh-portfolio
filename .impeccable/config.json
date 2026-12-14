@@ -17,15 +17,6 @@
         "value": "iowan old style",
         "createdAt": "2026-12-13T21:55:22.298Z",
         "reason": "Intentional editorial serif matching requested ThreeUI Bestsellers Book Showcase hero"
-      },
-      {
-        "rule": "italic-serif-display",
-        "value": "*",
-        "files": [
-          "public/recruiter/index.html"
-        ],
-        "createdAt": "2026-12-14T09:19:14.259Z",
-        "reason": "User explicitly requested matching the Iowan Old Style italic serif editorial display typography from gateway.html"
       }
     ]
   }

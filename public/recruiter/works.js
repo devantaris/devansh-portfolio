@@ -32,7 +32,7 @@
     c.strokeStyle = stroke; c.lineWidth = wd; c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.stroke();
   }
   function label(c, str, x, y, s, a, align = 'left') {
-    c.font = `600 ${Math.max(8, 9 * s).toFixed(1)}px "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif`;
+    c.font = `500 ${Math.max(8, 9 * s).toFixed(1)}px "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif`;
     if ('letterSpacing' in c) c.letterSpacing = '0.08em';
     c.textAlign = align; c.textBaseline = 'middle'; c.fillStyle = P(a);
     c.fillText(str, x, y);
