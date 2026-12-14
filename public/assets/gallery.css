@@ -66,8 +66,8 @@
   --c-indigo: #363026;         /* charcoal umber */
   --c-black: #1d1a15;          /* deep espresso */
 
-  /* type */
-  --serif: 'DS Quilter', 'Bodoni Moda', "Iowan Old Style", Georgia, serif;
+  /* type (matching gateway.html Iowan Old Style editorial serif) */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Baskerville, Georgia, serif;
   --sans: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --t-label: 12px;
   --t-small: 14px;
@@ -100,7 +100,7 @@ body {
   background:
     linear-gradient(180deg, #322e23 0%, var(--wall) 28%, #211e18 100%);
   color: var(--ink);
-  font: 400 var(--t-body)/1.6 var(--sans); font-feature-settings: "ss01", "tnum" 0;
+  font: 400 var(--t-body)/1.65 var(--serif); font-feature-settings: "tnum" 0;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
 img { display: block; max-width: 100%; height: auto; }
@@ -113,7 +113,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-inline: var(--margin); }
 
 /* small caps label voice used across wall text and chrome */
-.label { font-size: var(--t-label); line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+.label { font-family: var(--serif); font-style: italic; font-size: var(--t-label); line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; }
 
 /* the red dot */
 .dot { display: inline-block; width: .62em; height: .62em; border-radius: 50%; background: var(--dot); vertical-align: .06em; flex: none; }
@@ -145,7 +145,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
     radial-gradient(120% 90% at 30% 20%, rgba(255,255,255,.07), transparent 60%),
     radial-gradient(140% 120% at 50% 50%, transparent 55%, rgba(0,0,0,.22) 100%);
 }
-.canvas-fig { font-weight: 600; font-size: clamp(40px, 6vw, 96px); line-height: .95; letter-spacing: -.035em; font-variant-numeric: tabular-nums; text-align: center; }
+.canvas-fig { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(40px, 6vw, 96px); line-height: .95; letter-spacing: -.04em; font-variant-numeric: tabular-nums; text-align: center; }
 .canvas-unit { display: block; margin-top: .55em; font-size: clamp(11px, .9vw, 13px); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; opacity: .78; }
 
 /* matted silver print that develops to colour */
@@ -164,7 +164,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .btn {
   display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 22px;
   border: 1px solid rgba(219, 195, 156, .35); border-radius: 999px; background: rgba(234, 223, 199, .08); color: var(--paper);
-  font: 600 var(--t-small)/1 var(--sans); letter-spacing: .01em; text-decoration: none; cursor: pointer;
+  font: 700 var(--t-small)/1 var(--serif); font-style: italic; letter-spacing: .02em; text-decoration: none; cursor: pointer;
   transition: background .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
 }
 .btn:hover { background: rgba(234, 223, 199, .18); border-color: var(--paper); color: #fff; transform: translateY(-2px); }
