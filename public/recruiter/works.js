@@ -11,8 +11,8 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ── paint and small helpers ─────────────────────────────────────────────── */
-  const RED = '#d81e1e';
-  const P = (a) => `rgba(244,242,236,${a < 0 ? 0 : a > 1 ? 1 : a})`;
+  const RED = '#d65a42';
+  const P = (a) => `rgba(238,226,202,${a < 0 ? 0 : a > 1 ? 1 : a})`;
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
   const seg = (t, a, b) => clamp01((t - a) / (b - a));
   const lerp = (a, b, k) => a + (b - a) * k;
