@@ -48,26 +48,18 @@ const meta = [
   '',
 ].join('\n');
 
-const goArrow =
-  '<svg class="tour-go" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 const doors = personas
   .map((p, i) => {
-    const key = String(i + 1);
+    const key = pad(i + 1);
     const href = `${p.id}/`;
-    return [
-      `        <li><a class="tour" href="${esc(href)}" data-id="${esc(p.id)}" data-key="${key}" data-name="${esc(p.label)}" data-what="${esc(`${p.world ?? ''}. ${p.what}`)}" aria-keyshortcuts="${key}">`,
-      `          <span class="key" aria-hidden="true">${key}</span>`,
-      `          <span><span class="tour-name">${esc(p.label)}<span class="last">Last visit</span></span><span class="tour-who">${p.id === 'recruiter' ? '<span class="dot" title="Available 2027"></span> ' : ''}${esc(p.who)}</span></span>`,
-      `          ${goArrow}`,
-      `        </a></li>`,
-    ].join('\n');
+    return `        <li><a class="menu-link" href="${esc(href)}" data-id="${esc(p.id)}" data-menu-close><span class="menu-num">${key}</span><span>${esc(p.label)}</span><span class="menu-sub">${esc(p.who)}</span></a></li>`;
   })
   .join('\n') + '\n';
 
 const liveCount = personas.filter((p) => p.status === 'live').length;
 const status = `    <p class="floor-l label"><span class="dot"></span>${liveCount} view${liveCount === 1 ? '' : 's'} · one body of work</p>\n`;
 const skip = `    <p class="floor-r">Previous version: <a href="blueprint/">Blueprint (2026)</a></p>\n`;
-const contact = `      <a href="mailto:${esc(profile.email)}">Contact</a>\n`;
+const contact = `      <a class="ticket-button ghost" href="mailto:${esc(profile.email)}">Contact</a>\n`;
 
 const replaceRegion = (html, name, body) => {
   const re = new RegExp(`(<!-- gen:${name} -->\\n)[\\s\\S]*?([ \\t]*<!-- /gen:${name} -->)`);

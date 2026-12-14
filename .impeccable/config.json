@@ -11,6 +11,12 @@
         ],
         "createdAt": "2026-12-13T20:29:12.840Z",
         "reason": "Darkroom silver-print develops to colour over 1.4s on hover or focus-within"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iowan old style",
+        "createdAt": "2026-12-13T21:55:22.298Z",
+        "reason": "Intentional editorial serif matching requested ThreeUI Bestsellers Book Showcase hero"
       }
     ]
   }

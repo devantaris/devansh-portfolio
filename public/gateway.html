@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#29251d">
 <!-- gen:meta -->
 <title>Devansh Kumar · Portfolio</title>
 <meta name="description" content="Devansh Kumar: SDE and Applied ML builder focused on fintech backends, RAG systems, fullstack systems, apps and production ML.">
@@ -14,214 +15,1605 @@
 <meta property="og:image" content="https://devansh.qzz.io/images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /gen:meta -->
-<link rel="stylesheet" href="assets/gallery.css?v=dsq2">
 <style>
-/* Entrance wall: one viewport, two masses (title upper-left, guide lower-right), the rest is wall. */
-html, body { min-height: 100%; }
-body { overflow-x: hidden; }
-.room { position: relative; z-index: 1; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding-block: 0 clamp(20px, 3.6vh, 40px); }
+  :root {
+    --ink: #29251d;
+    --ink-deep: #1d1a15;
+    --ink-soft: #3a382b;
+    --pink: #c3a47b;
+    --pink-bright: #dbc39c;
+    --text: #eee2ca;
+    --muted: #c5b79e;
+    --periwinkle: #b7976c;
+    --sage: #89946f;
+    --clay: #a96346;
+    --moss: #5f684f;
+    --paper: #eadfc7;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+      Baskerville, Georgia, serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --ease: cubic-bezier(.2, .78, .2, 1);
+    --mx: 0px;
+    --my: 0px;
+  }
 
-/* top bar */
-.top { grid-row: 1; align-items: center; min-height: 64px; }
-.mark { grid-column: 1 / 7; font-weight: 700; font-size: 15px; letter-spacing: .005em; text-decoration: none; }
-.top-r { grid-column: 7 / 13; justify-self: end; display: flex; gap: var(--s4); font-size: var(--t-small); }
-.top-r a { text-decoration: none; color: var(--ink-2); white-space: nowrap; }
-.top-r a:hover { color: var(--ink); text-decoration: underline; }
+  * {
+    box-sizing: border-box;
+  }
 
-/* the wall */
-.wall { grid-row: 2; grid-template-rows: auto 1fr; row-gap: var(--s5); padding-block: clamp(32px, 7vh, 96px) 0; }
-.title { grid-column: 1 / 8; grid-row: 1; }
-h1 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(56px, min(8.6vw, 15.5vh), 132px); line-height: .96; letter-spacing: -.025em; }
-h1 span { display: block; }
-.sub { margin: clamp(14px, 2.2vh, 26px) 0 0; max-width: 13em; font-weight: 300; font-size: clamp(30px, min(3.6vw, 6vh), 52px); line-height: 1.06; letter-spacing: -.028em; color: var(--ink-2); text-wrap: balance; }
-.dates { margin: clamp(18px, 2.6vh, 30px) 0 0; }
+  html,
+  body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    background: var(--ink);
+  }
 
-.statement { grid-column: 1 / 5; grid-row: 2; align-self: end; margin: 0; text-box: trim-end alphabetic; max-width: 36ch; font-size: var(--t-body); line-height: 1.6; color: var(--ink-2); }
-.statement strong { color: var(--ink); font-weight: 600; }
+  body {
+    min-height: 100svh;
+    overflow: hidden;
+    color: var(--text);
+    font-family: var(--serif);
+    -webkit-font-smoothing: antialiased;
+    cursor: default;
+  }
 
-/* audio guide: a mounted panel */
-.guide { grid-column: 8 / 13; grid-row: 1 / 3; align-self: end; position: relative; }
-.guide-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: var(--s2); border-bottom: 1px solid var(--ink); }
-.guide-head h2 { margin: 0; font-size: var(--t-label); letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
-.guide-head p { margin: 0; }
-.tours { list-style: none; margin: 0; padding: 0; }
-.tour { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; column-gap: var(--s3); padding: clamp(8px, 1.2vh, 12px) 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
-.key {
-  display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--ink);
-  background: var(--wall); font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.02em;
-  box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 4px 8px -3px rgba(0,0,0,.22);
-  transition: transform .12s var(--ease), box-shadow .12s var(--ease), background .3s var(--ease), color .3s var(--ease);
-}
-.tour:hover .key, .tour:focus-visible .key { background: var(--ink); color: var(--wall); }
-.tour.pressed .key { transform: translateY(1px); box-shadow: none; background: var(--ink); color: var(--wall); }
-.tour:focus-visible { outline-offset: 2px; }
-.tour-name { display: block; font-weight: 600; font-size: 18px; line-height: 1.25; letter-spacing: -.01em; }
-.tour-who { display: block; margin-top: 2px; font-size: var(--t-small); color: var(--ink-3); }
-.tour-go { width: 18px; height: 18px; color: var(--ink-3); transition: transform .45s var(--ease), color .3s; }
-.tour:hover .tour-go, .tour:focus-visible .tour-go { transform: translateX(4px); color: var(--ink); }
-.last { display: none; align-items: center; gap: 6px; margin-left: 10px; font-size: var(--t-label); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); vertical-align: 2px; }
-.is-last .last { display: inline-flex; }
+  button,
+  a {
+    font: inherit;
+  }
 
-/* the playing tour's wall label, shown above the guide while hovering or pressing */
-.now { position: absolute; left: 0; right: 0; bottom: calc(100% + var(--s3)); min-height: 5.2em; opacity: 0; transform: translateY(6px); transition: opacity .45s var(--ease), transform .6s var(--ease); pointer-events: none; }
-.now.on { opacity: 1; transform: none; }
-.now .label { display: flex; align-items: center; gap: 8px; }
-.now p { margin: 6px 0 0; max-width: 40ch; font-size: var(--t-small); line-height: 1.5; color: var(--ink-2); }
+  button {
+    color: inherit;
+  }
 
-/* floor */
-.floor { grid-row: 3; align-items: baseline; padding-top: clamp(20px, 3.4vh, 36px); }
-.floor-l { grid-column: 1 / 7; display: flex; align-items: center; gap: 10px; }
-.floor-r { grid-column: 7 / 13; justify-self: end; font-size: var(--t-small); }
-.floor-r a { color: var(--ink-2); }
-.floor-r a:hover { color: var(--ink); }
+  .stage {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 100svh;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 84%, rgba(117, 102, 71, .22), transparent 36%),
+      radial-gradient(circle at 14% 4%, rgba(100, 112, 77, .14), transparent 30%),
+      radial-gradient(circle at 86% 10%, rgba(169, 99, 70, .10), transparent 28%),
+      linear-gradient(180deg, #343025 0%, var(--ink) 48%, #211e18 100%);
+  }
 
-/* lights on: a dim veil lifts once (content stays readable underneath) */
-.veil { position: fixed; inset: 0; z-index: 5; background: #0c0c0c; opacity: 0; pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .js .veil { animation: lights 1.15s var(--ease) .1s both; }
-  .js h1 span, .js .sub, .js .dates, .js .statement, .js .guide { animation: rise 1s var(--ease) both; }
-  .js h1 span:nth-child(2) { animation-delay: .08s; }
-  .js .sub { animation-delay: .22s; } .js .dates { animation-delay: .3s; }
-  .js .statement { animation-delay: .42s; } .js .guide { animation-delay: .5s; }
-  @keyframes lights { 0% { opacity: .62; } 35% { opacity: .5; } 42% { opacity: .58; } 100% { opacity: 0; } }
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-}
+  .stage::after {
+    content: "";
+    position: absolute;
+    z-index: 30;
+    inset: 0;
+    pointer-events: none;
+    opacity: .14;
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+  }
 
-@media (hover: none) { .guide-head p { display: none; } }
-@media (max-width: 1100px) {
-  .title { grid-column: 1 / 13; }
-  .statement { grid-column: 1 / 7; }
-  .guide { grid-column: 7 / 13; grid-row: 2; }
-}
-@media (max-width: 760px) {
-  .room { grid-template-rows: auto auto auto; }
-  .wall { row-gap: var(--s5); padding-block: var(--s6) var(--s4); }
-  .title, .statement, .guide { grid-column: 1 / 13; grid-row: auto; }
-  h1 { font-size: clamp(56px, 17vw, 96px); }
-  .now { display: none; }
-  .mark { grid-column: 1 / 6; font-size: 14px; }
-  .top-r { grid-column: 6 / 13; gap: 14px; font-size: 13px; }
-  .floor-l, .floor-r { grid-column: 1 / 13; justify-self: start; }
-  .floor-r { margin-top: var(--s2); }
-}
+  /* ── Top bar ─────────────────────────────────────────────────────────────── */
+  .topbar {
+    position: fixed;
+    z-index: 50;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 24px 3.2vw;
+    pointer-events: none;
+  }
+
+  .brand-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    pointer-events: auto;
+  }
+
+  .brand {
+    color: var(--pink);
+    font-size: clamp(22px, 2vw, 29px);
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: -.035em;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .brand-sub {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    opacity: .76;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: auto;
+  }
+
+  .icon-button,
+  .ticket-button,
+  .close-button,
+  .pill,
+  .book-card {
+    border: 0;
+    outline: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .icon-button,
+  .ticket-button {
+    height: 48px;
+    border: 1px solid rgba(61, 49, 35, .18);
+    background: var(--paper);
+    color: #30291f;
+    box-shadow: 0 8px 26px rgba(28, 22, 14, .18);
+    transition: transform 240ms var(--ease), background-color 240ms ease, color 240ms ease;
+  }
+
+  .ticket-button.ghost {
+    background: rgba(234, 223, 199, .1);
+    border-color: rgba(219, 195, 156, .28);
+    color: var(--paper);
+    backdrop-filter: blur(8px);
+  }
+
+  .ticket-button.ghost:hover {
+    background: rgba(234, 223, 199, .2);
+    color: #fff;
+  }
+
+  .icon-button {
+    display: grid;
+    width: 48px;
+    place-items: center;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .menu-glyph {
+    position: relative;
+    width: 14px;
+    height: 10px;
+  }
+
+  .menu-glyph::before,
+  .menu-glyph::after {
+    content: "";
+    position: absolute;
+    left: 1px;
+    width: 12px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 300ms var(--ease), top 300ms var(--ease);
+  }
+
+  .menu-glyph::before { top: 2px; }
+  .menu-glyph::after { top: 7px; }
+
+  [data-menu="open"] .menu-glyph::before {
+    top: 5px;
+    transform: rotate(45deg);
+  }
+
+  [data-menu="open"] .menu-glyph::after {
+    top: 5px;
+    transform: rotate(-45deg);
+  }
+
+  .ticket-button {
+    display: inline-grid;
+    padding: 0 22px;
+    place-items: center;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .icon-button:hover,
+  .ticket-button:hover {
+    transform: translateY(-3px);
+    background: #f7edd9;
+  }
+
+  .icon-button:focus-visible,
+  .ticket-button:focus-visible,
+  .menu-link:focus-visible,
+  .floor a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
+
+  /* ── Giant Hero Typography in the Back ───────────────────────────────────── */
+  .hero-word {
+    position: absolute;
+    z-index: 1;
+    top: 10.5vh;
+    left: 50%;
+    margin: 0;
+    color: var(--pink);
+    font-size: clamp(72px, 11.6vw, 192px);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -.065em;
+    line-height: .88;
+    white-space: nowrap;
+    transform: translate3d(calc(-50% + var(--mx) * -.12), calc(var(--my) * -.12), 0);
+    transition: opacity 700ms ease, filter 700ms ease, transform 900ms var(--ease);
+    user-select: none;
+    text-align: center;
+  }
+
+  .hero-word .word-break {
+    display: inline;
+  }
+
+  .hero-tagline {
+    position: absolute;
+    z-index: 2;
+    top: calc(10.5vh + clamp(72px, 11.6vw, 192px) * .96);
+    left: 50%;
+    margin: 0;
+    color: #d8cbb2;
+    font-size: clamp(12px, 1.05vw, 14px);
+    font-style: italic;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    transform: translate3d(calc(-50% + var(--mx) * -.06), calc(var(--my) * -.06), 0);
+    transition: opacity 500ms ease, filter 500ms ease;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  [data-mode="launching"] .hero-tagline,
+  [data-mode="launching"] .hero-word {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translate3d(-50%, -28px, 0) scale(.92);
+  }
+
+  /* ── 5-Book 3D Gallery Stage ─────────────────────────────────────────────── */
+  .gallery {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    perspective: 1600px;
+    transform-style: flat;
+  }
+
+  .book-card {
+    --hover-y: 0px;
+    --local-x: 0px;
+    --local-y: 0px;
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    aspect-ratio: .672 / 1;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    transform:
+      translate3d(
+        calc(-50% + var(--local-x)),
+        calc(var(--hover-y) + var(--local-y)),
+        0
+      )
+      rotate(var(--r))
+      rotateY(var(--yaw));
+    transform-style: preserve-3d;
+    transition:
+      left 1100ms var(--ease),
+      top 1100ms var(--ease),
+      width 1100ms var(--ease),
+      opacity 500ms ease,
+      filter 500ms ease,
+      transform 520ms var(--ease);
+    will-change: transform, left, top, width;
+  }
+
+  /* Symmetrical 5-volume collector's arch */
+  .book-card[data-book="student"] {
+    --x: 13.8%;
+    --y: 41.5%;
+    --w: min(19vw, 272px, 34svh);
+    --r: -10.5deg;
+    --yaw: -10deg;
+    z-index: 1;
+  }
+
+  .book-card[data-book="engineer"] {
+    --x: 31.6%;
+    --y: 35%;
+    --w: min(20vw, 288px, 36svh);
+    --r: -5deg;
+    --yaw: -5deg;
+    z-index: 3;
+  }
+
+  .book-card[data-book="recruiter"] {
+    --x: 50%;
+    --y: 30.8%;
+    --w: min(21.4vw, 308px, 38.5svh);
+    --r: .4deg;
+    --yaw: 0deg;
+    z-index: 5;
+  }
+
+  .book-card[data-book="client"] {
+    --x: 68.4%;
+    --y: 35%;
+    --w: min(20vw, 288px, 36svh);
+    --r: 5deg;
+    --yaw: 5deg;
+    z-index: 4;
+  }
+
+  .book-card[data-book="explore"] {
+    --x: 86.2%;
+    --y: 41.5%;
+    --w: min(19vw, 272px, 34svh);
+    --r: 10.5deg;
+    --yaw: 10deg;
+    z-index: 2;
+  }
+
+  .book-card:hover,
+  .book-card[data-hovered="true"],
+  .book-card:focus-visible {
+    --hover-y: -28px;
+    z-index: 10;
+  }
+
+  .book {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 800ms var(--ease);
+  }
+
+  .book-card:hover .book,
+  .book-card:focus-visible .book {
+    transform: scale(1.045) rotateX(-2deg);
+  }
+
+  .book-back,
+  .page-block,
+  .page-fan,
+  .front-cover,
+  .book-shadow {
+    position: absolute;
+    inset: 0;
+    border-radius: 3px 7px 7px 3px;
+  }
+
+  .book-shadow {
+    z-index: -2;
+    inset: 5% -4% -2% 4%;
+    border-radius: 12px;
+    background: rgba(18, 13, 7, .74);
+    filter: blur(22px);
+    opacity: .75;
+    transform: translate3d(18px, 28px, -60px);
+  }
+
+  .book-back {
+    z-index: 0;
+    background: var(--cover-color);
+    box-shadow: 0 18px 30px rgba(18, 13, 7, .45);
+    transform: translate3d(7px, 1px, -26px);
+  }
+
+  .page-block {
+    z-index: 1;
+    inset: 1.7% 1.4% 1.7% 3.8%;
+    overflow: visible;
+    border: 1px solid rgba(84, 68, 45, .25);
+    border-radius: 2px 5px 5px 2px;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(105, 86, 58, .14) 0,
+        rgba(105, 86, 58, .14) 1px,
+        transparent 1px,
+        transparent 2.8px
+      ),
+      linear-gradient(90deg, #cfc1a4 0%, #f2e8d2 14%, #e7dac0 87%, #cbb894 100%);
+    box-shadow: 7px 5px 16px rgba(31, 23, 13, .28);
+    transform: translate3d(7px, 1px, -12px);
+    transition: transform 1100ms var(--ease), inset 1100ms var(--ease);
+  }
+
+  .page-block::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    right: 1px;
+    left: 1px;
+    height: 8px;
+    border-radius: 2px 4px 0 0;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        #d9cbae 0,
+        #d9cbae 2px,
+        #f2e7cf 2px,
+        #f2e7cf 5px
+      );
+    transform: skewX(-8deg);
+    transform-origin: bottom left;
+  }
+
+  .page-block::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -7px;
+    width: 8px;
+    height: 100%;
+    border-radius: 0 4px 4px 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        #cbb995 0,
+        #cbb995 1px,
+        #eee3cd 1px,
+        #eee3cd 3px
+      );
+    box-shadow: 3px 2px 7px rgba(35, 26, 14, .18);
+    transform: skewY(-2deg);
+    transform-origin: left center;
+  }
+
+  .page-fan {
+    z-index: 2;
+    inset: 2.4% 2% 2.4% 4.3%;
+    pointer-events: none;
+    transform-style: preserve-3d;
+  }
+
+  .page-fan i {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border: 1px solid rgba(102, 83, 55, .22);
+    border-radius: 2px 5px 5px 2px;
+    background:
+      linear-gradient(90deg, rgba(116, 91, 56, .22), transparent 9%),
+      repeating-linear-gradient(
+        0deg,
+        #f0e6d0 0,
+        #f0e6d0 2px,
+        #e6d8ba 2px,
+        #e6d8ba 3px
+      );
+    box-shadow: 3px 5px 10px rgba(37, 28, 16, .08);
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotateY(0);
+    transform-origin: 1.5% center;
+    transition: opacity 500ms ease, transform 1200ms var(--ease);
+  }
+
+  .front-cover {
+    z-index: 3;
+    overflow: hidden;
+    border: 1px solid rgba(238, 224, 194, .22);
+    background-color: var(--cover-color);
+    background-image: var(--cover-bg);
+    box-shadow:
+      0 25px 38px rgba(20, 14, 8, .48),
+      inset -12px 0 18px rgba(0, 0, 0, .18),
+      inset 4px 0 9px rgba(255, 255, 255, .14);
+    transform: translate3d(0, 0, 12px);
+    transform-origin: 1.5% center;
+    transform-style: preserve-3d;
+    transition: transform 1200ms var(--ease), box-shadow 600ms ease;
+  }
+
+  /* Spine crease */
+  .front-cover::before {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 6%;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(0, 0, 0, .4),
+        rgba(255, 255, 255, .11) 35%,
+        rgba(0, 0, 0, .15) 75%,
+        transparent
+      );
+    mix-blend-mode: multiply;
+    opacity: .88;
+  }
+
+  /* Embossed cover bezel + paper grain */
+  .front-cover::after {
+    content: "";
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    border: 3px solid rgba(255, 255, 255, .05);
+    border-radius: inherit;
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.16'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  .cover-frame {
+    position: absolute;
+    z-index: 1;
+    inset: 4.5% 5.5% 4.5% 7.2%;
+    border: 1px solid var(--cover-rule);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .cover-art {
+    position: absolute;
+    z-index: 1;
+    inset: 31% 10% 15% 11.5%;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    opacity: .92;
+  }
+
+  .cover-art svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  @keyframes slowSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes slowSpinReverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+
+  @keyframes gentlePulse {
+    0%, 100% { opacity: .45; transform: scale(.96); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+
+  .svg-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: slowSpin 38s linear infinite;
+  }
+
+  .svg-spin-rev {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: slowSpinReverse 28s linear infinite;
+  }
+
+  .svg-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: gentlePulse 4.2s ease-in-out infinite;
+  }
+
+  .cover-copy {
+    position: absolute;
+    z-index: 2;
+    inset: 7.2% 8.5% 6.8% 9.8%;
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    align-content: start;
+    color: var(--cover-ink);
+    text-align: center;
+    text-shadow: 0 1px 0 var(--cover-emboss);
+  }
+
+  .cover-kicker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: clamp(7.5px, .65vw, 10px);
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    opacity: .88;
+  }
+
+  .cover-key-pill {
+    display: inline-grid;
+    place-items: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    font-style: normal;
+    font-size: 9px;
+    line-height: 1;
+    opacity: .85;
+  }
+
+  .cover-title {
+    margin-top: 3.5%;
+    font-size: clamp(20px, 2.35vw, 35px);
+    font-weight: 600;
+    letter-spacing: -.04em;
+    line-height: .98;
+  }
+
+  .cover-subtitle {
+    margin-top: 3.5%;
+    font-size: clamp(8.5px, .82vw, 12px);
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: .03em;
+    opacity: .86;
+  }
+
+  .cover-footer {
+    align-self: end;
+    padding-top: 3.2%;
+    border-top: 1px solid var(--cover-rule);
+    font-size: clamp(6.5px, .56vw, 8.5px);
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    opacity: .9;
+  }
+
+  .book-card.is-last .cover-kicker::after {
+    content: " · LAST VISIT";
+    color: var(--last-tag-color, currentColor);
+  }
+
+  /* 5 Earth-toned collector cover palettes */
+  .book-card[data-book="recruiter"] {
+    --cover-color: #363126;
+    --cover-bg:
+      radial-gradient(circle at 50% 44%, rgba(219, 195, 156, .16), transparent 62%),
+      linear-gradient(155deg, #433c2e 0%, #342f24 55%, #26221a 100%);
+    --cover-ink: #efe3ca;
+    --cover-rule: rgba(219, 195, 156, .34);
+    --cover-emboss: rgba(0, 0, 0, .35);
+    --last-tag-color: #dbc39c;
+  }
+
+  .book-card[data-book="engineer"] {
+    --cover-color: #945a3e;
+    --cover-bg:
+      radial-gradient(circle at 50% 42%, rgba(244, 224, 194, .18), transparent 62%),
+      linear-gradient(155deg, #a46546 0%, #8e5438 55%, #734029 100%);
+    --cover-ink: #f6ead4;
+    --cover-rule: rgba(246, 234, 212, .36);
+    --cover-emboss: rgba(54, 24, 12, .35);
+    --last-tag-color: #f8e3ba;
+  }
+
+  .book-card[data-book="student"] {
+    --cover-color: #c8b691;
+    --cover-bg:
+      radial-gradient(circle at 50% 42%, rgba(255, 249, 235, .36), transparent 65%),
+      linear-gradient(155deg, #d6c5a3 0%, #c6b38d 56%, #b29d76 100%);
+    --cover-ink: #2b2419;
+    --cover-rule: rgba(43, 36, 25, .32);
+    --cover-emboss: rgba(255, 248, 234, .35);
+    --last-tag-color: #7d3622;
+  }
+
+  .book-card[data-book="client"] {
+    --cover-color: #566044;
+    --cover-bg:
+      radial-gradient(circle at 50% 42%, rgba(234, 223, 199, .16), transparent 62%),
+      linear-gradient(155deg, #646f50 0%, #545e42 56%, #404932 100%);
+    --cover-ink: #f0e6d1;
+    --cover-rule: rgba(240, 230, 209, .34);
+    --cover-emboss: rgba(24, 29, 17, .35);
+    --last-tag-color: #dbc39c;
+  }
+
+  .book-card[data-book="explore"] {
+    --cover-color: #2b323b;
+    --cover-bg:
+      radial-gradient(circle at 50% 44%, rgba(195, 164, 123, .18), transparent 62%),
+      linear-gradient(155deg, #353e49 0%, #293039 56%, #1d2229 100%);
+    --cover-ink: #ede1c9;
+    --cover-rule: rgba(219, 195, 156, .34);
+    --cover-emboss: rgba(0, 0, 0, .4);
+    --last-tag-color: #dbc39c;
+  }
+
+  .open-badge {
+    position: absolute;
+    z-index: 6;
+    top: 48%;
+    left: 50%;
+    display: grid;
+    min-width: 78px;
+    height: 36px;
+    padding: 0 18px;
+    place-items: center;
+    border: 1px solid rgba(49, 42, 33, .22);
+    border-radius: 999px;
+    color: #312a21;
+    background: #efe3ca;
+    box-shadow: 0 10px 22px rgba(20, 14, 8, .38);
+    font-size: 11px;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 34px) scale(.82) rotate(-3deg);
+    transition: opacity 260ms ease, transform 420ms var(--ease), filter 260ms ease;
+    pointer-events: none;
+  }
+
+  .book-card:hover .open-badge,
+  .book-card[data-hovered="true"] .open-badge,
+  .book-card:focus-visible .open-badge {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 34px) scale(1) rotate(-3deg);
+  }
+
+  .book-card:focus-visible {
+    outline: 0;
+  }
+
+  .book-card:focus-visible .open-badge {
+    filter:
+      drop-shadow(0 7px 12px rgba(29, 22, 14, .34))
+      drop-shadow(0 0 8px rgba(224, 190, 137, .28));
+  }
+
+  /* ── Floor bar ───────────────────────────────────────────────────────────── */
+  .floor {
+    position: fixed;
+    z-index: 20;
+    right: 3.2vw;
+    bottom: 20px;
+    left: 3.2vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: #d8cbb2;
+    font-size: 12px;
+    letter-spacing: .01em;
+    transition: opacity 400ms ease, transform 500ms var(--ease);
+    pointer-events: none;
+  }
+
+  .floor-l,
+  .floor-r {
+    margin: 0;
+    pointer-events: auto;
+  }
+
+  .floor-l {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: .08em;
+  }
+
+  .dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d65a42;
+  }
+
+  .floor-r {
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: .01em;
+  }
+
+  .floor-r a {
+    color: var(--pink-bright);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .floor-r a:hover {
+    color: #fff;
+  }
+
+  [data-mode="launching"] .floor {
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+  }
+
+  /* ── 3D Rotatory Launch Transition (click book -> spin/open -> redirect) ── */
+  .launch-veil {
+    position: fixed;
+    z-index: 60;
+    inset: 0;
+    background: #211e18;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 280ms ease;
+  }
+
+  [data-mode="launching"] .topbar {
+    opacity: 0;
+    transition: opacity 280ms ease;
+    pointer-events: none;
+  }
+
+  [data-mode="launching"] .book-card {
+    pointer-events: none;
+  }
+
+  [data-mode="launching"] .book-card:not(.launching) {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translate3d(-50%, 38vh, -180px) rotate(var(--r)) scale(.82);
+  }
+
+  [data-mode="launching"] .book-card.launching {
+    --hover-y: 0px;
+    --local-x: 0px;
+    --local-y: 0px;
+    left: 50%;
+    top: 49%;
+    width: min(23vw, 316px, 40svh);
+    z-index: 25;
+    transform: translate3d(-50%, -50%, 0) rotate(0deg) rotateY(0deg);
+    transition:
+      left 540ms var(--ease),
+      top 540ms var(--ease),
+      width 540ms var(--ease),
+      transform 540ms var(--ease);
+  }
+
+  [data-mode="launching"] .book-card.launching .book {
+    animation: bookSpinLaunch 720ms var(--ease) forwards;
+  }
+
+  [data-mode="launching"] .book-card.launching .front-cover {
+    transform: translate3d(0, 0, 18px) rotateY(-30deg);
+    transition: transform 560ms var(--ease) 80ms;
+  }
+
+  [data-mode="launching"] .book-card.launching .page-fan i { opacity: 1; }
+  [data-mode="launching"] .book-card.launching .page-fan i:nth-child(1) { transform: translate3d(0, 0, 10px) rotateY(-5deg); }
+  [data-mode="launching"] .book-card.launching .page-fan i:nth-child(2) { transform: translate3d(0, 0, 11px) rotateY(-10deg); }
+  [data-mode="launching"] .book-card.launching .page-fan i:nth-child(3) { transform: translate3d(0, 0, 12px) rotateY(-15deg); }
+  [data-mode="launching"] .book-card.launching .page-fan i:nth-child(4) { transform: translate3d(0, 0, 13px) rotateY(-20deg); }
+
+  [data-mode="launching"] .book-card.launching .open-badge {
+    opacity: 0;
+  }
+
+  [data-mode="launching"][data-veil="on"] .launch-veil {
+    opacity: 1;
+  }
+
+  @keyframes bookSpinLaunch {
+    0%   { transform: scale(1.04) rotateX(-2deg) rotateY(0deg); }
+    45%  { transform: scale(1.12) rotateX(6deg) rotateY(185deg); }
+    100% { transform: scale(1.06) rotateX(0deg) rotateY(360deg); }
+  }
+
+  /* ── Menu Layer ──────────────────────────────────────────────────────────── */
+  .menu-layer {
+    position: fixed;
+    z-index: 40;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 80px 24px 40px;
+    overflow-y: auto;
+    background:
+      radial-gradient(circle at 50% 47%, rgba(111, 91, 61, .24), transparent 45%),
+      rgba(28, 25, 19, .95);
+    opacity: 0;
+    transition: opacity 460ms ease;
+    pointer-events: none;
+    backdrop-filter: blur(18px);
+  }
+
+  .menu-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+
+  .menu-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 14px;
+    color: var(--pink);
+    font-size: clamp(32px, 5vw, 66px);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -.04em;
+    line-height: 1.12;
+    text-decoration: none;
+    transform: translateY(20px);
+    transition: color 200ms ease, transform 500ms var(--ease);
+  }
+
+  .menu-link .menu-num {
+    font-size: clamp(12px, 1.05vw, 15px);
+    font-style: normal;
+    letter-spacing: .12em;
+    color: #d8cbb2;
+  }
+
+  .menu-link .menu-sub {
+    font-size: clamp(13px, 1.1vw, 16px);
+    font-style: normal;
+    letter-spacing: .01em;
+    color: #d8cbb2;
+  }
+
+  .menu-link:hover { color: #fff; }
+
+  .menu-extras {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(219, 195, 156, .2);
+  }
+
+  .menu-extras a {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .menu-extras a:hover {
+    color: var(--paper);
+    text-decoration: underline;
+  }
+
+  [data-menu="open"] .menu-layer {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  [data-menu="open"] .menu-link {
+    transform: translateY(0);
+  }
+
+  /* ── Toast ───────────────────────────────────────────────────────────────── */
+  .toast {
+    position: fixed;
+    z-index: 80;
+    bottom: 22px;
+    left: 50%;
+    max-width: calc(100vw - 32px);
+    padding: 12px 18px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 999px;
+    background: rgba(36, 32, 25, .92);
+    color: var(--paper);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, .28);
+    font-size: 13px;
+    font-weight: 650;
+    opacity: 0;
+    transform: translate(-50%, 20px);
+    transition: opacity 250ms ease, transform 350ms var(--ease);
+    pointer-events: none;
+    backdrop-filter: blur(12px);
+  }
+
+  .toast[data-show="true"] {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  /* ── Responsive Breakpoints ──────────────────────────────────────────────── */
+  @media (max-width: 960px) {
+    body { overflow: auto; }
+    .stage { min-height: 100svh; overflow: hidden; }
+    .topbar { padding: 18px 20px; }
+    .icon-button, .ticket-button { height: 42px; }
+    .icon-button { width: 42px; }
+    .ticket-button { padding: 0 16px; font-size: 11px; }
+
+    .hero-word {
+      top: 13vh;
+      font-size: clamp(64px, 13vw, 132px);
+    }
+
+    .hero-tagline {
+      top: calc(13vh + clamp(64px, 13vw, 132px) * .96);
+    }
+
+    /* Two-tier museum fan on tablet/mobile so all 5 volumes remain legible */
+    .book-card[data-book="student"] {
+      --x: 20%;
+      --y: 33%;
+      --w: min(32vw, 240px);
+      --r: -9deg;
+    }
+
+    .book-card[data-book="engineer"] {
+      --x: 50%;
+      --y: 29.5%;
+      --w: min(34vw, 255px);
+      --r: 0deg;
+    }
+
+    .book-card[data-book="recruiter"] {
+      --x: 80%;
+      --y: 33%;
+      --w: min(32vw, 240px);
+      --r: 9deg;
+    }
+
+    .book-card[data-book="client"] {
+      --x: 34%;
+      --y: 54%;
+      --w: min(34vw, 255px);
+      --r: -5deg;
+      z-index: 6;
+    }
+
+    .book-card[data-book="explore"] {
+      --x: 66%;
+      --y: 54%;
+      --w: min(34vw, 255px);
+      --r: 5deg;
+      z-index: 7;
+    }
+
+    [data-mode="launching"] .book-card.launching {
+      width: min(46vw, 290px);
+    }
+  }
+
+  @media (max-width: 580px) {
+    .brand { font-size: 20px; }
+    .brand-sub { display: none; }
+    .ticket-button.ghost { display: none; }
+
+    .hero-word {
+      top: 12vh;
+      font-size: clamp(50px, 15.5vw, 82px);
+      white-space: normal;
+      line-height: .88;
+    }
+
+    .hero-word .word-break {
+      display: block;
+    }
+
+    .hero-tagline {
+      top: calc(12vh + clamp(50px, 15.5vw, 82px) * 1.85);
+      font-size: 11px;
+    }
+
+    .cover-subtitle {
+      font-size: clamp(7.5px, 2.15vw, 10px);
+      letter-spacing: .01em;
+    }
+
+    .cover-art {
+      inset: 34% 10% 15% 11.5%;
+    }
+
+    .book-card[data-book="student"] {
+      --x: 19%;
+      --y: 35%;
+      --w: 30vw;
+      --r: -7deg;
+    }
+
+    .book-card[data-book="engineer"] {
+      --x: 50%;
+      --y: 31.5%;
+      --w: 32vw;
+      --r: 0deg;
+    }
+
+    .book-card[data-book="recruiter"] {
+      --x: 81%;
+      --y: 35%;
+      --w: 30vw;
+      --r: 7deg;
+    }
+
+    .book-card[data-book="client"] {
+      --x: 32%;
+      --y: 58.5%;
+      --w: 33vw;
+      --r: -4deg;
+    }
+
+    .book-card[data-book="explore"] {
+      --x: 68%;
+      --y: 58.5%;
+      --w: 33vw;
+      --r: 4deg;
+    }
+
+    .floor {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      bottom: 14px;
+    }
+
+    .menu-link .menu-sub { display: none; }
+
+    [data-mode="launching"] .book-card.launching {
+      width: min(56vw, 260px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .svg-spin,
+    .svg-spin-rev,
+    .svg-pulse {
+      animation: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+      transition-delay: 0ms !important;
+    }
+  }
 </style>
 </head>
-<body>
-<div class="light" aria-hidden="true"></div>
-<div class="veil" aria-hidden="true"></div>
-
-<div class="room">
-  <header class="top grid">
-    <a class="mark" href="./">Devansh Kumar</a>
-    <nav class="top-r" aria-label="Quick links">
-      <a href="resume.pdf" target="_blank" rel="noopener">Catalogue (PDF)</a>
+<body data-mode="gallery" data-menu="closed">
+  <main class="stage" aria-label="Devansh Kumar interactive five-volume portfolio showcase">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <a class="brand" href="./" id="brandHome" aria-label="Devansh Kumar portfolio home">Devansh Kumar</a>
+        <span class="brand-sub">SDE &amp; Applied ML · B.Tech CSE ’28</span>
+      </div>
+      <div class="nav-actions">
+        <a class="ticket-button" href="resume.pdf" target="_blank" rel="noopener">Catalogue (PDF)</a>
 <!-- gen:contact -->
-      <a href="mailto:work.devanshkumar@gmail.com">Contact</a>
+      <a class="ticket-button ghost" href="mailto:work.devanshkumar@gmail.com">Contact</a>
 <!-- /gen:contact -->
-    </nav>
-  </header>
+        <button class="icon-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="menu-glyph" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
 
-  <main class="wall grid">
-    <div class="title">
-      <h1><span>Devansh</span><span>Kumar</span></h1>
-      <p class="sub">SDE &amp; Applied ML</p>
-      <p class="dates label">India · B.Tech CSE '28 · Open to 2027 SWE &amp; ML roles</p>
-    </div>
+    <h1 class="hero-word" aria-hidden="true">Devansh <span class="word-break">Kumar</span></h1>
+    <p class="hero-tagline" aria-hidden="true">Five volumes · one body of work — pick a book or press 1–5</p>
 
-    <p class="statement">SDE and Applied ML builder focused on fintech backends, RAG systems, fullstack systems, apps and production ML. <strong>Pick the view built for what you're here for:</strong></p>
+    <section class="gallery" aria-label="Choose a portfolio volume">
+      <!-- Volume I: Recruiter -->
+      <button
+        class="book-card"
+        type="button"
+        data-book="recruiter"
+        data-key="1"
+        aria-label="Open Volume 1: I'm hiring (Recruiter)"
+      >
+        <span class="book" aria-hidden="true">
+          <span class="book-shadow"></span>
+          <span class="book-back"></span>
+          <span class="page-block"></span>
+          <span class="page-fan"><i></i><i></i><i></i><i></i></span>
+          <span class="front-cover">
+            <span class="cover-frame"></span>
+            <span class="cover-art">
+              <svg viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="76" stroke="#c3a47b" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.65"/>
+                <circle cx="100" cy="100" r="56" stroke="#efe3ca" stroke-width="1" opacity="0.5"/>
+                <g class="svg-spin">
+                  <circle cx="100" cy="100" r="66" stroke="#c3a47b" stroke-width="0.8" stroke-dasharray="14 8" opacity="0.7"/>
+                  <circle cx="100" cy="34" r="3" fill="#dbc39c"/>
+                  <circle cx="166" cy="100" r="2.5" fill="#c3a47b"/>
+                  <circle cx="100" cy="166" r="2.5" fill="#c3a47b"/>
+                </g>
+                <path d="M100 38L111 89L162 100L111 111L100 162L89 111L38 100L89 89Z" stroke="#efe3ca" stroke-width="1.2" fill="rgba(195,164,123,0.12)"/>
+                <circle cx="100" cy="100" r="9" fill="#dbc39c" class="svg-pulse"/>
+                <path d="M52 52L148 148M148 52L52 148" stroke="#c3a47b" stroke-width="0.6" opacity="0.4"/>
+              </svg>
+            </span>
+            <span class="cover-copy">
+              <span class="cover-kicker"><span class="cover-key-pill">1</span> Volume I</span>
+              <span class="cover-title">I’m Hiring</span>
+              <span class="cover-subtitle">Recruiter · Hiring Manager</span>
+              <span></span>
+              <span class="cover-footer">Resume · Impact · Systems</span>
+            </span>
+          </span>
+          <span class="open-badge">Open</span>
+        </span>
+      </button>
 
-    <section class="guide" aria-labelledby="guide-h">
-      <div class="now" id="now" aria-hidden="true"><p class="label"><span class="dot"></span><span id="now-t"></span></p><p id="now-d"></p></div>
-      <div class="guide-head"><h2 id="guide-h">Choose a view</h2><p class="label">Press 1 – 5</p></div>
-      <ol class="tours">
-<!-- gen:doors -->
-        <li><a class="tour" href="recruiter/" data-id="recruiter" data-key="1" data-name="I'm hiring" data-what="Gallery: the full portfolio as a solo show. Resume, experience, shipped systems and how to reach me." aria-keyshortcuts="1">
-          <span class="key" aria-hidden="true">1</span>
-          <span><span class="tour-name">I'm hiring<span class="last">Last visit</span></span><span class="tour-who"><span class="dot" title="Available 2027"></span> Recruiter · hiring manager</span></span>
-          <svg class="tour-go" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        </a></li>
-        <li><a class="tour" href="engineer/" data-id="engineer" data-key="2" data-name="Project Arsenal" data-what="Transit map: systems as metro lines. Architecture, trade-offs and the code behind the systems." aria-keyshortcuts="2">
-          <span class="key" aria-hidden="true">2</span>
-          <span><span class="tour-name">Project Arsenal<span class="last">Last visit</span></span><span class="tour-who">Engineer · deep dives, trade-offs &amp; code</span></span>
-          <svg class="tour-go" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        </a></li>
-        <li><a class="tour" href="student/" data-id="student" data-key="3" data-name="I'm a student" data-what="Game overworld: the path, level by level. How I learned, what I'd skip, and what actually helped." aria-keyshortcuts="3">
-          <span class="key" aria-hidden="true">3</span>
-          <span><span class="tour-name">I'm a student<span class="last">Last visit</span></span><span class="tour-who">Fellow student · junior</span></span>
-          <svg class="tour-go" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        </a></li>
-        <li><a class="tour" href="client/" data-id="client" data-key="4" data-name="I need something built" data-what="Assembly manual: how a build goes. What I can build for you, how a project runs, how to start." aria-keyshortcuts="4">
-          <span class="key" aria-hidden="true">4</span>
-          <span><span class="tour-name">I need something built<span class="last">Last visit</span></span><span class="tour-who">Client · freelance</span></span>
-          <svg class="tour-go" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        </a></li>
-        <li><a class="tour" href="explore/" data-id="explore" data-key="5" data-name="Interactive Cosmos" data-what="Cosmos: projects as worlds in orbit. A playful, experimental pass over the same work." aria-keyshortcuts="5">
-          <span class="key" aria-hidden="true">5</span>
-          <span><span class="tour-name">Interactive Cosmos<span class="last">Last visit</span></span><span class="tour-who">3D exploration of all projects</span></span>
-          <svg class="tour-go" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        </a></li>
-<!-- /gen:doors -->
-      </ol>
+      <!-- Volume II: Engineer -->
+      <button
+        class="book-card"
+        type="button"
+        data-book="engineer"
+        data-key="2"
+        aria-label="Open Volume 2: Project Arsenal (Engineer)"
+      >
+        <span class="book" aria-hidden="true">
+          <span class="book-shadow"></span>
+          <span class="book-back"></span>
+          <span class="page-block"></span>
+          <span class="page-fan"><i></i><i></i><i></i><i></i></span>
+          <span class="front-cover">
+            <span class="cover-frame"></span>
+            <span class="cover-art">
+              <svg viewBox="0 0 200 200" fill="none">
+                <rect x="34" y="34" width="132" height="132" stroke="#f6ead4" stroke-width="0.8" opacity="0.4"/>
+                <path d="M40 130H82L102 98H160" stroke="#f6ead4" stroke-width="1.5"/>
+                <path d="M40 70H74L96 98L124 62H160" stroke="#f8e3ba" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <path d="M100 38V162" stroke="#f6ead4" stroke-width="0.8" opacity="0.45"/>
+                <circle cx="82" cy="130" r="5" fill="#f6ead4"/>
+                <circle cx="102" cy="98" r="8" stroke="#f6ead4" stroke-width="1.5" fill="#945a3e"/>
+                <circle cx="102" cy="98" r="3.5" fill="#f8e3ba" class="svg-pulse"/>
+                <circle cx="124" cy="62" r="5" fill="#f6ead4"/>
+                <circle cx="74" cy="70" r="4" fill="#f8e3ba"/>
+                <path d="M52 152H148" stroke="#f6ead4" stroke-width="0.8" opacity="0.5"/>
+              </svg>
+            </span>
+            <span class="cover-copy">
+              <span class="cover-kicker"><span class="cover-key-pill">2</span> Volume II</span>
+              <span class="cover-title">Project<br>Arsenal</span>
+              <span class="cover-subtitle">Engineer · Deep Dives</span>
+              <span></span>
+              <span class="cover-footer">Architecture · Benchmarks</span>
+            </span>
+          </span>
+          <span class="open-badge">Open</span>
+        </span>
+      </button>
+
+      <!-- Volume III: Fellow Student (Center Crown) -->
+      <button
+        class="book-card"
+        type="button"
+        data-book="student"
+        data-key="3"
+        aria-label="Open Volume 3: I'm a student (Fellow student)"
+      >
+        <span class="book" aria-hidden="true">
+          <span class="book-shadow"></span>
+          <span class="book-back"></span>
+          <span class="page-block"></span>
+          <span class="page-fan"><i></i><i></i><i></i><i></i></span>
+          <span class="front-cover">
+            <span class="cover-frame"></span>
+            <span class="cover-art">
+              <svg viewBox="0 0 200 200" fill="none">
+                <!-- Archway & botanical growth homage -->
+                <path d="M54 166V96C54 68 74 46 100 46C126 46 146 68 146 96V166" stroke="#2b2419" stroke-width="1.4"/>
+                <path d="M66 166V98C66 76 81 58 100 58C119 58 134 76 134 98V166" stroke="#2b2419" stroke-width="0.9" opacity="0.7"/>
+                <circle cx="100" cy="96" r="16" stroke="#7d3622" stroke-width="1.2" class="svg-pulse"/>
+                <path d="M100 166V80" stroke="#2b2419" stroke-width="1.2"/>
+                <path d="M100 138C82 132 76 118 76 118C90 118 98 128 100 138Z" fill="rgba(43,36,25,0.16)" stroke="#2b2419" stroke-width="1"/>
+                <path d="M100 124C118 118 124 104 124 104C110 104 102 114 100 124Z" fill="rgba(43,36,25,0.16)" stroke="#2b2419" stroke-width="1"/>
+                <path d="M40 166H160" stroke="#2b2419" stroke-width="1.2"/>
+                <circle cx="100" cy="32" r="2.5" fill="#7d3622"/>
+              </svg>
+            </span>
+            <span class="cover-copy">
+              <span class="cover-kicker"><span class="cover-key-pill">3</span> Volume III</span>
+              <span class="cover-title">I’m a<br>Student</span>
+              <span class="cover-subtitle">Fellow Student · Junior</span>
+              <span></span>
+              <span class="cover-footer">Path · IEEE · Resources</span>
+            </span>
+          </span>
+          <span class="open-badge">Open</span>
+        </span>
+      </button>
+
+      <!-- Volume IV: Client -->
+      <button
+        class="book-card"
+        type="button"
+        data-book="client"
+        data-key="4"
+        aria-label="Open Volume 4: I need something built (Client)"
+      >
+        <span class="book" aria-hidden="true">
+          <span class="book-shadow"></span>
+          <span class="book-back"></span>
+          <span class="page-block"></span>
+          <span class="page-fan"><i></i><i></i><i></i><i></i></span>
+          <span class="front-cover">
+            <span class="cover-frame"></span>
+            <span class="cover-art">
+              <svg viewBox="0 0 200 200" fill="none">
+                <g class="svg-spin-rev">
+                  <polygon points="100,38 154,69 154,131 100,162 46,131 46,69" stroke="#f0e6d1" stroke-width="1.1" opacity="0.72"/>
+                </g>
+                <polygon points="100,56 138,78 138,122 100,144 62,122 62,78" stroke="#dbc39c" stroke-width="1.2" fill="rgba(234,223,199,0.08)"/>
+                <path d="M100 56V100L138 122M100 100L62 122" stroke="#f0e6d1" stroke-width="1.1"/>
+                <circle cx="100" cy="100" r="6" fill="#dbc39c" class="svg-pulse"/>
+                <path d="M36 100H52M148 100H164" stroke="#f0e6d1" stroke-width="0.9" opacity="0.5"/>
+              </svg>
+            </span>
+            <span class="cover-copy">
+              <span class="cover-kicker"><span class="cover-key-pill">4</span> Volume IV</span>
+              <span class="cover-title">Need It<br>Built</span>
+              <span class="cover-subtitle">Client · Freelance</span>
+              <span></span>
+              <span class="cover-footer">Scope · Delivery · Handover</span>
+            </span>
+          </span>
+          <span class="open-badge">Open</span>
+        </span>
+      </button>
+
+      <!-- Volume V: Interactive Cosmos -->
+      <button
+        class="book-card"
+        type="button"
+        data-book="explore"
+        data-key="5"
+        aria-label="Open Volume 5: Interactive Cosmos (3D exploration)"
+      >
+        <span class="book" aria-hidden="true">
+          <span class="book-shadow"></span>
+          <span class="book-back"></span>
+          <span class="page-block"></span>
+          <span class="page-fan"><i></i><i></i><i></i><i></i></span>
+          <span class="front-cover">
+            <span class="cover-frame"></span>
+            <span class="cover-art">
+              <svg viewBox="0 0 200 200" fill="none">
+                <ellipse cx="100" cy="100" rx="74" ry="30" transform="rotate(-24 100 100)" stroke="#dbc39c" stroke-width="1" opacity="0.78"/>
+                <ellipse cx="100" cy="100" rx="74" ry="30" transform="rotate(28 100 100)" stroke="#ede1c9" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.62"/>
+                <g class="svg-spin">
+                  <circle cx="100" cy="100" r="52" stroke="#c3a47b" stroke-width="0.8" opacity="0.55"/>
+                  <circle cx="152" cy="100" r="4" fill="#dbc39c"/>
+                  <circle cx="56" cy="72" r="2.8" fill="#ede1c9"/>
+                </g>
+                <circle cx="100" cy="100" r="14" stroke="#dbc39c" stroke-width="1.2" fill="rgba(219,195,156,0.16)"/>
+                <circle cx="100" cy="100" r="5" fill="#ede1c9" class="svg-pulse"/>
+                <circle cx="42" cy="48" r="1.5" fill="#ede1c9"/>
+                <circle cx="162" cy="52" r="1.8" fill="#dbc39c"/>
+                <circle cx="154" cy="152" r="1.5" fill="#ede1c9"/>
+              </svg>
+            </span>
+            <span class="cover-copy">
+              <span class="cover-kicker"><span class="cover-key-pill">5</span> Volume V</span>
+              <span class="cover-title">Interactive<br>Cosmos</span>
+              <span class="cover-subtitle">3D Project Exploration</span>
+              <span></span>
+              <span class="cover-footer">Orbit · Motion · Experiments</span>
+            </span>
+          </span>
+          <span class="open-badge">Open</span>
+        </span>
+      </button>
     </section>
-  </main>
 
-  <footer class="floor grid">
+    <footer class="floor">
 <!-- gen:status -->
     <p class="floor-l label"><span class="dot"></span>5 views · one body of work</p>
 <!-- /gen:status -->
 <!-- gen:skip -->
     <p class="floor-r">Previous version: <a href="blueprint/">Blueprint (2026)</a></p>
 <!-- /gen:skip -->
-  </footer>
-</div>
+    </footer>
 
-<script>
-document.documentElement.classList.add('js');
-(function(){
-  var KEY = 'dk-persona';
-  var tours = [].slice.call(document.querySelectorAll('.tour'));
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var now = document.getElementById('now'), nowT = document.getElementById('now-t'), nowD = document.getElementById('now-d');
+    <div class="launch-veil" aria-hidden="true"></div>
 
-  try {
-    var last = localStorage.getItem(KEY);
-    tours.forEach(function(t){ if (t.dataset.id === last) t.classList.add('is-last'); });
-  } catch(e) {}
+    <nav class="menu-layer" id="menuLayer" aria-label="Portfolio index menu" inert>
+      <div>
+        <ul class="menu-list">
+<!-- gen:doors -->
+        <li><a class="menu-link" href="recruiter/" data-id="recruiter" data-menu-close><span class="menu-num">01</span><span>I'm hiring</span><span class="menu-sub">Recruiter · hiring manager</span></a></li>
+        <li><a class="menu-link" href="engineer/" data-id="engineer" data-menu-close><span class="menu-num">02</span><span>Project Arsenal</span><span class="menu-sub">Engineer · deep dives, trade-offs &amp; code</span></a></li>
+        <li><a class="menu-link" href="student/" data-id="student" data-menu-close><span class="menu-num">03</span><span>I'm a student</span><span class="menu-sub">Fellow student · junior</span></a></li>
+        <li><a class="menu-link" href="client/" data-id="client" data-menu-close><span class="menu-num">04</span><span>I need something built</span><span class="menu-sub">Client · freelance</span></a></li>
+        <li><a class="menu-link" href="explore/" data-id="explore" data-menu-close><span class="menu-num">05</span><span>Interactive Cosmos</span><span class="menu-sub">3D exploration of all projects</span></a></li>
+<!-- /gen:doors -->
+        </ul>
+        <div class="menu-extras">
+          <a href="resume.pdf" target="_blank" rel="noopener">Catalogue (PDF)</a>
+          <a href="blueprint/">Blueprint (2026)</a>
+          <a href="mailto:work.devanshkumar@gmail.com">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </main>
 
-  function show(t){ nowT.textContent = 'View ' + t.dataset.key + ' · ' + t.dataset.name; nowD.textContent = t.dataset.what; now.classList.add('on'); }
-  function hide(){ now.classList.remove('on'); }
-  function go(t){
-    try { localStorage.setItem(KEY, t.dataset.id); } catch(e) {}
-    if (reduce) { location.href = t.href; return; }
-    show(t); t.classList.add('pressed');
-    setTimeout(function(){ location.href = t.href; }, 340);
-  }
-  tours.forEach(function(t){
-    t.addEventListener('mouseenter', function(){ show(t); });
-    t.addEventListener('focus', function(){ show(t); });
-    t.addEventListener('mouseleave', hide);
-    t.addEventListener('blur', hide);
-    t.addEventListener('click', function(e){
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { try { localStorage.setItem(KEY, t.dataset.id); } catch(err) {} return; }
-      e.preventDefault(); go(t);
-    });
-  });
-  addEventListener('keydown', function(e){
-    if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
-    var t = tours.filter(function(x){ return x.dataset.key === e.key; })[0];
-    if (t) { e.preventDefault(); t.focus(); go(t); }
-  });
-  addEventListener('pageshow', function(){ tours.forEach(function(t){ t.classList.remove('pressed'); }); hide(); });
+  <script>
+    (() => {
+      const STORAGE_KEY = "dk-persona";
+      const routes = {
+        recruiter: "recruiter/",
+        engineer: "engineer/",
+        student: "student/",
+        client: "client/",
+        explore: "explore/"
+      };
 
-  // gallery lighting: the pointer is a soft spotlight on the wall
-  var light = document.querySelector('.light');
-  if (light && !reduce && matchMedia('(hover: hover)').matches) {
-    var x = innerWidth * .3, y = innerHeight * .3, tx = x, ty = y, raf = 0;
-    function tick(){ x += (tx - x) * .12; y += (ty - y) * .12; light.style.setProperty('--lx', x.toFixed(1) + 'px'); light.style.setProperty('--ly', y.toFixed(1) + 'px'); raf = (Math.abs(tx - x) + Math.abs(ty - y) > .5) ? requestAnimationFrame(tick) : 0; }
-    addEventListener('pointermove', function(e){ tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
-    tick();
-  }
-})();
-</script>
+      const body = document.body;
+      const cards = [...document.querySelectorAll(".book-card")];
+      const menuButton = document.querySelector("#menuButton");
+      const menuLayer = document.querySelector("#menuLayer");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      let isLaunching = false;
+      let veilTimer = 0;
+      let navTimer = 0;
+      let frame = 0;
+      let pointerX = 0;
+      let pointerY = 0;
+
+      function markLastVisit() {
+        try {
+          const last = localStorage.getItem(STORAGE_KEY);
+          cards.forEach((c) => {
+            c.classList.toggle("is-last", c.dataset.book === last);
+          });
+        } catch {}
+      }
+      markLastVisit();
+
+      function updateParallax() {
+        frame = 0;
+        if (reducedMotion.matches || body.dataset.mode !== "gallery") return;
+
+        document.documentElement.style.setProperty("--mx", `${pointerX * 12}px`);
+        document.documentElement.style.setProperty("--my", `${pointerY * 9}px`);
+
+        const depthMap = { recruiter: 1, engineer: .78, client: .78, student: .54, explore: .54 };
+        cards.forEach((card) => {
+          const depth = depthMap[card.dataset.book] ?? .6;
+          card.style.setProperty("--local-x", `${pointerX * 16 * depth}px`);
+          card.style.setProperty("--local-y", `${pointerY * 10 * depth}px`);
+        });
+      }
+
+      function launchBook(card) {
+        if (isLaunching) return;
+        const id = card.dataset.book;
+        const href = routes[id];
+        if (!href) return;
+
+        isLaunching = true;
+        try { localStorage.setItem(STORAGE_KEY, id); } catch {}
+        markLastVisit();
+
+        if (reducedMotion.matches) {
+          window.location.href = href;
+          return;
+        }
+
+        cards.forEach((item) => {
+          item.classList.toggle("launching", item === card);
+          item.tabIndex = -1;
+        });
+        body.dataset.mode = "launching";
+
+        veilTimer = window.setTimeout(() => {
+          body.dataset.veil = "on";
+        }, 460);
+
+        navTimer = window.setTimeout(() => {
+          window.location.href = href;
+        }, 720);
+      }
+
+      function resetLaunch() {
+        window.clearTimeout(veilTimer);
+        window.clearTimeout(navTimer);
+        isLaunching = false;
+        delete body.dataset.veil;
+        body.dataset.mode = "gallery";
+        cards.forEach((card) => {
+          card.classList.remove("launching");
+          card.dataset.hovered = "false";
+          card.tabIndex = 0;
+        });
+        markLastVisit();
+      }
+
+      function toggleMenu(force) {
+        const willOpen = typeof force === "boolean"
+          ? force
+          : body.dataset.menu !== "open";
+        body.dataset.menu = willOpen ? "open" : "closed";
+        menuLayer.inert = !willOpen;
+        menuButton.setAttribute("aria-expanded", String(willOpen));
+        menuButton.setAttribute("aria-label", willOpen ? "Close menu" : "Open menu");
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener("click", () => launchBook(card));
+        card.addEventListener("pointerenter", () => {
+          if (!isLaunching) card.dataset.hovered = "true";
+        });
+        card.addEventListener("pointerleave", () => {
+          card.dataset.hovered = "false";
+        });
+      });
+
+      window.addEventListener("pointermove", (event) => {
+        pointerX = event.clientX / window.innerWidth - .5;
+        pointerY = event.clientY / window.innerHeight - .5;
+        if (!frame) frame = window.requestAnimationFrame(updateParallax);
+      }, { passive: true });
+
+      window.addEventListener("pointerleave", () => {
+        pointerX = 0;
+        pointerY = 0;
+        if (!frame) frame = window.requestAnimationFrame(updateParallax);
+      });
+
+      window.addEventListener("pageshow", resetLaunch);
+      menuButton.addEventListener("click", () => toggleMenu());
+
+      document.addEventListener("click", (event) => {
+        const menuLink = event.target.closest(".menu-link[data-id]");
+        if (menuLink) {
+          try { localStorage.setItem(STORAGE_KEY, menuLink.dataset.id); } catch {}
+        }
+        if (event.target.closest("[data-menu-close]")) {
+          toggleMenu(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.metaKey || event.ctrlKey || event.altKey || /input|textarea|select/i.test(event.target.tagName)) return;
+
+        if (event.key === "Escape" && body.dataset.menu === "open") {
+          toggleMenu(false);
+          return;
+        }
+
+        if (/^[1-5]$/.test(event.key) && body.dataset.menu !== "open" && !isLaunching) {
+          const card = cards.find((c) => c.dataset.key === event.key);
+          if (!card) return;
+          event.preventDefault();
+          launchBook(card);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
