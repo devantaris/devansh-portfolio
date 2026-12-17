@@ -25,6 +25,7 @@ const certifications = optional('data/certifications.json') ?? [];
 const skills = read('data/skills.json');
 const coding = optional('data/coding-stats.json');
 const codechef = optional('public/data/codechef.json');
+const ghData = optional('public/data/github-contributions.json');
 const exhibition = optional('data/exhibition.json') ?? {};
 
 const PAGE = join(root, 'public', 'recruiter', 'index.html');
@@ -176,13 +177,13 @@ const workHtml = works
   .join('\n');
 const worksBlock = `<ol class="track" aria-label="${works.length} works">\n${indent(workHtml, 2)}\n</ol>`;
 
-// ── Room I: also in the collection ───────────────────────────────────────────
+// ── Room I: also in the collection (compact grid) ────────────────────────────
 const also = projects.filter((p) => !p.gallery?.figure);
 const alsoBlock = `<ul class="also-list">
 ${also
   .map((p) => {
     const href = p.demo ?? p.code;
-    return `  <li><a ${ext(href)}><b>${esc(shortName(p.name))}</b><span>${esc(subName(p.name))}</span></a><p>${esc(p.tagline)}</p>${shotHtml(p, '(min-width: 1024px) 15vw, 60vw')}</li>`;
+    return `  <li><a ${ext(href)}><b>${esc(shortName(p.name))}</b> <span class="also-sub">${esc(subName(p.name))}</span> ${ARROW}</a><p>${esc(p.tagline)}</p></li>`;
   })
   .join('\n')}
 </ul>`;
@@ -276,25 +277,92 @@ ${indent(certs, 4)}
   </ol>
 </div>`;
 
-// ── Room IV: materials (+ practice figures) ──────────────────────────────────
-const practice = [];
-if (coding?.leetcode?.solved) practice.push(`LeetCode, ${num(coding.leetcode.solved)} problems solved`);
-if (codechef?.rating)
-  practice.push(
-    `CodeChef rating ${num(codechef.rating)}${codechef.highestRating ? ` (highest ${num(codechef.highestRating)})` : ''}`,
-  );
-const repos = profile.githubStats?.totals?.find((t) => /REPOSITOR/.test(t.label))?.value;
-const contrib = profile.githubStats?.totals?.find((t) => /CONTRIBUTION/.test(t.label))?.value;
-if (repos) practice.push(`GitHub, ${repos} public repositories${contrib ? ` and ${contrib} contributions this year` : ''}`);
-const asOf = coding?.leetcode?.updatedAt
-  ? new Date(`${coding.leetcode.updatedAt}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
-  : '';
+// ── Room II: GitHub contribution activity ────────────────────────────────────
+const ghTotal = ghData?.total?.lastYear ?? ghData?.total?.['2026'] ?? 1011;
+const ghRepos = profile.githubStats?.totals?.find((t) => /REPOSITOR/.test(t.label))?.value ?? '28';
+const ghCells = Array.isArray(ghData?.cells) ? ghData.cells : [];
+const ghMonths = Array.isArray(ghData?.months) ? ghData.months : [];
+const GH_CW = 10, GH_CH = 10, GH_GAP = 3, GH_PL = 34, GH_PT = 20;
+const ghMaxWeek = ghCells.reduce((acc, c) => Math.max(acc, c.week || 0), 52);
+const ghW = GH_PL + (ghMaxWeek + 1) * (GH_CW + GH_GAP) + 6;
+const ghH = GH_PT + 7 * (GH_CH + GH_GAP) + 6;
+const ghSvgBody = [
+  ...ghMonths
+    .filter((m) => (m.week ?? 0) >= 1)
+    .map((m) => `<text x="${GH_PL + m.week * (GH_CW + GH_GAP)}" y="${GH_PT - 6}" class="hm-label">${esc(m.label)}</text>`),
+  ...[['Mon', 1], ['Wed', 3], ['Fri', 5]].map(
+    ([lbl, row]) => `<text x="${GH_PL - 6}" y="${GH_PT + row * (GH_CH + GH_GAP) + GH_CH - 1}" text-anchor="end" class="hm-label">${lbl}</text>`,
+  ),
+  ...ghCells.map(
+    (c) =>
+      `<rect x="${GH_PL + c.week * (GH_CW + GH_GAP)}" y="${GH_PT + c.weekday * (GH_CH + GH_GAP)}" width="${GH_CW}" height="${GH_CH}" rx="2" class="hm-cell hm-${c.level || 0}" data-count="${c.count || 0}" data-date="${esc(c.date || '')}"/>`,
+  ),
+].join('\n        ');
+const githubBlock = `<div class="gh-block">
+  <div class="gh-head">
+    <div class="gh-metric">
+      <strong class="gh-num" id="rec-gh-count" data-c="${esc(ghTotal)}">${esc(num(ghTotal))}</strong>
+      <span class="gh-cap">commits &amp; contributions <em>last year</em></span>
+    </div>
+    <div class="gh-meta">
+      <span class="live-pill" id="rec-gh-status"><span class="dot" aria-hidden="true"></span> Live Synced</span>
+      <a class="btn sm-btn" ${ext(s.github)}>github.com/${esc(profile.socials.githubUser ?? 'devantaris')} ${ARROW}</a>
+    </div>
+  </div>
+  <div class="hm-frame" id="rec-gh-wrap">
+    <div class="hm-scroll">
+      <svg id="rec-gh-svg" class="hm-svg" viewBox="0 0 ${ghW} ${ghH}" role="img" aria-label="GitHub contribution heatmap across the rolling 365 days">
+        ${ghSvgBody}
+      </svg>
+    </div>
+    <p class="hm-foot"><span>Continuous engineering activity · rolling 365 days</span><span>${esc(ghRepos)} public repositories</span></p>
+  </div>
+</div>`;
+
+// ── Room III: LeetCode & CodeChef ────────────────────────────────────────────
+const lc = coding?.leetcode ?? { solved: 57, easy: 33, medium: 22, hard: 2, activeDays: 37, maxStreak: 13 };
+const cc = codechef ?? { rating: 1415, highestRating: 1453, starsStr: '★★', division: 'Div 3', lastContest: { rank: 1506, name: 'Starters 265 (Rated)' } };
+const codingBlock = `<div class="coding-grid">
+  <article class="coding-card">
+    <div class="cc-top"><span>Fig. 01</span><span>LeetCode · Problem Solving</span></div>
+    <h3 class="cc-title">Algorithms &amp; DS</h3>
+    <p class="cc-desc">Systematic data structures and algorithmic challenge solving across dynamic programming, graphs, and performance optimization.</p>
+    <dl class="cc-stats">
+      <div><dt>Solved</dt><dd id="rec-lc-total">${esc(lc.solved)}</dd></div>
+      <div><dt>Easy</dt><dd id="rec-lc-easy">${esc(lc.easy)}</dd></div>
+      <div><dt>Medium</dt><dd id="rec-lc-med">${esc(lc.medium)}</dd></div>
+      <div><dt>Hard</dt><dd id="rec-lc-hard">${esc(lc.hard)}</dd></div>
+    </dl>
+    <p class="cc-sub">
+      <span><b id="rec-lc-days">${esc(lc.activeDays)}</b> Active Days</span>
+      <span><b id="rec-lc-streak">${esc(lc.maxStreak)}-Day</b> Max Streak</span>
+      <span class="live-pill" id="rec-lc-status"><span class="dot" aria-hidden="true"></span> Live Sync</span>
+    </p>
+    <p class="cc-tags">Algorithms · Data Structures · C++ · Dynamic Programming · Two Pointers</p>
+    <p class="cc-act"><a class="btn sm-btn" ${ext(s.leetcode)}>LeetCode Profile ${ARROW}</a></p>
+  </article>
+  <article class="coding-card">
+    <div class="cc-top"><span>Fig. 02</span><span>CodeChef · Competitive</span></div>
+    <h3 class="cc-title">Contest Standing</h3>
+    <p class="cc-desc">Rated competitive programmer competing in timed algorithmic rounds. 2-Star contender in Division 3 with consistent contest performance.</p>
+    <dl class="cc-stats">
+      <div><dt>Rating</dt><dd id="rec-cc-rating">${esc(cc.rating)}</dd></div>
+      <div><dt id="rec-cc-stars-label">${esc(cc.stars ? `${cc.stars}-Star` : 'Stars')}</dt><dd class="cc-star" id="rec-cc-stars">${esc(cc.starsStr || '★')}</dd></div>
+      <div><dt>Peak</dt><dd id="rec-cc-max">${esc(cc.highestRating)}</dd></div>
+      <div><dt>Division</dt><dd id="rec-cc-div">${esc(cc.division || 'Div 3')}</dd></div>
+    </dl>
+    <p class="cc-sub">
+      <span><b id="rec-cc-rank">Rank ${esc(cc.lastContest?.rank ?? 1506)}</b> <span id="rec-cc-contest">${esc(cc.lastContest?.name ?? 'Starters 265 (Rated)')}</span></span>
+      <span class="live-pill" id="rec-cc-status"><span class="dot" aria-hidden="true"></span> Live Synced</span>
+    </p>
+    <p class="cc-tags">Competitive · Division 3 · Starters · Math · Greedy</p>
+    <p class="cc-act"><a class="btn sm-btn" ${ext(s.codechef)}>CodeChef Profile ${ARROW}</a></p>
+  </article>
+</div>`;
+
+// ── Room IV: materials (clean 4x2 typographic matrix) ────────────────────────
 const materials = `<dl class="materials">
-${skills.map((g) => `  <div><dt>${esc(g.title)}</dt><dd>${g.skills.map((k) => esc(k.name)).join(', ')}</dd></div>`).join('\n')}${
-  practice.length
-    ? `\n  <div class="practice"><dt>Practice</dt><dd>${practice.map(esc).join('; ')}.${asOf ? ` <span>As of ${esc(asOf)}.</span>` : ''}</dd></div>`
-    : ''
-}
+${skills.map((g) => `  <div class="mat-group"><dt>${esc(g.title)}</dt><dd>${g.skills.map((k) => esc(k.name)).join(', ')}</dd></div>`).join('\n')}
 </dl>`;
 
 // ── Exit ─────────────────────────────────────────────────────────────────────
@@ -322,6 +390,8 @@ const regions = {
   opening,
   works: worksBlock,
   also: alsoBlock,
+  github: githubBlock,
+  coding: codingBlock,
   chronology,
   papers: papersBlock,
   certificates: certificatesBlock,
